@@ -61,7 +61,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const fmt=ms=>{if(!ms)return"";const d=new Date(ms),n=new Date(),hm=d.toTimeString().slice(0,5);
  if(d.toDateString()===n.toDateString())return"gaur "+hm;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return"atzo "+hm;
  const M=["urt.","ots.","mar.","api.","mai.","eka.","uzt.","abu.","ira.","urr.","aza.","abe."];return M[d.getMonth()]+" "+d.getDate()+" · "+hm};
-let FB,U,GELAK=[],GROUPS={},MINE=[],F={space:"",text:"",prio:"media",photo:""},SENT=false,unsub=null;
+let FB,U,GELAK=[],GROUPS={},ALLG=false,MINE=[],F={space:"",text:"",prio:"media",photo:""},SENT=false,unsub=null;
 const QS=new URLSearchParams(location.search),urlGela=QS.get("gela")||"",TALDE=(QS.get("t")||"").toUpperCase();
 const TL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua"}[TALDE]||TALDE;
 const gName=(g,inGroup)=>inGroup&&/^(HH|LH|DBH) IRAKASLE GELA$/i.test(String(g.name).trim())?"IRAKASLE GELA":g.name;
@@ -78,7 +78,8 @@ function deniedView(){$("out").hidden=false;show(`<div class="center"><div style
 function gelaOpts(){const mine=new Set(GROUPS[TALDE]||[]),srt=(a,b)=>a.name.localeCompare(b.name,"es",{numeric:true}),opt=(g,ig)=>`<option value="${esc(g.id)}"${g.id===F.space?" selected":""}>${esc(gName(g,ig))}</option>`;
  const first=GELAK.filter(g=>mine.has(g.id)).sort(srt),z={};GELAK.filter(g=>!mine.has(g.id)).forEach(g=>{(z[g.zone||"Besteak"]=z[g.zone||"Besteak"]||[]).push(g)});
  return `<option value="">— Aukeratu gela edo lekua —</option>`+(first.length?`<optgroup label="${esc(TL)}">${first.map(g=>opt(g,true)).join("")}</optgroup>`:"")+
-  Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${first.length?"Beste lekuak · ":""}${esc(k)}">${z[k].sort(srt).map(g=>opt(g,false)).join("")}</optgroup>`).join("")}
+  (first.length&&!ALLG?"":Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${first.length?"Beste lekuak · ":""}${esc(k)}">${z[k].sort(srt).map(g=>opt(g,false)).join("")}</optgroup>`).join(""))}
+const z_has=(z,id)=>!!id&&Object.values(z).some(a=>a.some(g=>g.id===id));
 function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  show(`${SENT?`<div class="ok">✓ Abisua bidalita. Mantentzeak jaso du; behean ikusiko duzu nola doan.</div>`:""}
  <label for="fS">Gela / lekua</label><select id="fS">${gelaOpts()}</select>
@@ -88,7 +89,7 @@ function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  <input type="file" id="fF" accept="image/*" hidden>
  <button class="btn" id="fGo">Bidali abisua</button><div class="err" id="fE"></div>
  <div class="sec">Nire abisuak</div><div id="mine">${mineHtml()}</div>`);
- $("fS").onchange=e=>{F.space=e.target.value;LS.set("abisua_gela",F.space)};
+ $("fS").onchange=e=>{if(e.target.value==="__all"){ALLG=true;F.space="";formView();$("fS").focus();return}F.space=e.target.value;LS.set("abisua_gela",F.space)};
  $("fT").oninput=e=>F.text=e.target.value;
  $("fP").querySelectorAll("button").forEach(b=>b.onclick=()=>{F.prio=b.dataset.p;$("fP").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
  $("fPh").onclick=e=>{if(e.target.id==="fPx"){e.stopPropagation();F.photo="";formView();return}$("fF").click()};
