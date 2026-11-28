@@ -61,8 +61,10 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const fmt=ms=>{if(!ms)return"";const d=new Date(ms),n=new Date(),hm=d.toTimeString().slice(0,5);
  if(d.toDateString()===n.toDateString())return"gaur "+hm;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return"atzo "+hm;
  const M=["urt.","ots.","mar.","api.","mai.","eka.","uzt.","abu.","ira.","urr.","aza.","abe."];return M[d.getMonth()]+" "+d.getDate()+" · "+hm};
-let FB,U,GELAK=[],MINE=[],F={space:"",text:"",prio:"media",photo:""},SENT=false,unsub=null;
-const urlGela=new URLSearchParams(location.search).get("gela")||"";
+let FB,U,GELAK=[],GROUPS={},MINE=[],F={space:"",text:"",prio:"media",photo:""},SENT=false,unsub=null;
+const QS=new URLSearchParams(location.search),urlGela=QS.get("gela")||"",TALDE=(QS.get("t")||"").toUpperCase();
+const TL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua"}[TALDE]||TALDE;
+const gName=(g,inGroup)=>inGroup&&/^(HH|LH|DBH) IRAKASLE GELA$/i.test(String(g.name).trim())?"IRAKASLE GELA":g.name;
 
 function show(h){$("m").innerHTML=h}
 function loginView(msg){$("out").hidden=true;$("tt").textContent="Abisua";$("st").textContent="Mantentze-lanei abisatu";
@@ -73,10 +75,11 @@ function loginView(msg){$("out").hidden=true;$("tt").textContent="Abisua";$("st"
    if(e&&e.code==="auth/popup-closed-by-user")return;$("gE").textContent="Ezin izan da sartu ("+(e&&e.code||"errorea")+")"}}}
 function deniedView(){$("out").hidden=false;show(`<div class="center"><div style="font-size:40px">🔒</div><h1>Kontu honek ez du baimenik</h1><p>${esc(U.email)}</p><p class="sm">Sartu ikastolako kontuarekin (@${DOMAIN}).</p><button class="btn btn2" id="other" style="max-width:320px">Beste kontu batekin sartu</button></div>`);$("other").onclick=()=>firebase.auth().signOut()}
 
-function gelaOpts(){const z={};GELAK.forEach(g=>{(z[g.zone||"Besteak"]=z[g.zone||"Besteak"]||[]).push(g)});
- return `<option value="">— Aukeratu gela edo lekua —</option>`+Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${esc(k)}">${z[k].sort((a,b)=>a.name.localeCompare(b.name,"es",{numeric:true})).map(g=>`<option value="${esc(g.id)}"${g.id===F.space?" selected":""}>${esc(g.name)}</option>`).join("")}</optgroup>`).join("")}
-
-function formView(){$("tt").textContent="Abisu berria";
+function gelaOpts(){const mine=new Set(GROUPS[TALDE]||[]),srt=(a,b)=>a.name.localeCompare(b.name,"es",{numeric:true}),opt=(g,ig)=>`<option value="${esc(g.id)}"${g.id===F.space?" selected":""}>${esc(gName(g,ig))}</option>`;
+ const first=GELAK.filter(g=>mine.has(g.id)).sort(srt),z={};GELAK.filter(g=>!mine.has(g.id)).forEach(g=>{(z[g.zone||"Besteak"]=z[g.zone||"Besteak"]||[]).push(g)});
+ return `<option value="">— Aukeratu gela edo lekua —</option>`+(first.length?`<optgroup label="${esc(TL)}">${first.map(g=>opt(g,true)).join("")}</optgroup>`:"")+
+  Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${first.length?"Beste lekuak · ":""}${esc(k)}">${z[k].sort(srt).map(g=>opt(g,false)).join("")}</optgroup>`).join("")}
+function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  show(`${SENT?`<div class="ok">✓ Abisua bidalita. Mantentzeak jaso du; behean ikusiko duzu nola doan.</div>`:""}
  <label for="fS">Gela / lekua</label><select id="fS">${gelaOpts()}</select>
  <label for="fT">Zer gertatzen da?</label><textarea id="fT" maxlength="2000" placeholder="Adib.: leihoaren pertsiana ez da igotzen, erdian trabatuta dago.">${esc(F.text)}</textarea>
@@ -102,15 +105,17 @@ async function shrink(file){const url=URL.createObjectURL(file);try{const im=awa
 async function send(){const e=$("fE"),b=$("fGo");e.textContent="";
  if(!F.space){e.textContent="Aukeratu gela edo lekua.";$("fS").focus();return}
  if(!F.text.trim()){e.textContent="Idatzi zer gertatzen den.";$("fT").focus();return}
- const g=GELAK.find(x=>x.id===F.space);b.disabled=true;b.textContent="Bidaltzen…";
+ const g=GELAK.find(x=>x.id===F.space),ig=g&&(GROUPS[TALDE]||[]).includes(g.id);b.disabled=true;b.textContent="Bidaltzen…";
  try{await FB.collection("abisuak").add({email:U.email,name:U.displayName||U.email,space:F.space,spaceName:g?g.name:"",text:F.text.trim().slice(0,2000),prio:F.prio,photo:F.photo||"",at:Date.now(),status:"berria"});
   F.text="";F.photo="";F.prio="media";SENT=true;formView();scrollTo(0,0)}
  catch(x){b.disabled=false;b.textContent="Bidali abisua";e.textContent="Ezin izan da bidali ("+(x&&x.code||"errorea")+"). Saiatu berriro."}}
 
 async function signedIn(u){U=u;$("out").hidden=false;$("st").textContent="👤 "+(u.displayName||u.email);show(`<div class="center"><p>Kargatzen…</p></div>`);
- try{const d=await FB.collection("abisua_gelak").doc("list").get();GELAK=(d.exists&&d.data().spaces)||[]}
+ try{const d=await FB.collection("abisua_gelak").doc("list").get();GELAK=(d.exists&&d.data().spaces)||[];GROUPS=(d.exists&&d.data().groups)||{}}
  catch(e){if(e&&e.code==="permission-denied")return deniedView();show(`<div class="center"><p>Ezin izan da kargatu. Egiaztatu Interneterako konexioa.</p></div>`);return}
- F.space=GELAK.some(g=>g.id===urlGela)?urlGela:(GELAK.some(g=>g.id===LS.get("abisua_gela"))?LS.get("abisua_gela"):"");
+ const lg=LS.get("abisua_gela"),inT=id=>!TALDE||!(GROUPS[TALDE]||[]).length||(GROUPS[TALDE]||[]).includes(id);
+ F.space=GELAK.some(g=>g.id===urlGela)?urlGela:(GELAK.some(g=>g.id===lg)&&inT(lg)?lg:"");
+ if(TALDE)$("tt").textContent="Abisua · "+TL;
  formView();
  if(unsub)unsub();unsub=FB.collection("abisuak").where("email","==",u.email).onSnapshot(s=>{MINE=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));const m=$("mine");if(m)m.innerHTML=mineHtml()},()=>{})}
 
