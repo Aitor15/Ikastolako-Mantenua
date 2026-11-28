@@ -1,13 +1,124 @@
-<!doctype html><html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abisua · Mantentzea</title>
-<link rel="icon" href="icon-192.png"><style>
-:root{color-scheme:dark}body{margin:0;background:#0b1220;color:#e6ecf5;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-.top{padding:18px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1c2840}
-.top img{width:40px;height:40px;border-radius:9px;background:#fff}.tt{font-weight:800;color:#ffb627;font-size:20px}.st{font-size:12px;color:#8ea0bd}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-h1{font-size:20px;margin:14px 0 8px}p{color:#9fb0cb;max-width:320px;line-height:1.45;margin:0 0 6px}
-.b{margin-top:18px;background:#22324b;color:#ffcf6b;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700}
-</style></head><body>
-<div class="top"><img src="icon-192.png" alt=""><div><div class="tt">Abisua</div><div class="st">Mantentze-lanei abisatu</div></div></div>
-<main><div style="font-size:48px">🛠️</div><h1>Zerbait apurtuta dago?</h1>
-<p>Laster hemendik abisatu ahal izango diozu mantentzeari: gela, zer gertatzen den eta argazki bat.</p>
-<span class="b">Prestatzen · laster</span></main></body></html>
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Abisua · Mantentzea</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--sf:#131d33;--ln:#22314f;--in:#15203a;--inl:#2a3a5c;--tx:#e6ecf5;--mu:#8ea0bd;--acc:#ffb627;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+.top{padding:calc(14px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1c2840;position:sticky;top:0;background:var(--bg);z-index:2}
+.top img{width:40px;height:40px;border-radius:9px;background:#fff;flex:none}
+.tt{font-weight:800;color:var(--acc);font-size:20px;line-height:1.1}.st{font-size:12px;color:var(--mu);margin-top:2px}
+.grow{flex:1}
+.out{background:none;border:1px solid var(--inl);color:var(--mu);border-radius:9px;padding:6px 10px;font-size:12px}
+main{max-width:520px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+.center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font-size:20px;margin:14px 0 8px}p{color:#9fb0cb;line-height:1.45;margin:0 0 6px}
+label{display:block;font-size:12px;color:#9fb0cb;margin:14px 0 6px;font-weight:600}
+select,textarea{width:100%;background:var(--in);border:1px solid var(--inl);border-radius:10px;padding:12px;font:inherit;font-size:16px;color:var(--tx)}
+textarea{min-height:96px;resize:vertical}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:11px 4px;border-radius:9px;background:var(--in);border:1px solid var(--inl);color:var(--tx);font:inherit;font-size:14px}
+.seg button.on{background:var(--acc);color:#1a1200;font-weight:700;border-color:var(--acc)}
+.seg button.on[data-p="alta"]{background:#ff6b6b;border-color:#ff6b6b;color:#2a0505}
+.ph{min-height:72px;border:1.5px dashed #34476d;border-radius:10px;display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:14px;color:#9fb0cb;cursor:pointer}
+.ph img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.ph .x{margin-left:auto;background:none;border:0;color:var(--mu);font-size:20px}
+.btn{display:block;width:100%;margin-top:18px;background:var(--acc);color:#1a1200;font-weight:800;text-align:center;padding:14px;border-radius:12px;font-size:16px;border:0;font-family:inherit}
+.btn:disabled{opacity:.6}
+.btn2{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
+.g{background:#fff;color:#222;font-weight:700;padding:14px 22px;border-radius:12px;font-size:15px;display:flex;gap:10px;justify-content:center;align-items:center;border:0;font-family:inherit;width:100%;max-width:320px}
+.g b{color:#4285f4;font-size:19px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.s-berria{background:#3a2a0a;color:#ffcf6b}.s-onartuta{background:#12304f;color:#8fc4ff}.s-eginda{background:#0f3a2a;color:#5fe0a5}.s-baztertuta{background:#2a2f3a;color:#aab4c4}
+.sm{font-size:12px;color:var(--mu)}.h{font-weight:700;font-size:15px}
+.txt{font-size:14px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.sec{font-size:13px;font-weight:700;color:#9fb0cb;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.04em}
+.err{color:#ff9a9a;font-size:13px;margin-top:10px;min-height:1em}
+.ok{background:#0f3a2a;border:1px solid #1d6b4c;color:#bdf5dc;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="top"><img src="icon-192.png" alt=""><div><div class="tt" id="tt">Abisua</div><div class="st" id="st">Mantentze-lanei abisatu</div></div><span class="grow"></span><button class="out" id="out" hidden>Irten</button></div>
+<main id="m"><div class="center"><p>Kargatzen…</p></div></main>
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const DOMAIN="zarauzkoikastola.eus";
+const PR={baja:"Ez du presarik",media:"Laster",alta:"Larria"};
+const STN={berria:"Bidalita",onartuta:"Onartuta",eginda:"✓ Eginda",baztertuta:"Ez da egingo"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=ms=>{if(!ms)return"";const d=new Date(ms),n=new Date(),hm=d.toTimeString().slice(0,5);
+ if(d.toDateString()===n.toDateString())return"gaur "+hm;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return"atzo "+hm;
+ const M=["urt.","ots.","mar.","api.","mai.","eka.","uzt.","abu.","ira.","urr.","aza.","abe."];return M[d.getMonth()]+" "+d.getDate()+" · "+hm};
+let FB,U,GELAK=[],MINE=[],F={space:"",text:"",prio:"media",photo:""},SENT=false,unsub=null;
+const urlGela=new URLSearchParams(location.search).get("gela")||"";
+
+function show(h){$("m").innerHTML=h}
+function loginView(msg){$("out").hidden=true;$("tt").textContent="Abisua";$("st").textContent="Mantentze-lanei abisatu";
+ show(`<div class="center"><div style="font-size:48px">🛠️</div><h1>Zerbait apurtuta dago?</h1><p style="max-width:320px;margin-bottom:24px">Sartu ikastolako Google kontuarekin eta abisatu mantentzeari.</p>
+ <button class="g" id="gIn"><b>G</b> Sartu Google-rekin</button><p class="sm" style="margin-top:12px">@${DOMAIN} kontuak bakarrik</p><div class="err" id="gE">${esc(msg||"")}</div></div>`);
+ $("gIn").onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  try{await firebase.auth().signInWithPopup(p)}catch(e){if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"))return firebase.auth().signInWithRedirect(p);
+   if(e&&e.code==="auth/popup-closed-by-user")return;$("gE").textContent="Ezin izan da sartu ("+(e&&e.code||"errorea")+")"}}}
+function deniedView(){$("out").hidden=false;show(`<div class="center"><div style="font-size:40px">🔒</div><h1>Kontu honek ez du baimenik</h1><p>${esc(U.email)}</p><p class="sm">Sartu ikastolako kontuarekin (@${DOMAIN}).</p><button class="btn btn2" id="other" style="max-width:320px">Beste kontu batekin sartu</button></div>`);$("other").onclick=()=>firebase.auth().signOut()}
+
+function gelaOpts(){const z={};GELAK.forEach(g=>{(z[g.zone||"Besteak"]=z[g.zone||"Besteak"]||[]).push(g)});
+ return `<option value="">— Aukeratu gela edo lekua —</option>`+Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${esc(k)}">${z[k].sort((a,b)=>a.name.localeCompare(b.name,"es",{numeric:true})).map(g=>`<option value="${esc(g.id)}"${g.id===F.space?" selected":""}>${esc(g.name)}</option>`).join("")}</optgroup>`).join("")}
+
+function formView(){$("tt").textContent="Abisu berria";
+ show(`${SENT?`<div class="ok">✓ Abisua bidalita. Mantentzeak jaso du; behean ikusiko duzu nola doan.</div>`:""}
+ <label for="fS">Gela / lekua</label><select id="fS">${gelaOpts()}</select>
+ <label for="fT">Zer gertatzen da?</label><textarea id="fT" maxlength="2000" placeholder="Adib.: leihoaren pertsiana ez da igotzen, erdian trabatuta dago.">${esc(F.text)}</textarea>
+ <label>Premia</label><div class="seg" id="fP">${Object.entries(PR).map(([k,v])=>`<button type="button" data-p="${k}" class="${F.prio===k?"on":""}">${v}</button>`).join("")}</div>
+ <label>Argazkia (aukerakoa)</label><div class="ph" id="fPh">${F.photo?`<img src="${F.photo}" alt=""><span>Argazkia aldatu</span><button class="x" id="fPx" type="button" aria-label="Kendu">✕</button>`:"📷 Argazkia atera edo aukeratu"}</div>
+ <input type="file" id="fF" accept="image/*" hidden>
+ <button class="btn" id="fGo">Bidali abisua</button><div class="err" id="fE"></div>
+ <div class="sec">Nire abisuak</div><div id="mine">${mineHtml()}</div>`);
+ $("fS").onchange=e=>{F.space=e.target.value;LS.set("abisua_gela",F.space)};
+ $("fT").oninput=e=>F.text=e.target.value;
+ $("fP").querySelectorAll("button").forEach(b=>b.onclick=()=>{F.prio=b.dataset.p;$("fP").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+ $("fPh").onclick=e=>{if(e.target.id==="fPx"){e.stopPropagation();F.photo="";formView();return}$("fF").click()};
+ $("fF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("fPh").textContent="Prestatzen…";try{F.photo=await shrink(f)}catch(x){F.photo=""}formView();if(!F.photo&&f)$("fE").textContent="Ezin izan da argazkia kargatu"};
+ $("fGo").onclick=send}
+
+function mineHtml(){if(!MINE.length)return`<p class="sm">Oraindik ez duzu abisurik bidali.</p>`;
+ return MINE.slice(0,30).map(a=>`<div class="card"><div class="row"><span class="h">${esc(a.spaceName||"")}</span><span class="b s-${esc(a.status)}">${STN[a.status]||esc(a.status)}</span></div><div class="txt">${esc(a.text)}</div><div class="sm">${fmt(a.at)}${a.status==="eginda"&&a.doneAt?" · konponduta "+fmt(a.doneAt):""}</div></div>`).join("")}
+
+async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+ for(const [mx,q] of [[1280,.72],[1024,.6],[800,.5]]){const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",q);if(d.length<800000)return d}throw new Error("big")}finally{URL.revokeObjectURL(url)}}
+
+async function send(){const e=$("fE"),b=$("fGo");e.textContent="";
+ if(!F.space){e.textContent="Aukeratu gela edo lekua.";$("fS").focus();return}
+ if(!F.text.trim()){e.textContent="Idatzi zer gertatzen den.";$("fT").focus();return}
+ const g=GELAK.find(x=>x.id===F.space);b.disabled=true;b.textContent="Bidaltzen…";
+ try{await FB.collection("abisuak").add({email:U.email,name:U.displayName||U.email,space:F.space,spaceName:g?g.name:"",text:F.text.trim().slice(0,2000),prio:F.prio,photo:F.photo||"",at:Date.now(),status:"berria"});
+  F.text="";F.photo="";F.prio="media";SENT=true;formView();scrollTo(0,0)}
+ catch(x){b.disabled=false;b.textContent="Bidali abisua";e.textContent="Ezin izan da bidali ("+(x&&x.code||"errorea")+"). Saiatu berriro."}}
+
+async function signedIn(u){U=u;$("out").hidden=false;$("st").textContent="👤 "+(u.displayName||u.email);show(`<div class="center"><p>Kargatzen…</p></div>`);
+ try{const d=await FB.collection("abisua_gelak").doc("list").get();GELAK=(d.exists&&d.data().spaces)||[]}
+ catch(e){if(e&&e.code==="permission-denied")return deniedView();show(`<div class="center"><p>Ezin izan da kargatu. Egiaztatu Interneterako konexioa.</p></div>`);return}
+ F.space=GELAK.some(g=>g.id===urlGela)?urlGela:(GELAK.some(g=>g.id===LS.get("abisua_gela"))?LS.get("abisua_gela"):"");
+ formView();
+ if(unsub)unsub();unsub=FB.collection("abisuak").where("email","==",u.email).onSnapshot(s=>{MINE=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));const m=$("mine");if(m)m.innerHTML=mineHtml()},()=>{})}
+
+if(!window.FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||!window.firebase)show(`<div class="center"><p>Ezin da kargatu. Egiaztatu Interneterako konexioa.</p></div>`);
+else{firebase.initializeApp(FIREBASE_CONFIG);FB=firebase.firestore();
+ $("out").onclick=()=>firebase.auth().signOut();
+ firebase.auth().getRedirectResult().catch(e=>{if(e&&e.code)loginView("Ezin izan da sartu ("+e.code+")")});
+ firebase.auth().onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}SENT=false;if(u)signedIn(u);else loginView()})}
+</script>
+</body>
+</html>

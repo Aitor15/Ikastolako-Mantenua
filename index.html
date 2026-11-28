@@ -381,6 +381,13 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .zsh.hbig.salow{border-color:rgba(255,107,107,.55)}
 .slogo{display:inline-flex;align-items:center;background:#fff;border-radius:7px;padding:3px 8px;height:30px;box-sizing:border-box;vertical-align:middle;margin-right:4px}.slogo img{height:22px;width:auto;display:block}
 .saev{margin:0 0 6px 10px;padding-left:10px;border-left:2px solid rgba(120,160,220,.35)}
+.abox{background:var(--surface);border:1px solid #6b5212;border-radius:16px;padding:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.abh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px;background:linear-gradient(90deg,#22324b,#2d4366);border-radius:12px;padding:11px 14px}.abh b{color:var(--acc)}
+.acard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.acard.p-alta{border-color:#7a2a2a}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:8px}.ah{font-weight:700}.ah small{font-weight:500;opacity:.65}
+.atx{font-size:14px;white-space:pre-wrap;word-break:break-word}.ams{font-size:12px;opacity:.7}
+.aph{width:44px;height:44px;object-fit:cover;border-radius:8px;cursor:pointer;flex:none}
+.aacts{display:flex;gap:8px}.aacts .btn{flex:1}
 </style>
 
 <div class="wrap">
@@ -487,13 +494,38 @@ function progCard(){const dn=tasks.filter(t=>!open(t)).length,op=tasks.filter(op
  return `<div class="prog2"><span>Guztira egindakoak: <b class="pd">${dn}</b></span></div>`}
 function drawRooms(V){
  if(!spaces.length){V.innerHTML=`<div class="empty"><p>Oraindik ez dago espaziorik.<br>Gehitu gelak, komunak, kiroldegia, patioa… lanak idazten hasteko.</p><button class="btn pri" id="eAdd">+ Espazioa gehitu</button></div>`;$("eAdd").onclick=()=>editSpace();return}
- V.innerHTML=progCard()+zones().map(z=>{const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
+ V.innerHTML=abiBox()+progCard()+zones().map(z=>{const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
   return `<section class="zone"><button class="zh zs-${zp.length?(zu?"rr":"ry"):"rg"}${o?" open":""}" data-tg="${esc(z)}" aria-expanded="${o}"><span class="zn">${esc(z)}</span><span class="zc">${zs.length} gela · <b class="zdn">${zd}</b> eginda</span><span class="zbt">${zp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button><div class="grid${o&&z===ZJ?" anim":""}"${o?"":" hidden"}>${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{
   const ts=tasks.filter(t=>t.space===s.id&&open(t)),u=ts.some(t=>t.prio==="alta"||late(t));
   return `<div class="room rs-${ts.length?(u?"rr":"ry"):"rg"}${u?" has-urg":""}${ts.length?"":" clear"}${s.phone?"":""}" data-r="${esc(s.id)}" role="button" tabindex="0">${u?'<span class="dot" aria-label="Premiazkoak ditu"></span>':""}<h3>${esc(s.name)}</h3>${tutName(s)&&hasTutor(s.zone,s.name)?`<span class="tut">${esc(tutName(s))}</span>`:""}<span class="meta">${ts.length?ts.length+" egiteko":"✓ Egunean"}</span></div>`}).join("")}<button class="room addroom" data-z="${esc(z)}">+ Gehitu ${esc(z)} taldean</button></div></section>`}).join("");
  V.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const z=b.dataset.tg;OZ=OZ.includes(z)?[]:[z];ZJ=OZ[0]||null;LSset("mnt_open",OZ);render();ZJ=null});
  V.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>editSpace(null,b.dataset.z));
- V.querySelectorAll("[data-r]").forEach(b=>{b.onclick=e=>{if(e.target.closest(".rcall"))return;room=b.dataset.r;render();animV();scrollTo(0,0)};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}}});{const ea=$("eAdd");if(ea)ea.onclick=()=>editSpace()}}
+ V.querySelectorAll("[data-r]").forEach(b=>{b.onclick=e=>{if(e.target.closest(".rcall"))return;room=b.dataset.r;render();animV();scrollTo(0,0)};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}}});{const ea=$("eAdd");if(ea)ea.onclick=()=>editSpace()}bindAbi(V)}
+/* ---------- Abisuak (langileen abisuak, abisua.html) ---------- */
+const ABP={baja:"Ez du presarik",media:"Laster",alta:"Larria"};
+const abiWhen=ms=>{if(!ms)return"";const d=new Date(ms);return fmtD(d.toISOString().slice(0,10))+" "+d.toTimeString().slice(0,5)};
+function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),j=JSON.stringify(L);
+ if(j===ABIPUB)return;FB.collection("abisua_gelak").doc("list").get().then(d=>{if(d.exists&&JSON.stringify((d.data().spaces||[]).slice().sort((a,b)=>a.id<b.id?-1:1))===j){ABIPUB=j;return}
+  return FB.collection("abisua_gelak").doc("list").set({spaces:L,at:Date.now()}).then(()=>ABIPUB=j)}).catch(()=>{})},1500)}
+function abiSync(){if(!FB)return;ABI.forEach(a=>{if(a.status!=="onartuta"||!a.task)return;const t=ALL.find(x=>x.id===a.task);
+ if(t&&t.status==="hecho")FB.collection("abisuak").doc(a.id).update({status:"eginda",doneAt:Date.now()}).catch(()=>{});
+ else if(!t&&ALL.length)FB.collection("abisuak").doc(a.id).update({status:"baztertuta"}).catch(()=>{})})}
+function abiBox(){const N=ABI.filter(a=>a.status==="berria").sort((a,b)=>(PO[a.prio]??1)-(PO[b.prio]??1)||(b.at||0)-(a.at||0));if(!N.length)return"";
+ return `<section class="abox"><div class="abh"><span>📥 Abisu berriak</span><b>${N.length}</b></div>${N.map(a=>{const s=sp(a.space);return `<div class="acard p-${esc(a.prio)}"><div class="arow"><span class="ah">${esc(s?s.name:a.spaceName||"?")}${s&&s.zone?` <small>${esc(s.zone)}</small>`:""}</span><span class="pill ${esc(a.prio)}">${esc(ABP[a.prio]||"")}</span></div>
+ <div class="atx">${esc(a.text)}</div><div class="arow"><span class="ams">👤 ${esc(a.name||a.email)} · ${abiWhen(a.at)}</span>${a.photo?`<img class="aph" src="${a.photo}" data-aph="${esc(a.id)}" alt="Argazkia">`:""}</div>
+ <div class="aacts"><button class="btn pri sm" data-aok="${esc(a.id)}">➜ Lan bihurtu</button><button class="btn sm" data-ano="${esc(a.id)}">Baztertu</button></div></div>`}).join("")}</section>`}
+function abiPhoto(id){const a=ABI.find(x=>x.id===id);if(!a||!a.photo)return;sheet(`<h3>${esc(a.spaceName||"")} · argazkia</h3><img src="${a.photo}" alt="" style="width:100%;border-radius:12px"><div class="note">👤 ${esc(a.name||a.email)} · ${abiWhen(a.at)}</div><div class="acts"><span class="grow"></span><button class="btn" id="apC">Itxi</button></div>`);$("apC").onclick=close}
+function abiInTask(id){const a=ABI.find(x=>x.id===id);if(!a)return"";return `<div class="note">📥 Abisua: ${esc(a.name||a.email)} · ${abiWhen(a.at)}${a.photo?`<br><img src="${a.photo}" alt="" style="max-width:100%;max-height:220px;border-radius:10px;margin-top:6px">`:""}</div>`}
+function bindAbi(V){
+ V.querySelectorAll("[data-aph]").forEach(i=>i.onclick=()=>abiPhoto(i.dataset.aph));
+ V.querySelectorAll("[data-aok]").forEach(b=>b.onclick=()=>{const a=ABI.find(x=>x.id===b.dataset.aok);if(!a)return;
+  const s=sp(a.space)||spaces[0],first=a.text.split("\n")[0];
+  const t={id:uid("t"),ot:nextOT(),space:s.id,title:first.length>80?first.slice(0,77)+"…":first,prio:a.prio in PR?a.prio:"media",status:"pend",due:"",
+   notes:`Abisua: ${a.name||""} <${a.email}> · ${abiWhen(a.at)}\n${a.text}`,created:newCreated(),doneAt:"",abisua:a.id};
+  saveTask(t);a.status="onartuta";a.task=t.id;FB.collection("abisuak").doc(a.id).update({status:"onartuta",task:t.id,acceptedAt:Date.now()}).catch(()=>toast("Ezin izan da abisua eguneratu"));
+  toast("Lana sortuta: OT-"+String(t.ot).padStart(4,"0"));render();editTask(t)});
+ V.querySelectorAll("[data-ano]").forEach(b=>b.onclick=()=>{if(b.dataset.a!=="1"){b.dataset.a="1";b.textContent="Ziur?";return}
+  const a=ABI.find(x=>x.id===b.dataset.ano);if(!a)return;a.status="baztertuta";FB.collection("abisuak").doc(a.id).update({status:"baztertuta"}).catch(()=>toast("Ezin izan da eguneratu"));render()})}
 function taskRow(t,showSpace){const s=sp(t.space);
  return `<div class="task p-${t.prio}${open(t)?"":" done"}"><button class="chk" data-c="${esc(t.id)}" aria-label="${open(t)?"Eginda markatu":"Berriz ireki"}">${open(t)?"":"✓"}</button>
  <div class="tb" data-e="${esc(t.id)}"><div class="tt">${esc(t.title)}</div><div class="ts"><span class="ot">OT-${String(t.ot).padStart(4,"0")}</span>${SY!=="all"&&yr(t.created)!==SY?`<span class="late">${yr(t.created)} ikasturtekoa</span>`:""}${showSpace&&s?`<span>${esc(s.name)}</span>`:""}${t.due?`<span class="${late(t)?"late":""}">${late(t)?"Epez kanpo · ":"Epea: "}${fmtD(t.due)}</span>`:""}${t.status==="hecho"&&t.doneAt?`<span>Eginda ${fmtD(t.doneAt)}</span>`:""}</div></div>
@@ -711,7 +743,7 @@ function calSheet(k){const C=syCals();if(!C[k])return;let R=JSON.parse(JSON.stri
    $("caN").onclick=draw;$("caYs").onclick=()=>{if(!DB){toast("Bertsio honetan ezin da");return}DB.collection("synco_cmd").add({cal:k,rows:JSON.stringify(R),by:(typeof FBU!=="undefined"&&FBU&&FBU.email)||"",at:Date.now(),status:"pending"}).then(()=>{toast("Bidalita. Minutu batean aplikatuko da.");close()}).catch(()=>toast("Ezin izan da bidali"))}}};
  draw()}
 /* ---------- SALTO Space (ikastolako ordenagailuko script-etik) ---------- */
-let SALTO={},SAF="";
+let SALTO={},SAF="",ABI=[],ABIPUB="";
 const SAEV=[[/^Door opened \(key\)$/i,"Atea irekita (giltza)"],[/^Door opened \(inside handle\)$/i,"Atea irekita (barruko heldulekua)"],[/^Door opened \(mechanical key\)$/i,"Atea irekita (giltza mekanikoa)"],[/^Start office mode$/i,"Pasa-modua hasi"],[/^End office mode$/i,"Pasa-modua amaitu"],[/^Key updated \(online\)$/i,"Giltza eguneratua (online)"],[/^Door closed$/i,"Atea itxita"],[/^Door left open$/i,"Atea irekita geratu da"],[/^Intrusion$/i,"Intrusioa"],[/^Access denied/i,"Sarbidea ukatua"]];
 const saDesc=d=>{for(const[r,t]of SAEV)if(r.test(d||""))return t;return d||""};
 const saWarn=d=>/not completely|denied|left open|intrusion|tamper|forced|alarm|low battery|warning|error|invalid|expired/i.test(d||"");
@@ -1602,6 +1634,7 @@ function editTask(t,pre){const n=!t;t=t?cl(t):Object.assign({id:uid("t"),ot:next
  <label class="f">Egoera<select id="tE">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===t.status?" selected":""}>${v}</option>`).join("")}</select></label></div>
  <label class="f">Epemuga<input type="date" id="tD" value="${esc(t.due)}"></label>
  <label class="f">Oharrak<textarea id="tN" placeholder="Behar den materiala, nork abisatu duen, aurrekontua…">${esc(t.notes)}</textarea></label>
+ ${t.abisua?abiInTask(t.abisua):""}
  ${n?"":`<div class="note">Sortua: ${fmtD(t.created)}${t.doneAt?" · eginda: "+fmtD(t.doneAt):""}</div>`}
  <div class="acts">${n?"":'<button class="btn danger" id="tX">Ezabatu</button>'}<span class="grow"></span><button class="btn" id="tC">Utzi</button><button class="btn pri" id="tG">Gorde</button></div>`);
  if(n)setTimeout(()=>$("tT").focus(),0);
@@ -1674,7 +1707,8 @@ let SUBS=[];
 function start(){const err=e=>{if(e&&e.code==="permission-denied")denied(FBU);else toast("Ez dago konexiorik datuekin. Kargatu berriro orria.")};
  DB=FB;spaces=[];ALL=[];events=[];revs=[];docs=[];staff=[];render();
  const on=(c,f)=>SUBS.push(FB.collection(c).onSnapshot(f,err));
- on("spaces",s=>{spaces=s.docs.map(d=>({id:d.id,...cl(d.data())}));render();imp(s)});
+ on("spaces",s=>{spaces=s.docs.map(d=>({id:d.id,...cl(d.data())}));render();imp(s);abiPub()});
+ on("abisuak",s=>{ABI=s.docs.map(d=>({id:d.id,...d.data()}));abiSync();render()});
  on("config",s=>{{const dd=s.docs.find(x=>x.id==="datadis");ELCFG=(dd&&cl(dd.data()))||{};const fz=s.docs.find(x=>x.id==="fusion");FSCFG=(fz&&cl(fz.data()))||{};fsAuto();const sy=s.docs.find(x=>x.id==="synco");SYN=(sy&&cl(sy.data()))||{};syAuto();const sa=s.docs.find(x=>x.id==="salto");SALTO=(sa&&cl(sa.data()))||{};const kn=s.docs.find(x=>x.id==="kon");KONCFG=(kn&&cl(kn.data()))||{}}const d=s.docs.find(x=>x.id==="order");const z=d&&cl(d.data()).zones;const rg=s.docs.find(x=>x.id==="rgroups");RGL=(rg&&cl(rg.data()).logos)||{};const rf=s.docs.find(x=>x.id==="rgfiles");RGF=(rf&&cl(rf.data()).files)||{};const cm=s.docs.find(x=>x.id==="companies");DCO=(cm&&cl(cm.data()).list)||[];DCG=(cm&&cl(cm.data()).gremio)||{};GREM=(cm&&cl(cm.data()).gremios)||GREM0.slice();const sgd=s.docs.find(x=>x.id==="staffgroups");STG=[...new Set(((sgd&&cl(sgd.data()).list)||STG0).map(sgRen))];STP=(sgd&&cl(sgd.data()).parents)||[];SGP=(sgd&&cl(sgd.data()).parentOf)||{};if(Array.isArray(z))ZU=z;render()});
  on("staff",s=>{staff=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
  on("meters",s=>{meters=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
@@ -1685,7 +1719,7 @@ function start(){const err=e=>{if(e&&e.code==="permission-denied")denied(FBU);el
  on("docs",s=>{docs=s.docs.map(d=>({id:d.id,...cl(d.data())}));render();if(!$("ov").hidden&&window._docRefresh)window._docRefresh()});
  on("revs",s=>{revs=splitRevs(s.docs.map(d=>({id:d.id,...cl(d.data())})));render()});
  on("events",s=>{events=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
- on("tasks",s=>{ALL=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()})}
+ on("tasks",s=>{ALL=s.docs.map(d=>({id:d.id,...cl(d.data())}));abiSync();render()})}
 /* datuak inportatu (Claude-tik ekarritako kopia) eta kopia deskargatu */
 function imp(s){const want=location.hash==="#inportatu"||(!s.metadata.fromCache&&s.empty);$("impBar").hidden=!want}
 async function doImport(file){const st=$("impS");try{const o=JSON.parse(await file.text());if(o.app!=="mantenua"||!o.collections)throw new Error("format");
