@@ -8,3 +8,6 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "231877710141",
   appId: "1:231877710141:web:3457d3798389f599fef554"
 };
+
+// Jakinarazpenak (Web Push) – gako publikoa, ez da sekretua.
+window.FIREBASE_VAPID = "BOQxkmcS4gEINE3PfDZ7yFMpBrxZ9gEwp0YfbUnKcsR2is3BU5qCHBRa_2S5RCZJ3cT-h-XdvYrOAmgtmmosGHk";
