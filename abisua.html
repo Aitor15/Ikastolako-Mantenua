@@ -78,7 +78,7 @@ function deniedView(){$("out").hidden=false;show(`<div class="center"><div style
 function gelaOpts(){const mine=new Set(GROUPS[TALDE]||[]),srt=(a,b)=>a.name.localeCompare(b.name,"es",{numeric:true}),opt=(g,ig)=>`<option value="${esc(g.id)}"${g.id===F.space?" selected":""}>${esc(gName(g,ig))}</option>`;
  const first=GELAK.filter(g=>mine.has(g.id)).sort(srt),z={};GELAK.filter(g=>!mine.has(g.id)).forEach(g=>{(z[g.zone||"Besteak"]=z[g.zone||"Besteak"]||[]).push(g)});
  return `<option value="">— Aukeratu gela edo lekua —</option>`+(first.length?`<optgroup label="${esc(TL)}">${first.map(g=>opt(g,true)).join("")}</optgroup>`:"")+
-  (first.length&&!ALLG?"":Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${first.length?"Beste lekuak · ":""}${esc(k)}">${z[k].sort(srt).map(g=>opt(g,false)).join("")}</optgroup>`).join(""))}
+  ((first.length||TALDE)&&!ALLG?"":Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${first.length?"Beste lekuak · ":""}${esc(k)}">${z[k].sort(srt).map(g=>opt(g,false)).join("")}</optgroup>`).join(""))}
 const z_has=(z,id)=>!!id&&Object.values(z).some(a=>a.some(g=>g.id===id));
 function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  show(`${SENT?`<div class="ok">✓ Abisua bidalita. Mantentzeak jaso du; behean ikusiko duzu nola doan.</div>`:""}
@@ -118,6 +118,7 @@ async function signedIn(u){U=u;$("out").hidden=false;$("st").textContent="👤 "
  if(TALDE)$("tt").textContent="Abisua · "+TL;
  F.who=F.who||LS.get("abisua_who")||"";
  formView();
+ if(TALDE&&!(GROUPS[TALDE]||[]).length){const e=$("fE");if(e)e.textContent="Talde honetako gelak oraindik ez daude prest. Saiatu geroago edo abisatu mantentzeari."}
  if(unsub)unsub();unsub=FB.collection("abisuak").where("email","==",u.email).onSnapshot(s=>{MINE=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));const m=$("mine");if(m)m.innerHTML=mineHtml()},()=>{})}
 
 if(!window.FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||!window.firebase)show(`<div class="center"><p>Ezin da kargatu. Egiaztatu Interneterako konexioa.</p></div>`);

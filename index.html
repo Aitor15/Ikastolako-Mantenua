@@ -562,7 +562,7 @@ function qrDefault(){const N=s=>qN(s.name),Z=s=>qN(s.zone),g={};QRN.forEach(k=>g
   if(/^LH[3-6]/.test(c)||LHx.includes(n)||(z==="LH"&&!/^LH[12][A-Z]?$/.test(c)))g.LH.push(s.id);
   if(z==="DBH")g.DBH.push(s.id);
   if(z==="IXPILLA")g.IXPILLA.push(s.id);
-  if(z==="SUKALDEA"||(n==="SUKALDEA"&&z==="BESTEAK"))g.SUKALDEA.push(s.id)});return g}
+  if(z==="SUKALDEA"||n==="SUKALDEA")g.SUKALDEA.push(s.id)});return g}
 function qrGroups(){if(!QRCFG||!QRCFG.groups)return qrDefault();const ok=new Set(spaces.map(s=>s.id)),d=qrDefault(),g={};QRN.forEach(k=>g[k]=(QRCFG.groups[k]||d[k]||[]).filter(id=>ok.has(id)));return g}
 function qrEdit(){const G=qrGroups(),cur=new Set(G[QRT]||[]);
  const byZ={};spaces.forEach(s=>(byZ[s.zone||"Solairurik gabe"]=byZ[s.zone||"Solairurik gabe"]||[]).push(s));
