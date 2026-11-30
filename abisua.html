@@ -20,7 +20,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-i
 .center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 h1{font-size:20px;margin:14px 0 8px}p{color:#9fb0cb;line-height:1.45;margin:0 0 6px}
 label{display:block;font-size:12px;color:#9fb0cb;margin:14px 0 6px;font-weight:600}
-select,textarea{width:100%;background:var(--in);border:1px solid var(--inl);border-radius:10px;padding:12px;font:inherit;font-size:16px;color:var(--tx)}
+select,textarea,input{width:100%;background:var(--in);border:1px solid var(--inl);border-radius:10px;padding:12px;font:inherit;font-size:16px;color:var(--tx)}
 textarea{min-height:96px;resize:vertical}
 .seg{display:flex;gap:6px}.seg button{flex:1;padding:11px 4px;border-radius:9px;background:var(--in);border:1px solid var(--inl);color:var(--tx);font:inherit;font-size:14px}
 .seg button.on{background:var(--acc);color:#1a1200;font-weight:700;border-color:var(--acc)}
@@ -53,7 +53,7 @@ textarea{min-height:96px;resize:vertical}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const DOMAIN="zarauzkoikastola.eus";
-const PR={baja:"Ez du presarik",media:"Laster",alta:"Larria"};
+const PR={media:"Arrunta",alta:"Larria"};
 const STN={berria:"Bidalita",onartuta:"Onartuta",eginda:"✓ Eginda",baztertuta:"Ez da egingo"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -61,9 +61,9 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const fmt=ms=>{if(!ms)return"";const d=new Date(ms),n=new Date(),hm=d.toTimeString().slice(0,5);
  if(d.toDateString()===n.toDateString())return"gaur "+hm;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return"atzo "+hm;
  const M=["urt.","ots.","mar.","api.","mai.","eka.","uzt.","abu.","ira.","urr.","aza.","abe."];return M[d.getMonth()]+" "+d.getDate()+" · "+hm};
-let FB,U,GELAK=[],GROUPS={},ALLG=false,MINE=[],F={space:"",text:"",prio:"media",photo:""},SENT=false,unsub=null;
+let FB,U,GELAK=[],GROUPS={},ALLG=false,MINE=[],F={who:"",space:"",text:"",prio:"media"},SENT=false,unsub=null;
 const QS=new URLSearchParams(location.search),urlGela=QS.get("gela")||"",TALDE=(QS.get("t")||"").toUpperCase();
-const TL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua"}[TALDE]||TALDE;
+const TL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua",IXPILLA:"Ixpilla",SUKALDEA:"Sukaldea"}[TALDE]||TALDE;
 const gName=(g,inGroup)=>inGroup&&/^(HH|LH|DBH) IRAKASLE GELA$/i.test(String(g.name).trim())?"IRAKASLE GELA":g.name;
 
 function show(h){$("m").innerHTML=h}
@@ -82,33 +82,32 @@ function gelaOpts(){const mine=new Set(GROUPS[TALDE]||[]),srt=(a,b)=>a.name.loca
 const z_has=(z,id)=>!!id&&Object.values(z).some(a=>a.some(g=>g.id===id));
 function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  show(`${SENT?`<div class="ok">✓ Abisua bidalita. Mantentzeak jaso du; behean ikusiko duzu nola doan.</div>`:""}
+ <label for="fW">Nork idazten du?</label><input id="fW" maxlength="80" autocomplete="name" placeholder="Zure izena" value="${esc(F.who)}">
  <label for="fS">Gela / lekua</label><select id="fS">${gelaOpts()}</select>
  <label for="fT">Zer gertatzen da?</label><textarea id="fT" maxlength="2000" placeholder="Adib.: leihoaren pertsiana ez da igotzen, erdian trabatuta dago.">${esc(F.text)}</textarea>
  <label>Premia</label><div class="seg" id="fP">${Object.entries(PR).map(([k,v])=>`<button type="button" data-p="${k}" class="${F.prio===k?"on":""}">${v}</button>`).join("")}</div>
- <label>Argazkia (aukerakoa)</label><div class="ph" id="fPh">${F.photo?`<img src="${F.photo}" alt=""><span>Argazkia aldatu</span><button class="x" id="fPx" type="button" aria-label="Kendu">✕</button>`:"📷 Argazkia atera edo aukeratu"}</div>
- <input type="file" id="fF" accept="image/*" hidden>
  <button class="btn" id="fGo">Bidali abisua</button><div class="err" id="fE"></div>
  <div class="sec">Nire abisuak</div><div id="mine">${mineHtml()}</div>`);
  $("fS").onchange=e=>{if(e.target.value==="__all"){ALLG=true;F.space="";formView();$("fS").focus();return}F.space=e.target.value;LS.set("abisua_gela",F.space)};
  $("fT").oninput=e=>F.text=e.target.value;
  $("fP").querySelectorAll("button").forEach(b=>b.onclick=()=>{F.prio=b.dataset.p;$("fP").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
- $("fPh").onclick=e=>{if(e.target.id==="fPx"){e.stopPropagation();F.photo="";formView();return}$("fF").click()};
- $("fF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("fPh").textContent="Prestatzen…";try{F.photo=await shrink(f)}catch(x){F.photo=""}formView();if(!F.photo&&f)$("fE").textContent="Ezin izan da argazkia kargatu"};
+ $("fW").oninput=e=>{F.who=e.target.value;LS.set("abisua_who",F.who.trim())};
  $("fGo").onclick=send}
 
 function mineHtml(){if(!MINE.length)return`<p class="sm">Oraindik ez duzu abisurik bidali.</p>`;
- return MINE.slice(0,30).map(a=>`<div class="card"><div class="row"><span class="h">${esc(a.spaceName||"")}</span><span class="b s-${esc(a.status)}">${STN[a.status]||esc(a.status)}</span></div><div class="txt">${esc(a.text)}</div><div class="sm">${fmt(a.at)}${a.status==="eginda"&&a.doneAt?" · konponduta "+fmt(a.doneAt):""}</div></div>`).join("")}
+ return MINE.slice(0,30).map(a=>`<div class="card"><div class="row"><span class="h">${esc(a.spaceName||"")}</span><span class="b s-${esc(a.status)}">${STN[a.status]||esc(a.status)}</span></div><div class="txt">${esc(a.text)}</div><div class="sm">${fmt(a.at)}${a.name&&a.name!==a.email?" · "+esc(a.name):""}${a.status==="eginda"&&a.doneAt?" · konponduta "+fmt(a.doneAt):""}</div></div>`).join("")}
 
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
  for(const [mx,q] of [[1280,.72],[1024,.6],[800,.5]]){const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",q);if(d.length<800000)return d}throw new Error("big")}finally{URL.revokeObjectURL(url)}}
 
 async function send(){const e=$("fE"),b=$("fGo");e.textContent="";
+ if(!F.who.trim()){e.textContent="Idatzi zure izena.";$("fW").focus();return}
  if(!F.space){e.textContent="Aukeratu gela edo lekua.";$("fS").focus();return}
  if(!F.text.trim()){e.textContent="Idatzi zer gertatzen den.";$("fT").focus();return}
  const g=GELAK.find(x=>x.id===F.space),ig=g&&(GROUPS[TALDE]||[]).includes(g.id);b.disabled=true;b.textContent="Bidaltzen…";
- try{await FB.collection("abisuak").add({email:U.email,name:U.displayName||U.email,space:F.space,spaceName:g?g.name:"",text:F.text.trim().slice(0,2000),prio:F.prio,photo:F.photo||"",at:Date.now(),status:"berria"});
-  F.text="";F.photo="";F.prio="media";SENT=true;formView();scrollTo(0,0)}
+ try{await FB.collection("abisuak").add({email:U.email,name:F.who.trim().slice(0,80),space:F.space,spaceName:g?g.name:"",text:F.text.trim().slice(0,2000),prio:F.prio,photo:"",at:Date.now(),status:"berria"});
+  F.text="";F.prio="media";SENT=true;formView();scrollTo(0,0)}
  catch(x){b.disabled=false;b.textContent="Bidali abisua";e.textContent="Ezin izan da bidali ("+(x&&x.code||"errorea")+"). Saiatu berriro."}}
 
 async function signedIn(u){U=u;$("out").hidden=false;$("st").textContent="👤 "+(u.displayName||u.email);show(`<div class="center"><p>Kargatzen…</p></div>`);
@@ -117,6 +116,7 @@ async function signedIn(u){U=u;$("out").hidden=false;$("st").textContent="👤 "
  const lg=LS.get("abisua_gela"),inT=id=>!TALDE||!(GROUPS[TALDE]||[]).length||(GROUPS[TALDE]||[]).includes(id);
  F.space=GELAK.some(g=>g.id===urlGela)?urlGela:(GELAK.some(g=>g.id===lg)&&inT(lg)?lg:"");
  if(TALDE)$("tt").textContent="Abisua · "+TL;
+ F.who=F.who||LS.get("abisua_who")||"";
  formView();
  if(unsub)unsub();unsub=FB.collection("abisuak").where("email","==",u.email).onSnapshot(s=>{MINE=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));const m=$("mine");if(m)m.innerHTML=mineHtml()},()=>{})}
 

@@ -535,20 +535,35 @@ async function pushSheet(){if(pushSup()&&window.firebase&&!firebase.messaging)lo
  const t1=$("psT");if(t1)t1.onclick=()=>{FB.collection("push_test").add({token:tok,at:Date.now()}).then(()=>toast("Bidalita: segundo batzuetan iritsiko da")).catch(()=>toast("Ezin izan da bidali"))};
  const o1=$("psOff");if(o1)o1.onclick=async()=>{await pushOff();toast("Desaktibatuta");pushSheet()}}
 /* ---------- Abisuak (langileen abisuak, abisua.html) ---------- */
-const ABP={baja:"Ez du presarik",media:"Laster",alta:"Larria"};
+const ABP={baja:"Arrunta",media:"Arrunta",alta:"Larria"};
 const abiWhen=ms=>{if(!ms)return"";const d=new Date(ms);return fmtD(d.toISOString().slice(0,10))+" "+d.toTimeString().slice(0,5)};
-function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
+function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{qrMig1();const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
  if(j===ABIPUB)return;const ref=FB.collection("abisua_gelak").doc("list");ref.get().then(d=>{if(d.exists){const x=d.data();if(JSON.stringify([(x.spaces||[]).slice().sort((a,b)=>a.id<b.id?-1:1),x.groups||{}])===j){ABIPUB=j;return}}
   return ref.set({spaces:L,groups:G,at:Date.now()}).then(()=>ABIPUB=j)}).catch(()=>{})},1500)}
-const QRN=["PLAZA","HH","LH","DBH"],QRL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua"};
-function qrDefault(){const N=s=>String(s.name||"").toUpperCase().replace(/\s+/g," ").trim(),Z=s=>String(s.zone||"").toUpperCase(),g={PLAZA:[],HH:[],LH:[],DBH:[]};
- const PL=["ZAINTZA GELA","KATIUSKA GELA","PLASTIKA GELA","HH IRAKASLE GELA"],HHx=["PSIKOMOTRIZITATE GELA","LH IRAKASLE GELA","GH BULEGOA","GORPUTZ HEZKUNTZA BULEGOA"],LHx=["ENGLISH CORNER","LIBURUTEGIA","MUSIKA GELA"];
+const QRN=["PLAZA","HH","LH","DBH","IXPILLA","SUKALDEA"],QRL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua",IXPILLA:"Ixpilla",SUKALDEA:"Sukaldea"};
+// Abisuetarako gela berriak (behin bakarrik sortzen dira)
+const QR_NEW=[["LOGOPEDA","Besteak"],["HEZITZAILEA","Besteak"],["ORIENTATZAILEA","Besteak"],["MINTEGIA","DBH"],["KOBAZULOA","DBH"],["IRAKASLE GELA OHIA","DBH"],
+ ["PSIKO GELA","Ixpilla"],["KOMUNAK","Ixpilla"],["GELA 1","Ixpilla"],["GELA 2","Ixpilla"],
+ ["BILTEGIA","Sukaldea"],["BASURA GELA","Sukaldea"],["GARBIGUNEA","Sukaldea"],["SUKALDE HOTZA","Sukaldea"],["ALDAGELAK","Sukaldea"]];
+const QR_ADD={PLAZA:[["PLAZA",""]],HH:[["AUXILIADORAK",""],["LOGOPEDA","BESTEAK"],["HEZITZAILEA","BESTEAK"],["ORIENTATZAILEA","BESTEAK"]],DBH:[["MINTEGIA","DBH"],["KOBAZULOA","DBH"],["IRAKASLE GELA OHIA","DBH"]]};
+const qN=x=>String(x||"").toUpperCase().replace(/\s+/g," ").trim();
+function qrMig1(){if(!CFGOK||!spaces.length||(QRCFG&&QRCFG.mig1))return;
+ QR_NEW.forEach(([n,z])=>{if(!spaces.some(x=>qN(x.name)===n&&qN(x.zone)===qN(z)))saveSpace({id:uid("s"),name:n,zone:z})});
+ const d=qrDefault(),cfg={...(QRCFG||{}),mig1:true};
+ if(QRCFG&&QRCFG.groups){const g={...QRCFG.groups},ids=k=>d[k]||[];
+  Object.entries(QR_ADD).forEach(([k,L])=>{const want=spaces.filter(x=>L.some(([n,z])=>qN(x.name)===n&&(!z||qN(x.zone)===z))).map(x=>x.id);g[k]=[...new Set([...(g[k]||[]),...want])]});
+  ["IXPILLA","SUKALDEA"].forEach(k=>{if(!g[k])g[k]=ids(k)});cfg.groups=g}
+ QRCFG=cfg;FB.collection("config").doc("abisua_qr").set(cfg,{merge:true}).catch(()=>{})}
+function qrDefault(){const N=s=>qN(s.name),Z=s=>qN(s.zone),g={};QRN.forEach(k=>g[k]=[]);
+ const PL=["ZAINTZA GELA","KATIUSKA GELA","PLASTIKA GELA","HH IRAKASLE GELA","PLAZA"],HHx=["PSIKOMOTRIZITATE GELA","LH IRAKASLE GELA","GH BULEGOA","GORPUTZ HEZKUNTZA BULEGOA","AUXILIADORAK"],HHb=["LOGOPEDA","HEZITZAILEA","ORIENTATZAILEA"],LHx=["ENGLISH CORNER","LIBURUTEGIA","MUSIKA GELA"];
  spaces.forEach(s=>{const n=N(s),c=n.replace(/ /g,""),z=Z(s);
   if((/^HH[234][AB]?$/.test(c))||PL.includes(n))g.PLAZA.push(s.id);
-  if(/^HH5/.test(c)||/^LH[12][A-Z]?$/.test(c)||HHx.includes(n))g.HH.push(s.id);
+  if(/^HH5/.test(c)||/^LH[12][A-Z]?$/.test(c)||HHx.includes(n)||(z==="BESTEAK"&&HHb.includes(n)))g.HH.push(s.id);
   if(/^LH[3-6]/.test(c)||LHx.includes(n)||(z==="LH"&&!/^LH[12][A-Z]?$/.test(c)))g.LH.push(s.id);
-  if(z==="DBH")g.DBH.push(s.id)});return g}
-function qrGroups(){if(!QRCFG||!QRCFG.groups)return qrDefault();const ok=new Set(spaces.map(s=>s.id)),g={};QRN.forEach(k=>g[k]=(QRCFG.groups[k]||[]).filter(id=>ok.has(id)));return g}
+  if(z==="DBH")g.DBH.push(s.id);
+  if(z==="IXPILLA")g.IXPILLA.push(s.id);
+  if(z==="SUKALDEA"||(n==="SUKALDEA"&&z==="BESTEAK"))g.SUKALDEA.push(s.id)});return g}
+function qrGroups(){if(!QRCFG||!QRCFG.groups)return qrDefault();const ok=new Set(spaces.map(s=>s.id)),d=qrDefault(),g={};QRN.forEach(k=>g[k]=(QRCFG.groups[k]||d[k]||[]).filter(id=>ok.has(id)));return g}
 function qrEdit(){const G=qrGroups(),cur=new Set(G[QRT]||[]);
  const byZ={};spaces.forEach(s=>(byZ[s.zone||"Solairurik gabe"]=byZ[s.zone||"Solairurik gabe"]||[]).push(s));
  sheet(`<h3>📱 Abisuen QR taldeak</h3><div class="note">QR bakoitzak hemen markatutako gelak erakusten ditu lehenik; besteak «Beste lekuak» atalean agertzen dira.</div>
@@ -563,7 +578,7 @@ function abiSync(){if(!FB)return;ABI.forEach(a=>{if(a.status!=="onartuta"||!a.ta
  else if(!t&&ALL.length)FB.collection("abisuak").doc(a.id).update({status:"baztertuta"}).catch(()=>{})})}
 function abiBox(){const N=ABI.filter(a=>a.status==="berria").sort((a,b)=>(PO[a.prio]??1)-(PO[b.prio]??1)||(b.at||0)-(a.at||0));if(!N.length)return"";
  return `<section class="abox"><div class="abh"><span>📥 Abisu berriak</span><b>${N.length}</b></div>${N.map(a=>{const s=sp(a.space);return `<div class="acard p-${esc(a.prio)}"><div class="arow"><span class="ah">${esc(s?s.name:a.spaceName||"?")}${s&&s.zone?` <small>${esc(s.zone)}</small>`:""}</span><span class="pill ${esc(a.prio)}">${esc(ABP[a.prio]||"")}</span></div>
- <div class="atx">${esc(a.text)}</div><div class="arow"><span class="ams">👤 ${esc(a.name||a.email)} · ${abiWhen(a.at)}</span>${a.photo?`<img class="aph" src="${a.photo}" data-aph="${esc(a.id)}" alt="Argazkia">`:""}</div>
+ <div class="atx">${esc(a.text)}</div><div class="arow"><span class="ams">✍️ <b>${esc(a.name||"")}</b> · ${abiWhen(a.at)}<br>👤 ${esc(a.email||"")}</span>${a.photo?`<img class="aph" src="${a.photo}" data-aph="${esc(a.id)}" alt="Argazkia">`:""}</div>
  <div class="aacts"><button class="btn pri sm" data-aok="${esc(a.id)}">➜ Lan bihurtu</button><button class="btn sm" data-ano="${esc(a.id)}">Baztertu</button></div></div>`}).join("")}</section>`}
 function abiPhoto(id){const a=ABI.find(x=>x.id===id);if(!a||!a.photo)return;sheet(`<h3>${esc(a.spaceName||"")} · argazkia</h3><img src="${a.photo}" alt="" style="width:100%;border-radius:12px"><div class="note">👤 ${esc(a.name||a.email)} · ${abiWhen(a.at)}</div><div class="acts"><span class="grow"></span><button class="btn" id="apC">Itxi</button></div>`);$("apC").onclick=close}
 function abiInTask(id){const a=ABI.find(x=>x.id===id);if(!a)return"";return `<div class="note">📥 Abisua: ${esc(a.name||a.email)} · ${abiWhen(a.at)}${a.photo?`<br><img src="${a.photo}" alt="" style="max-width:100%;max-height:220px;border-radius:10px;margin-top:6px">`:""}</div>`}
@@ -794,7 +809,7 @@ function calSheet(k){const C=syCals();if(!C[k])return;let R=JSON.parse(JSON.stri
    $("caN").onclick=draw;$("caYs").onclick=()=>{if(!DB){toast("Bertsio honetan ezin da");return}DB.collection("synco_cmd").add({cal:k,rows:JSON.stringify(R),by:(typeof FBU!=="undefined"&&FBU&&FBU.email)||"",at:Date.now(),status:"pending"}).then(()=>{toast("Bidalita. Minutu batean aplikatuko da.");close()}).catch(()=>toast("Ezin izan da bidali"))}}};
  draw()}
 /* ---------- SALTO Space (ikastolako ordenagailuko script-etik) ---------- */
-let SALTO={},SAF="",ABI=[],ABIPUB="",QRCFG=null,QRT="PLAZA";
+let SALTO={},SAF="",ABI=[],ABIPUB="",QRCFG=null,QRT="PLAZA",CFGOK=false;
 const SAEV=[[/^Door opened \(key\)$/i,"Atea irekita (giltza)"],[/^Door opened \(inside handle\)$/i,"Atea irekita (barruko heldulekua)"],[/^Door opened \(mechanical key\)$/i,"Atea irekita (giltza mekanikoa)"],[/^Start office mode$/i,"Pasa-modua hasi"],[/^End office mode$/i,"Pasa-modua amaitu"],[/^Key updated \(online\)$/i,"Giltza eguneratua (online)"],[/^Door closed$/i,"Atea itxita"],[/^Door left open$/i,"Atea irekita geratu da"],[/^Intrusion$/i,"Intrusioa"],[/^Access denied/i,"Sarbidea ukatua"]];
 const saDesc=d=>{for(const[r,t]of SAEV)if(r.test(d||""))return t;return d||""};
 const saWarn=d=>/not completely|denied|left open|intrusion|tamper|forced|alarm|low battery|warning|error|invalid|expired/i.test(d||"");
@@ -1765,7 +1780,7 @@ function start(){const err=e=>{if(e&&e.code==="permission-denied")denied(FBU);el
  on("spaces",s=>{spaces=s.docs.map(d=>({id:d.id,...cl(d.data())}));render();imp(s);abiPub()});
  on("abisuak",s=>{ABI=s.docs.map(d=>({id:d.id,...d.data()}));abiSync();render();if(OPEN_ABI){OPEN_ABI=false;if(view!=="rooms")tab("rooms");setTimeout(()=>{const b=document.querySelector(".abox");b&&b.scrollIntoView({behavior:"smooth",block:"start"})},400)}});
  $("bBell").hidden=false;
- on("config",s=>{{const dd=s.docs.find(x=>x.id==="datadis");ELCFG=(dd&&cl(dd.data()))||{};const fz=s.docs.find(x=>x.id==="fusion");FSCFG=(fz&&cl(fz.data()))||{};fsAuto();const sy=s.docs.find(x=>x.id==="synco");SYN=(sy&&cl(sy.data()))||{};syAuto();const sa=s.docs.find(x=>x.id==="salto");SALTO=(sa&&cl(sa.data()))||{};const kn=s.docs.find(x=>x.id==="kon");KONCFG=(kn&&cl(kn.data()))||{};const qq=s.docs.find(x=>x.id==="abisua_qr");QRCFG=qq?cl(qq.data()):null;abiPub()}const d=s.docs.find(x=>x.id==="order");const z=d&&cl(d.data()).zones;const rg=s.docs.find(x=>x.id==="rgroups");RGL=(rg&&cl(rg.data()).logos)||{};const rf=s.docs.find(x=>x.id==="rgfiles");RGF=(rf&&cl(rf.data()).files)||{};const cm=s.docs.find(x=>x.id==="companies");DCO=(cm&&cl(cm.data()).list)||[];DCG=(cm&&cl(cm.data()).gremio)||{};GREM=(cm&&cl(cm.data()).gremios)||GREM0.slice();const sgd=s.docs.find(x=>x.id==="staffgroups");STG=[...new Set(((sgd&&cl(sgd.data()).list)||STG0).map(sgRen))];STP=(sgd&&cl(sgd.data()).parents)||[];SGP=(sgd&&cl(sgd.data()).parentOf)||{};if(Array.isArray(z))ZU=z;render()});
+ on("config",s=>{{const dd=s.docs.find(x=>x.id==="datadis");ELCFG=(dd&&cl(dd.data()))||{};const fz=s.docs.find(x=>x.id==="fusion");FSCFG=(fz&&cl(fz.data()))||{};fsAuto();const sy=s.docs.find(x=>x.id==="synco");SYN=(sy&&cl(sy.data()))||{};syAuto();const sa=s.docs.find(x=>x.id==="salto");SALTO=(sa&&cl(sa.data()))||{};const kn=s.docs.find(x=>x.id==="kon");KONCFG=(kn&&cl(kn.data()))||{};const qq=s.docs.find(x=>x.id==="abisua_qr");QRCFG=qq?cl(qq.data()):null;CFGOK=true;abiPub()}const d=s.docs.find(x=>x.id==="order");const z=d&&cl(d.data()).zones;const rg=s.docs.find(x=>x.id==="rgroups");RGL=(rg&&cl(rg.data()).logos)||{};const rf=s.docs.find(x=>x.id==="rgfiles");RGF=(rf&&cl(rf.data()).files)||{};const cm=s.docs.find(x=>x.id==="companies");DCO=(cm&&cl(cm.data()).list)||[];DCG=(cm&&cl(cm.data()).gremio)||{};GREM=(cm&&cl(cm.data()).gremios)||GREM0.slice();const sgd=s.docs.find(x=>x.id==="staffgroups");STG=[...new Set(((sgd&&cl(sgd.data()).list)||STG0).map(sgRen))];STP=(sgd&&cl(sgd.data()).parents)||[];SGP=(sgd&&cl(sgd.data()).parentOf)||{};if(Array.isArray(z))ZU=z;render()});
  on("staff",s=>{staff=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
  on("meters",s=>{meters=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
  on("elec",s=>{ELEC=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
