@@ -409,7 +409,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 <div class="imp" id="impBar" hidden><b>Datuak inportatu</b><span>Aukeratu <i>mantenua-datuak.json</i> fitxategia (Claude-ko aplikaziotik ekarritako datuak).</span><label class="btn sm pri">Fitxategia aukeratu<input type="file" id="impF" accept=".json,application/json" hidden></label><button class="btn sm" id="impX">Itxi</button><small id="impS"></small></div>
 <div class="pv" id="pv" hidden><div class="pvb"><button class="btn sm" id="pvX">✕ Itxi</button><span id="pvT"></span><button class="btn sm pri" id="pvD" hidden>Deskargatu</button></div><div id="pvC"></div></div>
 
-<script>window.FIREBASE_CONFIG={apiKey:"AIzaSyCayK5N5O5VBbIQq9JlkFNXUeeUvNfuSp0",authDomain:"ikastolako-mantenua.firebaseapp.com",projectId:"ikastolako-mantenua",storageBucket:"ikastolako-mantenua.firebasestorage.app",messagingSenderId:"231877710141",appId:"1:231877710141:web:3457d3798389f599fef554"};</script>
+<script>window.FIREBASE_VAPID="BOQxkmcS4gEINE3PfDZ7yFMpBrxZ9gEwp0YfbUnKcsR2is3BU5qCHBRa_2S5RCZJ3cT-h-XdvYrOAmgtmmosGHk";window.FIREBASE_CONFIG={apiKey:"AIzaSyCayK5N5O5VBbIQq9JlkFNXUeeUvNfuSp0",authDomain:"ikastolako-mantenua.firebaseapp.com",projectId:"ikastolako-mantenua",storageBucket:"ikastolako-mantenua.firebasestorage.app",messagingSenderId:"231877710141",appId:"1:231877710141:web:3457d3798389f599fef554"};</script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -508,16 +508,17 @@ const PUSH_DEF={abisuak:true,larriak:false,salto:true,heat:false};
 const PUSH_L=[["abisuak","📥 Abisu berriak (QR)"],["larriak","🔴 Abisu larriak bakarrik"],["salto","🪫 SALTO: pila baxua"],["heat","🔥 Berogailua: errorea"]];
 const pushTok=()=>{try{return localStorage.getItem("mn_push")||""}catch(e){return""}};
 const pushSup=()=>"Notification" in window&&"serviceWorker" in navigator&&"PushManager" in window;
-async function pushOn(){if(!pushSup())throw new Error("unsupported");if(!window.FIREBASE_VAPID)throw new Error("vapid");
+// iPhone: baimena eskatzea sakatzearen une berean egin behar da (await-ik gabe aurretik), bestela iOS-ek ukatu egiten du.
+async function pushOn(permP){if(!pushSup())throw new Error("unsupported");if(!window.FIREBASE_VAPID)throw new Error("vapid");
+ const perm=await (permP||Notification.requestPermission());if(perm!=="granted")throw new Error(perm==="denied"?"denied":"dismissed");
  if(!firebase.messaging)await loadScript(FBB+"firebase-messaging-compat.js");
- const perm=await Notification.requestPermission();if(perm!=="granted")throw new Error("denied");
  const reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;
  const tok=await firebase.messaging().getToken({vapidKey:FIREBASE_VAPID,serviceWorkerRegistration:reg});if(!tok)throw new Error("notoken");
  const ref=FB.collection("push_tokens").doc(tok),d=await ref.get();
  await ref.set({email:FBU&&FBU.email||"",ua:navigator.userAgent.slice(0,140),at:Date.now(),prefs:(d.exists&&d.data().prefs)||PUSH_DEF},{merge:true});
  try{localStorage.setItem("mn_push",tok)}catch(e){}return tok}
 async function pushOff(){const t=pushTok();if(t){await FB.collection("push_tokens").doc(t).delete().catch(()=>{});try{if(firebase.messaging)await firebase.messaging().deleteToken()}catch(e){}}try{localStorage.removeItem("mn_push")}catch(e){}}
-async function pushSheet(){const tok=pushTok(),ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+async function pushSheet(){if(pushSup()&&window.firebase&&!firebase.messaging)loadScript(FBB+"firebase-messaging-compat.js").catch(()=>{});const tok=pushTok(),ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
  let on=false,prefs={...PUSH_DEF};
  if(tok&&pushSup()&&Notification.permission==="granted"){try{const d=await FB.collection("push_tokens").doc(tok).get();if(d.exists){on=true;prefs={...PUSH_DEF,...(d.data().prefs||{})}}}catch(e){}}
  const why=!pushSup()?(ios&&!standalone?`iPhone-an, lehenik gehitu app-a hasierako pantailan: Safari → <b>Partekatu</b> → <b>«Hasierako pantailan gehitu»</b>. Gero ireki app-a ikono horretatik eta sakatu hemen berriro.`:"Nabigatzaile honek ez ditu jakinarazpenak onartzen."):
@@ -529,8 +530,8 @@ async function pushSheet(){const tok=pushTok(),ios=/iPhone|iPad|iPod/.test(navig
  <div class="acts"><button class="btn" id="psC">Itxi</button><span class="grow"></span>${on?`<button class="btn" id="psOff">Desaktibatu</button><button class="btn pri" id="psT">Proba bidali</button>`:`<button class="btn pri" id="psOn"${why&&!pushSup()?" disabled":""}>Aktibatu gailu honetan</button>`}</div>`);
  $("psC").onclick=close;
  $("sheet").querySelectorAll("[data-pk]").forEach(c=>c.onchange=()=>{prefs[c.dataset.pk]=c.checked;FB.collection("push_tokens").doc(tok).set({prefs},{merge:true}).then(()=>toast("Gordeta")).catch(()=>toast("Ezin izan da gorde"))});
- const on1=$("psOn");if(on1)on1.onclick=async()=>{on1.disabled=true;on1.textContent="Aktibatzen…";
-  try{await pushOn();toast("Jakinarazpenak aktibatuta");pushSheet()}catch(e){const m={unsupported:"Gailu honek ez ditu onartzen",vapid:"Konfigurazioa falta da (VAPID gakoa config.js-en)",denied:"Baimena ukatuta",notoken:"Ezin izan da erregistratu"}[e.message]||("Errorea: "+(e.code||e.message));toast(m);on1.disabled=false;on1.textContent="Aktibatu gailu honetan"}};
+ const on1=$("psOn");if(on1)on1.onclick=async()=>{const permP=pushSup()?Notification.requestPermission():null;on1.disabled=true;on1.textContent="Aktibatzen…";
+  try{await pushOn(permP);toast("Jakinarazpenak aktibatuta");pushSheet()}catch(e){const m={unsupported:"Gailu honek ez ditu onartzen",vapid:"Konfigurazioa falta da (VAPID gakoa)",denied:"Baimena ukatuta",dismissed:"Ez da baimenik eman",notoken:"Ezin izan da erregistratu"}[e.message]||("Errorea: "+(e.code||e.message));toast(m);on1.disabled=false;on1.textContent="Aktibatu gailu honetan"}};
  const t1=$("psT");if(t1)t1.onclick=()=>{FB.collection("push_test").add({token:tok,at:Date.now()}).then(()=>toast("Bidalita: segundo batzuetan iritsiko da")).catch(()=>toast("Ezin izan da bidali"))};
  const o1=$("psOff");if(o1)o1.onclick=async()=>{await pushOff();toast("Desaktibatuta");pushSheet()}}
 /* ---------- Abisuak (langileen abisuak, abisua.html) ---------- */
