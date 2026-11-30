@@ -71,7 +71,7 @@ function loginView(msg){$("out").hidden=true;$("tt").textContent="Abisua";$("st"
  show(`<div class="center"><div style="font-size:48px">🛠️</div><h1>Zerbait apurtuta dago?</h1><p style="max-width:320px;margin-bottom:24px">Sartu ikastolako Google kontuarekin eta abisatu mantentzeari.</p>
  <button class="g" id="gIn"><b>G</b> Sartu Google-rekin</button><p class="sm" style="margin-top:12px">@${DOMAIN} kontuak bakarrik</p><div class="err" id="gE">${esc(msg||"")}</div></div>`);
  $("gIn").onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
-  try{await firebase.auth().signInWithPopup(p)}catch(e){if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"))return firebase.auth().signInWithRedirect(p);
+  try{await firebase.auth().signInWithPopup(p)}catch(e){if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")){$("gE").textContent="Leihoa blokeatuta. Sakatu berriro «Sartu Google-rekin».";return}
    if(e&&e.code==="auth/popup-closed-by-user")return;$("gE").textContent="Ezin izan da sartu ("+(e&&e.code||"errorea")+")"}}}
 function deniedView(){$("out").hidden=false;show(`<div class="center"><div style="font-size:40px">🔒</div><h1>Kontu honek ez du baimenik</h1><p>${esc(U.email)}</p><p class="sm">Sartu ikastolako kontuarekin (@${DOMAIN}).</p><button class="btn btn2" id="other" style="max-width:320px">Beste kontu batekin sartu</button></div>`);$("other").onclick=()=>firebase.auth().signOut()}
 

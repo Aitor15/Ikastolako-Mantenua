@@ -1771,7 +1771,7 @@ new MutationObserver(()=>document.querySelectorAll("img[data-blob]:not([data-ok]
 function gate(html){let g=$("gate");if(!g){g=document.createElement("div");g.id="gate";document.body.appendChild(g)}g.innerHTML=html;g.hidden=!html}
 function login(){gate(`<div class="gbox"><img src="icon-192.png" alt="" width="96" height="96"><h2>Ikastolako Mantenua</h2><button class="btn pri" id="gIn">Sartu Google-rekin</button><p id="gMsg" class="gmsg"></p></div>`);
  $("gIn").onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
-  try{await firebase.auth().signInWithPopup(p)}catch(e){if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"))return firebase.auth().signInWithRedirect(p);$("gMsg").textContent="Ezin izan da sartu ("+(e&&e.code||"errorea")+")"}}}
+  try{await firebase.auth().signInWithPopup(p)}catch(e){if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")){$("gMsg").textContent="Leihoa blokeatuta. Sakatu berriro «Sartu Google-rekin».";return}$("gMsg").textContent="Ezin izan da sartu ("+(e&&e.code||"errorea")+")"}}}
 function denied(u){gate(`<div class="gbox"><h2>Ez duzu baimenik</h2><p class="gmsg">${esc(u.email||"")} kontuak ez du sarbiderik.</p><button class="btn" id="gOut">Beste kontu batekin sartu</button></div>`);$("gOut").onclick=()=>firebase.auth().signOut()}
 let SUBS=[];
 function start(){const err=e=>{if(e&&e.code==="permission-denied")denied(FBU);else toast("Ez dago konexiorik datuekin. Kargatu berriro orria.")};
