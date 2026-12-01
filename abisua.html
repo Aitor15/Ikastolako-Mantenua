@@ -52,7 +52,7 @@ textarea{min-height:96px;resize:vertical}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const DOMAIN="zarauzkoikastola.eus";
+const DOMAIN="zarauzkoikastola.eus eta @zarauzkoikastola.net";
 const PR={media:"Arrunta",alta:"Larria"};
 const STN={berria:"Bidalita",onartuta:"Onartuta",eginda:"✓ Eginda",baztertuta:"Ez da egingo"};
 const $=id=>document.getElementById(id);
@@ -111,7 +111,11 @@ async function send(){const e=$("fE"),b=$("fGo");e.textContent="";
  catch(x){b.disabled=false;b.textContent="Bidali abisua";e.textContent="Ezin izan da bidali ("+(x&&x.code||"errorea")+"). Saiatu berriro."}}
 
 async function signedIn(u){U=u;$("out").hidden=false;$("st").textContent="👤 "+(u.displayName||u.email);show(`<div class="center"><p>Kargatzen…</p></div>`);
- try{const d=await FB.collection("abisua_gelak").doc("list").get();GELAK=(d.exists&&d.data().spaces)||[];GROUPS=(d.exists&&d.data().groups)||{}}
+ try{const d=await FB.collection("abisua_gelak").doc("list").get();GELAK=(d.exists&&d.data().spaces)||[];GROUPS=(d.exists&&d.data().groups)||{};
+  // Taldea argitaratu gabe badago: gelen solairutik kalkulatu (Ixpilla / Sukaldea)
+  const up=x=>String(x||"").toUpperCase().trim();
+  if(!(GROUPS.IXPILLA||[]).length)GROUPS.IXPILLA=GELAK.filter(g=>up(g.zone)==="IXPILLA").map(g=>g.id);
+  if(!(GROUPS.SUKALDEA||[]).length)GROUPS.SUKALDEA=GELAK.filter(g=>up(g.zone)==="SUKALDEA"||up(g.name)==="SUKALDEA").map(g=>g.id)}
  catch(e){if(e&&e.code==="permission-denied")return deniedView();show(`<div class="center"><p>Ezin izan da kargatu. Egiaztatu Interneterako konexioa.</p></div>`);return}
  const lg=LS.get("abisua_gela"),inT=id=>!TALDE||!(GROUPS[TALDE]||[]).length||(GROUPS[TALDE]||[]).includes(id);
  F.space=GELAK.some(g=>g.id===urlGela)?urlGela:(GELAK.some(g=>g.id===lg)&&inT(lg)?lg:"");
