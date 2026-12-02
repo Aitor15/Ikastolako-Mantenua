@@ -538,7 +538,7 @@ async function pushSheet(){if(pushSup()&&window.firebase&&!firebase.messaging)lo
 /* ---------- Abisuak (langileen abisuak, abisua.html) ---------- */
 const ABP={baja:"Arrunta",media:"Arrunta",alta:"Larria"};
 const abiWhen=ms=>{if(!ms)return"";const d=new Date(ms);return fmtD(d.toISOString().slice(0,10))+" "+d.toTimeString().slice(0,5)};
-function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{qrMig1();const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
+function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{qrMig1();qrMig2();const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
  if(j===ABIPUB)return;const ref=FB.collection("abisua_gelak").doc("list");ref.get().then(d=>{if(d.exists){const x=d.data();if(JSON.stringify([(x.spaces||[]).slice().sort((a,b)=>a.id<b.id?-1:1),x.groups||{}])===j){ABIPUB=j;return}}
   return ref.set({spaces:L,groups:G,at:Date.now()}).then(()=>ABIPUB=j)}).catch(()=>{})},1500)}
 const QRN=["PLAZA","HH","LH","DBH","IXPILLA","SUKALDEA"],QRL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua",IXPILLA:"Ixpilla",SUKALDEA:"Sukaldea"};
@@ -555,8 +555,16 @@ function qrMig1(){if(!CFGOK||!spaces.length||(QRCFG&&QRCFG.mig1))return;
   Object.entries(QR_ADD).forEach(([k,L])=>{const want=spaces.filter(x=>L.some(([n,z])=>qN(x.name)===n&&(!z||qN(x.zone)===z))).map(x=>x.id);g[k]=[...new Set([...(g[k]||[]),...want])]});
   ["IXPILLA","SUKALDEA"].forEach(k=>{if(!g[k])g[k]=ids(k)});cfg.groups=g}
  QRCFG=cfg;FB.collection("config").doc("abisua_qr").set(cfg,{merge:true}).catch(()=>{})}
+// 2. migrazioa: Gela anitzak (behin bakarrik)
+const QR_M2={HH:["GELA ANITZA 1","GELA ANITZA 2"],LH:["GELA ANITZA 3","GELA ANITZA 4"]};
+function qrMig2(){if(!CFGOK||!spaces.length||!QRCFG||!QRCFG.mig1||QRCFG.mig2)return;
+ const g={...(QRCFG.groups||qrDefault())};
+ Object.entries(QR_M2).forEach(([k,L])=>L.forEach(n=>{let x=spaces.find(s=>qN(s.name)===n);
+  if(!x){x={id:uid("s"),name:n.charAt(0)+n.slice(1).toLowerCase(),zone:"Besteak"};saveSpace(x)}
+  g[k]=[...new Set([...(g[k]||[]),x.id])]}));
+ QRCFG={...QRCFG,groups:g,mig2:true};FB.collection("config").doc("abisua_qr").set(QRCFG,{merge:true}).catch(()=>{})}
 function qrDefault(){const N=s=>qN(s.name),Z=s=>qN(s.zone),g={};QRN.forEach(k=>g[k]=[]);
- const PL=["ZAINTZA GELA","KATIUSKA GELA","PLASTIKA GELA","HH IRAKASLE GELA","PLAZA"],HHx=["PSIKOMOTRIZITATE GELA","LH IRAKASLE GELA","GH BULEGOA","GORPUTZ HEZKUNTZA BULEGOA","AUXILIADORAK"],HHb=["LOGOPEDA","HEZITZAILEA","ORIENTATZAILEA"],LHx=["ENGLISH CORNER","LIBURUTEGIA","MUSIKA GELA"];
+ const PL=["ZAINTZA GELA","KATIUSKA GELA","PLASTIKA GELA","HH IRAKASLE GELA","PLAZA"],HHx=["PSIKOMOTRIZITATE GELA","LH IRAKASLE GELA","GH BULEGOA","GORPUTZ HEZKUNTZA BULEGOA","AUXILIADORAK","GELA ANITZA 1","GELA ANITZA 2"],HHb=["LOGOPEDA","HEZITZAILEA","ORIENTATZAILEA"],LHx=["ENGLISH CORNER","LIBURUTEGIA","MUSIKA GELA","GELA ANITZA 3","GELA ANITZA 4"];
  spaces.forEach(s=>{const n=N(s),c=n.replace(/ /g,""),z=Z(s);
   if((/^HH[234][AB]?$/.test(c))||PL.includes(n))g.PLAZA.push(s.id);
   if(/^HH5/.test(c)||/^LH[12][A-Z]?$/.test(c)||HHx.includes(n)||(z==="BESTEAK"&&HHb.includes(n)))g.HH.push(s.id);
