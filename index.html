@@ -496,12 +496,15 @@ function progCard(){const dn=tasks.filter(t=>!open(t)).length,op=tasks.filter(op
  return `<div class="prog2"><span>Guztira egindakoak: <b class="pd">${dn}</b></span></div>`}
 function drawRooms(V){
  if(!spaces.length){V.innerHTML=`<div class="empty"><p>Oraindik ez dago espaziorik.<br>Gehitu gelak, komunak, kiroldegia, patioa… lanak idazten hasteko.</p><button class="btn pri" id="eAdd">+ Espazioa gehitu</button></div>`;$("eAdd").onclick=()=>editSpace();return}
- V.innerHTML=abiBox()+progCard()+zones().map(z=>{const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
+ V.innerHTML=abiBox()+progCard()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
+   return `<section class="zone"><button class="zh zs-${bp.length?(bu?"rr":"ry"):"rg"}" data-bl="1"><span class="zn">${esc(z)}</span><span class="zc"><b class="zdn">${bt.length-bp.length}</b> eginda</span><span class="zbt">${bp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button></section>`}
+  const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
   return `<section class="zone"><button class="zh zs-${zp.length?(zu?"rr":"ry"):"rg"}${o?" open":""}" data-tg="${esc(z)}" aria-expanded="${o}"><span class="zn">${esc(z)}</span><span class="zc">${zs.length} gela · <b class="zdn">${zd}</b> eginda</span><span class="zbt">${zp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button><div class="grid${o&&z===ZJ?" anim":""}"${o?"":" hidden"}>${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{
   const ts=tasks.filter(t=>t.space===s.id&&open(t)),u=ts.some(t=>t.prio==="alta"||late(t));
   return `<div class="room rs-${ts.length?(u?"rr":"ry"):"rg"}${u?" has-urg":""}${ts.length?"":" clear"}${s.phone?"":""}" data-r="${esc(s.id)}" role="button" tabindex="0">${u?'<span class="dot" aria-label="Premiazkoak ditu"></span>':""}<h3>${esc(s.name)}</h3>${tutName(s)&&hasTutor(s.zone,s.name)?`<span class="tut">${esc(tutName(s))}</span>`:""}<span class="meta">${ts.length?ts.length+" egiteko":"✓ Egunean"}</span></div>`}).join("")}<button class="room addroom" data-z="${esc(z)}">+ Gehitu ${esc(z)} taldean</button></div></section>`}).join("");
  V.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const z=b.dataset.tg;OZ=OZ.includes(z)?[]:[z];ZJ=OZ[0]||null;LSset("mnt_open",OZ);render();ZJ=null});
  V.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>editSpace(null,b.dataset.z));
+ V.querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{blEnsure();room=BL_ID;render();animV();scrollTo(0,0)});
  V.querySelectorAll("[data-r]").forEach(b=>{b.onclick=e=>{if(e.target.closest(".rcall"))return;room=b.dataset.r;render();animV();scrollTo(0,0)};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}}});{const ea=$("eAdd");if(ea)ea.onclick=()=>editSpace()}bindAbi(V);
  if(FB){V.insertAdjacentHTML("beforeend",`<div class="acts" style="justify-content:center;margin:16px 0 4px"><button class="btn" id="qrB">📱 Abisuen QR taldeak</button></div>`);$("qrB").onclick=()=>{window.QRBK=QRCFG;qrEdit()}}}
 /* ---------- Jakinarazpenak (push, FCM) ---------- */
@@ -538,7 +541,7 @@ async function pushSheet(){if(pushSup()&&window.firebase&&!firebase.messaging)lo
 /* ---------- Abisuak (langileen abisuak, abisua.html) ---------- */
 const ABP={baja:"Arrunta",media:"Arrunta",alta:"Larria"};
 const abiWhen=ms=>{if(!ms)return"";const d=new Date(ms);return fmtD(d.toISOString().slice(0,10))+" "+d.toTimeString().slice(0,5)};
-function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{zoneMig();qrMig1();qrMig2();qrMig3();const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
+function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{zoneMig();qrMig1();qrMig2();qrMig3();const L=spaces.filter(s=>s.id!==BL_ID).map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
  if(j===ABIPUB)return;const ref=FB.collection("abisua_gelak").doc("list");ref.get().then(d=>{if(d.exists){const x=d.data();if(JSON.stringify([(x.spaces||[]).slice().sort((a,b)=>a.id<b.id?-1:1),x.groups||{}])===j){ABIPUB=j;return}}
   return ref.set({spaces:L,groups:G,at:Date.now()}).then(()=>ABIPUB=j)}).catch(()=>{})},1500)}
 const QRN=["PLAZA","HH","LH","DBH","IXPILLA","SUKALDEA"],QRL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua",IXPILLA:"Ixpilla",SUKALDEA:"Sukaldea"};
@@ -569,6 +572,9 @@ function qrMig3(){if(!CFGOK||!spaces.length||!QRCFG||!QRCFG.mig2||QRCFG.mig3)ret
  if(!x){x={id:uid("s"),name:"LAGUNTZA GELA",zone:"HH"};saveSpace(x)}
  g.HH=[...new Set([...(g.HH||[]),x.id])];
  QRCFG={...QRCFG,groups:g,mig3:true};FB.collection("config").doc("abisua_qr").set(QRCFG,{merge:true}).catch(()=>{})}
+// «Beste lanak»: gelarik gabeko lanak; barruan ezkutuko espazio bakarra
+const BL_ID="beste-lanak",BL_Z="Beste lanak";
+function blEnsure(){if(!spaces.some(x=>x.id===BL_ID))saveSpace({id:BL_ID,name:"Beste lanak",zone:BL_Z})}
 // «Besteak» solairua → «Beste guneak» (behin)
 function zoneMig(){const L=spaces.filter(x=>x.zone==="Besteak");L.forEach(x=>saveSpace({...x,zone:"Beste guneak"}));
  if(ZU&&ZU.includes("Besteak"))saveZoneOrder(ZU.map(z=>z==="Besteak"?"Beste guneak":z).filter((z,i,a)=>a.indexOf(z)===i));else if(L.length)render()}
@@ -583,7 +589,7 @@ function qrDefault(){const N=s=>qN(s.name),Z=s=>qN(s.zone),g={};QRN.forEach(k=>g
   if(z==="SUKALDEA"||n==="SUKALDEA")g.SUKALDEA.push(s.id)});return g}
 function qrGroups(){if(!QRCFG||!QRCFG.groups)return qrDefault();const ok=new Set(spaces.map(s=>s.id)),d=qrDefault(),g={};QRN.forEach(k=>g[k]=(QRCFG.groups[k]||d[k]||[]).filter(id=>ok.has(id)));return g}
 function qrEdit(){const G=qrGroups(),cur=new Set(G[QRT]||[]);
- const byZ={};spaces.forEach(s=>(byZ[s.zone||"Solairurik gabe"]=byZ[s.zone||"Solairurik gabe"]||[]).push(s));
+ const byZ={};spaces.filter(s=>s.id!==BL_ID).forEach(s=>(byZ[s.zone||"Solairurik gabe"]=byZ[s.zone||"Solairurik gabe"]||[]).push(s));
  sheet(`<h3>📱 Abisuen QR taldeak</h3><div class="note">QR bakoitzak hemen markatutako gelak erakusten ditu lehenik; besteak «Beste lekuak» atalean agertzen dira.</div>
  <div class="zseg">${QRN.map(k=>`<button class="btn${k===QRT?" pri":""}" data-qt="${k}">${QRL[k]} <small>${(G[k]||[]).length}</small></button>`).join("")}</div>
  <div style="max-height:52vh;overflow:auto;margin-top:10px">${Object.keys(byZ).sort((a,b)=>a.localeCompare(b,"es")).map(z=>`<div class="note" style="margin:10px 0 4px;font-weight:700">${esc(z)}</div>${byZ[z].sort((a,b)=>a.name.localeCompare(b.name,"es",{numeric:true})).map(s=>{const o=QRN.find(k=>k!==QRT&&(G[k]||[]).includes(s.id));return `<label style="display:flex;gap:10px;align-items:center;padding:6px 2px"><input type="checkbox" data-qs="${esc(s.id)}"${cur.has(s.id)?" checked":""}><span>${esc(s.name)}</span>${o?`<small style="opacity:.6;margin-left:auto">${QRL[o]}</small>`:""}</label>`}).join("")}`).join("")}</div>
