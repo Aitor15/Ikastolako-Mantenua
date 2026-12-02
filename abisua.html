@@ -76,7 +76,7 @@ function loginView(msg){$("out").hidden=true;$("tt").textContent="Abisua";$("st"
 function deniedView(){$("out").hidden=false;show(`<div class="center"><div style="font-size:40px">🔒</div><h1>Kontu honek ez du baimenik</h1><p>${esc(U.email)}</p><p class="sm">Sartu ikastolako kontuarekin (@${DOMAIN}).</p><button class="btn btn2" id="other" style="max-width:320px">Beste kontu batekin sartu</button></div>`);$("other").onclick=()=>firebase.auth().signOut()}
 
 function gelaOpts(){const mine=new Set(GROUPS[TALDE]||[]),srt=(a,b)=>a.name.localeCompare(b.name,"es",{numeric:true}),opt=(g,ig)=>`<option value="${esc(g.id)}"${g.id===F.space?" selected":""}>${esc(gName(g,ig))}</option>`;
- const first=GELAK.filter(g=>mine.has(g.id)).sort(srt),z={};GELAK.filter(g=>!mine.has(g.id)).forEach(g=>{(z[g.zone||"Besteak"]=z[g.zone||"Besteak"]||[]).push(g)});
+ const first=GELAK.filter(g=>mine.has(g.id)).sort(srt),z={};GELAK.filter(g=>!mine.has(g.id)).forEach(g=>{(z[g.zone||"Beste guneak"]=z[g.zone||"Beste guneak"]||[]).push(g)});
  return `<option value="">— Aukeratu gela edo lekua —</option>`+(first.length?`<optgroup label="${esc(TL)}">${first.map(g=>opt(g,true)).join("")}</optgroup>`:"")+
   ((first.length||TALDE)&&!ALLG?"":Object.keys(z).sort((a,b)=>a.localeCompare(b,"es")).map(k=>`<optgroup label="${first.length?"Beste lekuak · ":""}${esc(k)}">${z[k].sort(srt).map(g=>opt(g,false)).join("")}</optgroup>`).join(""))}
 const z_has=(z,id)=>!!id&&Object.values(z).some(a=>a.some(g=>g.id===id));

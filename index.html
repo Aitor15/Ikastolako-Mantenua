@@ -443,11 +443,11 @@ const HIL3=["urt.","ots.","mar.","api.","mai.","eka.","uzt.","abu.","ira.","urr.
 const fmtD=d=>{if(!d)return"";const x=new Date(d+"T00:00");return HIL3[x.getMonth()]+" "+x.getDate()};
 const sortT=a=>a.sort((x,y)=>(open(y)-open(x))||(PO[x.prio]-PO[y.prio])||((x.due||"9")>(y.due||"9")?1:-1)||(x.ot-y.ot));
 let ZJ=null;let OZ=[].concat(LS("mnt_open",[])).slice(0,1);
-const ZO=["HH","LH","DBH","Irakasle gelak","Idazkaritza","Komunak","Besteak","Kanpoa"];
+const ZO=["HH","LH","DBH","Irakasle gelak","Idazkaritza","Komunak","Beste guneak","Kanpoa","Beste lanak"];
 let ZU=LS("mnt_zord",null);
 const byOrd=(a,b)=>((a.ord??1e9)-(b.ord??1e9))||a.name.localeCompare(b.name,"es",{numeric:true});
 const zi=k=>{if(ZU){const j=ZU.indexOf(k);if(j>=0)return j;return ZU.length+(ZO.indexOf(k)<0?ZO.length:ZO.indexOf(k))}const i=ZO.indexOf(k);return i<0?ZO.length-1.5:i};
-const zones=()=>{const z=["Komunak","Idazkaritza"];spaces.forEach(s=>{const k=s.zone||"Solairurik gabe";if(!z.includes(k))z.push(k)});return z.sort((a,b)=>zi(a)-zi(b)||a.localeCompare(b,"eu"))};
+const zones=()=>{const z=["Komunak","Idazkaritza","Beste lanak"];spaces.forEach(s=>{const k=s.zone||"Solairurik gabe";if(!z.includes(k))z.push(k)});return z.sort((a,b)=>zi(a)-zi(b)||a.localeCompare(b,"eu"))};
 const wk=new Date(now);wk.setDate(wk.getDate()-7);const wkISO=wk.toISOString().slice(0,10);
 
 /* ---------- pantalla ---------- */
@@ -538,15 +538,15 @@ async function pushSheet(){if(pushSup()&&window.firebase&&!firebase.messaging)lo
 /* ---------- Abisuak (langileen abisuak, abisua.html) ---------- */
 const ABP={baja:"Arrunta",media:"Arrunta",alta:"Larria"};
 const abiWhen=ms=>{if(!ms)return"";const d=new Date(ms);return fmtD(d.toISOString().slice(0,10))+" "+d.toTimeString().slice(0,5)};
-function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{qrMig1();qrMig2();qrMig3();const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
+function abiPub(){if(!FB)return;clearTimeout(abiPub._t);abiPub._t=setTimeout(()=>{zoneMig();qrMig1();qrMig2();qrMig3();const L=spaces.map(s=>({id:s.id,name:s.name||"",zone:s.zone||""})).sort((a,b)=>a.id<b.id?-1:1),G=qrGroups(),j=JSON.stringify([L,G]);
  if(j===ABIPUB)return;const ref=FB.collection("abisua_gelak").doc("list");ref.get().then(d=>{if(d.exists){const x=d.data();if(JSON.stringify([(x.spaces||[]).slice().sort((a,b)=>a.id<b.id?-1:1),x.groups||{}])===j){ABIPUB=j;return}}
   return ref.set({spaces:L,groups:G,at:Date.now()}).then(()=>ABIPUB=j)}).catch(()=>{})},1500)}
 const QRN=["PLAZA","HH","LH","DBH","IXPILLA","SUKALDEA"],QRL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua",IXPILLA:"Ixpilla",SUKALDEA:"Sukaldea"};
 // Abisuetarako gela berriak (behin bakarrik sortzen dira)
-const QR_NEW=[["LOGOPEDA","Besteak"],["HEZITZAILEA","Besteak"],["ORIENTATZAILEA","Besteak"],["MINTEGIA","DBH"],["KOBAZULOA","DBH"],["IRAKASLE GELA OHIA","DBH"],
+const QR_NEW=[["LOGOPEDA","Beste guneak"],["HEZITZAILEA","Beste guneak"],["ORIENTATZAILEA","Beste guneak"],["MINTEGIA","DBH"],["KOBAZULOA","DBH"],["IRAKASLE GELA OHIA","DBH"],
  ["PSIKO GELA","Ixpilla"],["KOMUNAK","Ixpilla"],["GELA 1","Ixpilla"],["GELA 2","Ixpilla"],
  ["BILTEGIA","Sukaldea"],["BASURA GELA","Sukaldea"],["GARBIGUNEA","Sukaldea"],["SUKALDE HOTZA","Sukaldea"],["ALDAGELAK","Sukaldea"]];
-const QR_ADD={PLAZA:[["PLAZA",""]],HH:[["AUXILIADORAK",""],["LOGOPEDA","BESTEAK"],["HEZITZAILEA","BESTEAK"],["ORIENTATZAILEA","BESTEAK"]],DBH:[["MINTEGIA","DBH"],["KOBAZULOA","DBH"],["IRAKASLE GELA OHIA","DBH"]]};
+const QR_ADD={PLAZA:[["PLAZA",""]],HH:[["AUXILIADORAK",""],["LOGOPEDA","BESTE GUNEAK"],["HEZITZAILEA","BESTE GUNEAK"],["ORIENTATZAILEA","BESTE GUNEAK"]],DBH:[["MINTEGIA","DBH"],["KOBAZULOA","DBH"],["IRAKASLE GELA OHIA","DBH"]]};
 const qN=x=>String(x||"").toUpperCase().replace(/\s+/g," ").trim();
 function qrMig1(){if(!CFGOK||!spaces.length||(QRCFG&&QRCFG.mig1))return;
  QR_NEW.forEach(([n,z])=>{if(!spaces.some(x=>qN(x.name)===n&&qN(x.zone)===qN(z)))saveSpace({id:uid("s"),name:n,zone:z})});
@@ -560,7 +560,7 @@ const QR_M2={HH:["GELA ANITZA 1","GELA ANITZA 2"],LH:["GELA ANITZA 3","GELA ANIT
 function qrMig2(){if(!CFGOK||!spaces.length||!QRCFG||!QRCFG.mig1||QRCFG.mig2)return;
  const g={...(QRCFG.groups||qrDefault())};
  Object.entries(QR_M2).forEach(([k,L])=>L.forEach(n=>{let x=spaces.find(s=>qN(s.name)===n);
-  if(!x){x={id:uid("s"),name:n.charAt(0)+n.slice(1).toLowerCase(),zone:"Besteak"};saveSpace(x)}
+  if(!x){x={id:uid("s"),name:n.charAt(0)+n.slice(1).toLowerCase(),zone:"Beste guneak"};saveSpace(x)}
   g[k]=[...new Set([...(g[k]||[]),x.id])]}));
  QRCFG={...QRCFG,groups:g,mig2:true};FB.collection("config").doc("abisua_qr").set(QRCFG,{merge:true}).catch(()=>{})}
 // 3. migrazioa: Laguntza gela (HH solairua, 0. solairuko QRa)
@@ -569,11 +569,14 @@ function qrMig3(){if(!CFGOK||!spaces.length||!QRCFG||!QRCFG.mig2||QRCFG.mig3)ret
  if(!x){x={id:uid("s"),name:"LAGUNTZA GELA",zone:"HH"};saveSpace(x)}
  g.HH=[...new Set([...(g.HH||[]),x.id])];
  QRCFG={...QRCFG,groups:g,mig3:true};FB.collection("config").doc("abisua_qr").set(QRCFG,{merge:true}).catch(()=>{})}
+// «Besteak» solairua → «Beste guneak» (behin)
+function zoneMig(){const L=spaces.filter(x=>x.zone==="Besteak");L.forEach(x=>saveSpace({...x,zone:"Beste guneak"}));
+ if(ZU&&ZU.includes("Besteak"))saveZoneOrder(ZU.map(z=>z==="Besteak"?"Beste guneak":z).filter((z,i,a)=>a.indexOf(z)===i));else if(L.length)render()}
 function qrDefault(){const N=s=>qN(s.name),Z=s=>qN(s.zone),g={};QRN.forEach(k=>g[k]=[]);
  const PL=["ZAINTZA GELA","KATIUSKA GELA","PLASTIKA GELA","HH IRAKASLE GELA","PLAZA"],HHx=["PSIKOMOTRIZITATE GELA","LH IRAKASLE GELA","GH BULEGOA","GORPUTZ HEZKUNTZA BULEGOA","AUXILIADORAK","GELA ANITZA 1","GELA ANITZA 2","LAGUNTZA GELA"],HHb=["LOGOPEDA","HEZITZAILEA","ORIENTATZAILEA"],LHx=["ENGLISH CORNER","LIBURUTEGIA","MUSIKA GELA","GELA ANITZA 3","GELA ANITZA 4"];
  spaces.forEach(s=>{const n=N(s),c=n.replace(/ /g,""),z=Z(s);
   if((/^HH[234][AB]?$/.test(c))||PL.includes(n))g.PLAZA.push(s.id);
-  if(/^HH5/.test(c)||/^LH[12][A-Z]?$/.test(c)||HHx.includes(n)||(z==="BESTEAK"&&HHb.includes(n)))g.HH.push(s.id);
+  if(/^HH5/.test(c)||/^LH[12][A-Z]?$/.test(c)||HHx.includes(n)||((z==="BESTEAK"||z==="BESTE GUNEAK")&&HHb.includes(n)))g.HH.push(s.id);
   if(/^LH[3-6]/.test(c)||LHx.includes(n)||(z==="LH"&&!/^LH[12][A-Z]?$/.test(c)))g.LH.push(s.id);
   if(z==="DBH")g.DBH.push(s.id);
   if(z==="IXPILLA")g.IXPILLA.push(s.id);
