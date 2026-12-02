@@ -61,7 +61,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const fmt=ms=>{if(!ms)return"";const d=new Date(ms),n=new Date(),hm=d.toTimeString().slice(0,5);
  if(d.toDateString()===n.toDateString())return"gaur "+hm;const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return"atzo "+hm;
  const M=["urt.","ots.","mar.","api.","mai.","eka.","uzt.","abu.","ira.","urr.","aza.","abe."];return M[d.getMonth()]+" "+d.getDate()+" · "+hm};
-let FB,U,GELAK=[],GROUPS={},ALLG=false,MINE=[],F={who:"",space:"",text:"",prio:"media"},SENT=false,unsub=null;
+let FB,U,GELAK=[],GROUPS={},ALLG=false,MINE=[],F={who:"",space:"",text:"",prio:"media",photo:""},SENT=false,unsub=null;
 const QS=new URLSearchParams(location.search),urlGela=QS.get("gela")||"",TALDE=(QS.get("t")||"").toUpperCase();
 const TL={PLAZA:"-1. solairua",HH:"0. solairua",LH:"1. solairua",DBH:"2. solairua",IXPILLA:"Ixpilla",SUKALDEA:"Sukaldea"}[TALDE]||TALDE;
 const gName=(g,inGroup)=>inGroup&&/^(HH|LH|DBH) IRAKASLE GELA$/i.test(String(g.name).trim())?"IRAKASLE GELA":g.name;
@@ -85,6 +85,8 @@ function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  <label for="fW">Nork idazten du?</label><input id="fW" maxlength="80" autocomplete="name" placeholder="Zure izena" value="${esc(F.who)}">
  <label for="fS">Gela / lekua</label><select id="fS">${gelaOpts()}</select>
  <label for="fT">Zer gertatzen da?</label><textarea id="fT" maxlength="2000" placeholder="Adib.: leihoaren pertsiana ez da igotzen, erdian trabatuta dago.">${esc(F.text)}</textarea>
+ <label>Argazkia <span style="font-weight:400">(aukerakoa)</span></label>
+ <label class="ph" id="fPh" style="margin:0;font-weight:400">${F.photo?`<img src="${F.photo}" alt=""><span>Argazkia gehituta</span><button type="button" class="x" id="fPx" aria-label="Kendu">×</button>`:`<span style="font-size:24px">📷</span><span>Sakatu argazkia ateratzeko edo galeriatik aukeratzeko</span>`}<input type="file" id="fPf" accept="image/*" hidden></label>
  <label>Premia</label><div class="seg" id="fP">${Object.entries(PR).map(([k,v])=>`<button type="button" data-p="${k}" class="${F.prio===k?"on":""}">${v}</button>`).join("")}</div>
  <button class="btn" id="fGo">Bidali abisua</button><div class="err" id="fE"></div>
  <div class="sec">Nire abisuak</div><div id="mine">${mineHtml()}</div>`);
@@ -92,10 +94,14 @@ function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  $("fT").oninput=e=>F.text=e.target.value;
  $("fP").querySelectorAll("button").forEach(b=>b.onclick=()=>{F.prio=b.dataset.p;$("fP").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
  $("fW").oninput=e=>{F.who=e.target.value;LS.set("abisua_who",F.who.trim())};
+ $("fPf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("fE").textContent="";$("fPh").querySelector("span:last-of-type").textContent="Argazkia prestatzen…";
+  try{F.photo=await shrink(f)}catch(x){F.photo="";$("fE").textContent="Ezin izan da argazkia erabili. Saiatu beste batekin."}keepAndRender()};
+ if($("fPx"))$("fPx").onclick=e=>{e.preventDefault();e.stopPropagation();F.photo="";keepAndRender()};
  $("fGo").onclick=send}
+function keepAndRender(){const y=scrollY,err=$("fE").textContent;formView();$("fE").textContent=err;scrollTo(0,y)}
 
 function mineHtml(){if(!MINE.length)return`<p class="sm">Oraindik ez duzu abisurik bidali.</p>`;
- return MINE.slice(0,30).map(a=>`<div class="card"><div class="row"><span class="h">${esc(a.spaceName||"")}</span><span class="b s-${esc(a.status)}">${STN[a.status]||esc(a.status)}</span></div><div class="txt">${esc(a.text)}</div><div class="sm">${fmt(a.at)}${a.name&&a.name!==a.email?" · "+esc(a.name):""}${a.status==="eginda"&&a.doneAt?" · konponduta "+fmt(a.doneAt):""}</div></div>`).join("")}
+ return MINE.slice(0,30).map(a=>`<div class="card"><div class="row"><span class="h">${esc(a.spaceName||"")}</span><span class="b s-${esc(a.status)}">${STN[a.status]||esc(a.status)}</span></div><div class="txt">${esc(a.text)}</div>${a.photo?`<img src="${a.photo}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;margin:2px 0 6px">`:""}<div class="sm">${fmt(a.at)}${a.name&&a.name!==a.email?" · "+esc(a.name):""}${a.status==="eginda"&&a.doneAt?" · konponduta "+fmt(a.doneAt):""}</div></div>`).join("")}
 
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
  for(const [mx,q] of [[1280,.72],[1024,.6],[800,.5]]){const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
@@ -106,8 +112,8 @@ async function send(){const e=$("fE"),b=$("fGo");e.textContent="";
  if(!F.space){e.textContent="Aukeratu gela edo lekua.";$("fS").focus();return}
  if(!F.text.trim()){e.textContent="Idatzi zer gertatzen den.";$("fT").focus();return}
  const g=GELAK.find(x=>x.id===F.space),ig=g&&(GROUPS[TALDE]||[]).includes(g.id);b.disabled=true;b.textContent="Bidaltzen…";
- try{await FB.collection("abisuak").add({email:U.email,name:F.who.trim().slice(0,80),space:F.space,spaceName:g?g.name:"",text:F.text.trim().slice(0,2000),prio:F.prio,photo:"",at:Date.now(),status:"berria"});
-  F.text="";F.prio="media";SENT=true;formView();scrollTo(0,0)}
+ try{await FB.collection("abisuak").add({email:U.email,name:F.who.trim().slice(0,80),space:F.space,spaceName:g?g.name:"",text:F.text.trim().slice(0,2000),prio:F.prio,photo:F.photo||"",at:Date.now(),status:"berria"});
+  F.text="";F.prio="media";F.photo="";SENT=true;formView();scrollTo(0,0)}
  catch(x){b.disabled=false;b.textContent="Bidali abisua";e.textContent="Ezin izan da bidali ("+(x&&x.code||"errorea")+"). Saiatu berriro."}}
 
 async function signedIn(u){U=u;$("out").hidden=false;$("st").textContent="👤 "+(u.displayName||u.email);show(`<div class="center"><p>Kargatzen…</p></div>`);
