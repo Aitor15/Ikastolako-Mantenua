@@ -1832,6 +1832,19 @@ render();
   if(!u){DB=null;$("fUser").hidden=true;login();return}
   gate("");$("fUser").hidden=false;$("fMe").textContent=u.email||"";start()})})();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+// Behera irristatu eguneratzeko (pull-to-refresh)
+(function(){let y0=null,dy=0,busy=false;const el=document.createElement("div");el.id="ptr";
+ el.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translate(-50%,-70px);z-index:9999;background:#131d33;border:1px solid #2a3a5c;color:#e6ecf5;border-radius:20px;padding:8px 16px;font:600 14px system-ui;box-shadow:0 6px 18px #0009;transition:transform .2s;pointer-events:none;white-space:nowrap";
+ document.body.appendChild(el);const TH=80;
+ const blocked=t=>{const o=$("ov");if(o&&!o.hidden)return true;for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollTop>0)return true}return false};
+ document.addEventListener("touchstart",e=>{if(busy||e.touches.length!==1||scrollY>0||blocked(e.target)){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+ document.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>0){el.style.transition="transform .2s";el.style.transform="translate(-50%,-70px)";return}
+  const d=Math.min(dy*0.5,70);el.style.transition="none";el.style.transform=`translate(-50%,${d-50}px)`;el.textContent=dy>TH?"↻ Askatu eguneratzeko":"↓ Jaitsi eguneratzeko"},{passive:true});
+ document.addEventListener("touchend",()=>{if(y0==null)return;y0=null;el.style.transition="transform .2s";
+  if(dy>TH&&scrollY<=0){busy=true;el.textContent="⟳ Eguneratzen…";el.style.transform="translate(-50%,10px)";
+   fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())}
+  else el.style.transform="translate(-50%,-70px)";dy=0},{passive:true})})();
 </script>
 
 </html>
