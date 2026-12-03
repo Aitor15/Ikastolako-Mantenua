@@ -390,7 +390,11 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .aacts{display:flex;gap:8px}.aacts .btn{flex:1}
 .pshrow{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px;gap:10px}
 .pshsw{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:20px;background:#3a4560;position:relative;flex:none;cursor:pointer;transition:background .15s}.pshsw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.pshsw:checked{background:#34c759}.pshsw:checked:after{left:21px}
-.ktabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px;padding-bottom:2px;scrollbar-width:none}.ktabs::-webkit-scrollbar{display:none}.ktabs button{flex:0 0 auto;font:600 14px var(--body);color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}.ktabs button.on{background:var(--acc);border-color:var(--acc);color:#111}
+.ktabs{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;margin:14px 0 14px;background:#111a29;border:1px solid #2b3a52;border-radius:14px;padding:6px 2px 4px}
+.ktabs button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#8ea0bb;padding:5px 0 2px;font:600 11.5px var(--body);line-height:1.05;white-space:nowrap;min-width:0;cursor:pointer}
+.ktabs .nl{max-width:100%;overflow:hidden;text-overflow:ellipsis}.ktabs .ni{font-size:21px;line-height:1;height:22px;display:flex;align-items:center;filter:grayscale(.6);opacity:.8;transition:transform .15s,filter .15s}
+.ktabs button.on{color:var(--acc)}.ktabs button.on .ni{filter:none;opacity:1;transform:scale(1.12)}
+.ktabs button::after{content:"";width:22px;height:3px;border-radius:2px;margin-top:1px;background:transparent}.ktabs button.on::after{background:var(--acc)}
 </style>
 
 <div class="wrap">
@@ -953,7 +957,7 @@ function drawKon(V){const G={};meters.slice().sort((a,b)=>kRank(a.kind)-kRank(b.
   Object.keys(KIND).forEach(k=>{const g=KIND[k].ic+" "+KIND[k].l,L=G[g];const extra=k==="el"?combCards():"",after=k==="el"&&sb?`<div style="margin-top:16px">${sb}</div>`:"";if((L&&L.length)||extra||after)T.push([k,g,extra+(L?subOrd(L).map(meterCard).join(""):"")+after])});
   if(!T.length)return `<div class="empty"><p>Oraindik ez dago kontagailurik.<br>Gehitu argindarraren, uraren edo gasaren kontagailuak eta apuntatu irakurketak aldian behin (adib. astelehenero edo hilaren hasieran).</p><p class="note">App-ak kalkulatuko du zenbat kontsumitu den eta abisatuko dizu zerbait arraroa badago.</p></div>`;
   let cur=LS("mnt_kontab","");if(!T.some(t=>t[0]===cur))cur=T[0][0];
-  return `<div class="ktabs" role="tablist">${T.map(t=>`<button role="tab" data-ktab="${t[0]}" class="${t[0]===cur?"on":""}" aria-selected="${t[0]===cur}">${t[1]}</button>`).join("")}</div>`+T.map(t=>`<div class="kpane" data-kpane="${t[0]}"${t[0]===cur?"":" hidden"}>${t[2]}</div>`).join("")})()}</div>`;
+  return `<div class="ktabs" role="tablist">${T.map(t=>{const i=t[1].indexOf(" ");return `<button role="tab" data-ktab="${t[0]}" class="${t[0]===cur?"on":""}" aria-selected="${t[0]===cur}"><b class="ni">${t[1].slice(0,i)}</b><span class="nl">${t[1].slice(i+1)}</span></button>`}).join("")}</div>`+T.map(t=>`<div class="kpane" data-kpane="${t[0]}"${t[0]===cur?"":" hidden"}>${t[2]}</div>`).join("")})()}</div>`;
  V.querySelectorAll("[data-ktab]").forEach(b=>b.onclick=()=>{const k=b.dataset.ktab;LSset("mnt_kontab",k);V.querySelectorAll("[data-ktab]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});V.querySelectorAll("[data-kpane]").forEach(x=>x.hidden=x.dataset.kpane!==k)});
  $("kN").onclick=()=>editMeter();V.querySelectorAll("[data-cmb]").forEach(b=>b.onclick=()=>combSheet(b.dataset.cmb));V.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>totSheet(b.dataset.kt));$("kRd").onchange=e=>{const v=+e.target.value;saveKON(v<0?{on:false}:{on:true,day:v})};bindElec(V);bindSolar(V);bindHeat(V);
  V.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>meterSheet(meters.find(x=>x.id===b.dataset.mt)))}
