@@ -395,6 +395,10 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .ktabs .nl{max-width:100%;overflow:hidden;text-overflow:ellipsis}.ktabs .ni{font-size:21px;line-height:1;height:22px;display:flex;align-items:center;filter:grayscale(.6);opacity:.8;transition:transform .15s,filter .15s}
 .ktabs button.on{color:var(--acc)}.ktabs button.on .ni{filter:none;opacity:1;transform:scale(1.12)}
 .ktabs button::after{content:"";width:22px;height:3px;border-radius:2px;margin-top:1px;background:transparent}.ktabs button.on::after{background:var(--acc)}
+.qab{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--mute);font:500 15px var(--body);text-align:left;cursor:pointer}.qab span{color:var(--acc);font-size:20px;font-weight:700;line-height:1}
+.qaf{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:14;width:56px;height:56px;border-radius:18px;border:0;background:var(--acc);color:#1a1300;font:700 30px/1 var(--body);box-shadow:0 10px 26px rgba(255,182,39,.35);cursor:pointer}.qaf[hidden]{display:none}
+.qcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qc{font:500 14px var(--body);border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer}.qc.on{background:rgba(255,182,39,.15);border-color:var(--acc);color:var(--acc);font-weight:600}
+.qps{display:flex;gap:6px}.qps button{flex:1;font:600 14px var(--body);padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}.qps button.on{border-color:var(--acc);color:var(--acc)}.qps button[data-qp=alta].on{border-color:var(--urg);color:var(--urg)}
 </style>
 
 <div class="wrap">
@@ -489,6 +493,7 @@ function render(){if(document.body.classList.contains("dragging"))return;tasks=A
  const J=$("jump"),cur=view==="rooms"&&room&&sp(room)?room:"";
  J.innerHTML=`<option value="">${spaces.length?"Aukeratu gela bat…":"Oraindik ez dago gelarik"}</option>`+zones().filter(z=>spaces.some(s=>(s.zone||"Solairurik gabe")===z)).map(z=>`<optgroup label="${esc(z)} · ${tasks.filter(t=>open(t)&&spaces.some(s=>s.id===t.space&&(s.zone||"Solairurik gabe")===z)).length} egiteko">${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{const n=tasks.filter(t=>t.space===s.id&&open(t)).length;return `<option value="${esc(s.id)}"${s.id===cur?" selected":""}>${esc(s.name)}${n?" · "+n+" egiteko":""}</option>`}).join("")}</optgroup>`).join("");
  const V=$("view");
+ {const f=$("qaF");if(f)f.hidden=!(view==="rooms"&&!(room&&sp(room)))}
  if(view==="rooms"&&room&&sp(room))return drawRoom(V,sp(room));
  if(view==="rooms")return drawRooms(V);
  if(view==="cal")return drawCal(V);
@@ -501,7 +506,7 @@ function progCard(){const dn=tasks.filter(t=>!open(t)).length,op=tasks.filter(op
  return `<div class="prog2"><span>Guztira egindakoak: <b class="pd">${dn}</b></span></div>`}
 function drawRooms(V){
  if(!spaces.length){V.innerHTML=`<div class="empty"><p>Oraindik ez dago espaziorik.<br>Gehitu gelak, komunak, kiroldegia, patioa… lanak idazten hasteko.</p><button class="btn pri" id="eAdd">+ Espazioa gehitu</button></div>`;$("eAdd").onclick=()=>editSpace();return}
- V.innerHTML=abiBox()+progCard()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
+ V.innerHTML=`<button class="qab" id="qaB"><span>＋</span>Zer egin behar da?</button>`+abiBox()+progCard()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
    return `<section class="zone"><button class="zh zs-${bp.length?(bu?"rr":"ry"):"rg"}" data-bl="1"><span class="zn">${esc(z)}</span><span class="zc"><b class="zdn">${bt.length-bp.length}</b> eginda</span><span class="zbt">${bp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button></section>`}
   const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
   return `<section class="zone"><button class="zh zs-${zp.length?(zu?"rr":"ry"):"rg"}${o?" open":""}" data-tg="${esc(z)}" aria-expanded="${o}"><span class="zn">${esc(z)}</span><span class="zc">${zs.length} gela · <b class="zdn">${zd}</b> eginda</span><span class="zbt">${zp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button><div class="grid${o&&z===ZJ?" anim":""}"${o?"":" hidden"}>${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{
@@ -509,8 +514,10 @@ function drawRooms(V){
   return `<div class="room rs-${ts.length?(u?"rr":"ry"):"rg"}${u?" has-urg":""}${ts.length?"":" clear"}${s.phone?"":""}" data-r="${esc(s.id)}" role="button" tabindex="0">${u?'<span class="dot" aria-label="Premiazkoak ditu"></span>':""}<h3>${esc(s.name)}</h3>${tutName(s)&&hasTutor(s.zone,s.name)?`<span class="tut">${esc(tutName(s))}</span>`:""}<span class="meta">${ts.length?ts.length+" egiteko":"✓ Egunean"}</span></div>`}).join("")}<button class="room addroom" data-z="${esc(z)}">+ Gehitu ${esc(z)} taldean</button></div></section>`}).join("");
  V.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const z=b.dataset.tg;OZ=OZ.includes(z)?[]:[z];ZJ=OZ[0]||null;LSset("mnt_open",OZ);render();ZJ=null});
  V.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>editSpace(null,b.dataset.z));
+ $("qaB").onclick=()=>quickAdd();if(!$("qaF")){const f=document.createElement("button");f.id="qaF";f.className="qaf";f.setAttribute("aria-label","Lan berria");f.textContent="＋";f.onclick=()=>quickAdd();document.body.appendChild(f)}
  V.querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{blEnsure();room=BL_ID;render();animV();scrollTo(0,0)});
  V.querySelectorAll("[data-r]").forEach(b=>{b.onclick=e=>{if(e.target.closest(".rcall"))return;room=b.dataset.r;render();animV();scrollTo(0,0)};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}}});{const ea=$("eAdd");if(ea)ea.onclick=()=>editSpace()}bindAbi(V);
+ V.insertAdjacentHTML("beforeend",`<div style="height:64px"></div>`);
  if(FB){V.insertAdjacentHTML("beforeend",`<div class="acts" style="justify-content:center;margin:16px 0 4px"><button class="btn" id="qrB">📱 Abisuen QR taldeak</button></div>`);$("qrB").onclick=()=>{window.QRBK=QRCFG;qrEdit()}}}
 /* ---------- Jakinarazpenak (push, FCM) ---------- */
 const PUSH_DEF={abisuak:true,larriak:false,salto:true,heat:false};
@@ -1860,6 +1867,33 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
   if(dy>TH&&scrollY<=0){busy=true;el.textContent="⟳ Eguneratzen…";el.style.transform="translate(-50%,10px)";
    fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())}
   else el.style.transform="translate(-50%,-70px)";dy=0},{passive:true})})();
+
+/* ---------- Lan berria: edozein lekutatik, gela bat edo gehiagotan ---------- */
+function quickAdd(){const SEL=new Set();let Q="",P="media";
+ const rec=(()=>{const o=[];[...ALL].sort((a,b)=>(b.ot||0)-(a.ot||0)).forEach(t=>{if(t.space&&!o.includes(t.space)&&sp(t.space))o.push(t.space)});return o.slice(0,8)})();
+ const nm=id=>id===BL_ID?"Beste lanak":(sp(id)||{}).name||"";
+ const chips=()=>{const q=qN(Q.trim());let L;
+  if(q){L=spaces.filter(x=>x.id!==BL_ID&&qN(x.name).includes(q)).sort(byOrd).slice(0,16).map(x=>x.id);if("BESTE LANAK".includes(q))L.push(BL_ID)}
+  else{L=[...rec.filter(id=>id!==BL_ID)];if(!L.includes(BL_ID))L.push(BL_ID)}
+  const show=[...SEL,...L.filter(id=>!SEL.has(id))];
+  $("qaC").innerHTML=show.length?show.map(id=>`<button type="button" class="qc${SEL.has(id)?" on":""}" data-qc="${esc(id)}">${esc(nm(id))}${SEL.has(id)?" ✓":""}</button>`).join(""):`<span class="note">Ez da gelarik aurkitu</span>`;
+  $("qaN").textContent=q?"Bilaketa":"Azken erabiliak"+(SEL.size?` · ${SEL.size} gela aukeratuta`:"");
+  $("qaC").querySelectorAll("[data-qc]").forEach(b=>b.onclick=()=>{const id=b.dataset.qc;SEL.has(id)?SEL.delete(id):SEL.add(id);chips();btn()})};
+ const btn=()=>{const n=SEL.size,g=$("qaG");g.disabled=!n||!$("qaT").value.trim();g.textContent=n>1?`Gorde · ${n} lan`:"Gorde"};
+ sheet(`<h3>Lan berria</h3>
+ <label class="f">Zer?<input id="qaT" placeholder="Adib.: komuneko tapa jarri" autocomplete="off"></label>
+ <label class="f">Non? <small style="font-weight:400;color:var(--mute)">(bat edo gehiago)</small><input id="qaQ" type="search" placeholder="🔍 Bilatu gela…" autocomplete="off"></label>
+ <div class="qcs" id="qaC"></div><div class="note" id="qaN" style="margin:6px 0 0"></div>
+ <label class="f">Lehentasuna</label><div class="qps">${["baja","media","alta"].map(k=>`<button type="button" data-qp="${k}" class="${k===P?"on":""}">${PR[k]}</button>`).join("")}</div>
+ <label class="f">Epemuga <small style="font-weight:400;color:var(--mute)">(aukerakoa)</small><input type="date" id="qaD"></label>
+ <div class="acts"><span class="grow"></span><button class="btn" id="qaX">Utzi</button><button class="btn pri" id="qaG" disabled>Gorde</button></div>`);
+ setTimeout(()=>$("qaT").focus(),0);chips();btn();
+ $("qaT").oninput=btn;$("qaQ").oninput=e=>{Q=e.target.value;chips()};
+ document.querySelectorAll("[data-qp]").forEach(b=>b.onclick=()=>{P=b.dataset.qp;document.querySelectorAll("[data-qp]").forEach(x=>x.classList.toggle("on",x===b))});
+ $("qaX").onclick=close;
+ $("qaG").onclick=()=>{const v=$("qaT").value.trim();if(!v||!SEL.size)return;if(SEL.has(BL_ID))blEnsure();const d=$("qaD").value,c=newCreated();
+  [...SEL].forEach(id=>saveTask({id:uid("t"),ot:nextOT(),space:id,title:v,prio:P,status:"pend",due:d,notes:"",created:c,doneAt:""}));
+  close();toast(SEL.size>1?`${SEL.size} lan gordeta`:"Lana gordeta")}}
 </script>
 
 </html>
