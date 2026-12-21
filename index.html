@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a3a2d">
+<meta name="theme-color" content="#0b4535">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -568,11 +568,11 @@ body{padding-top:0!important}
 html{background:#009a73}body{background:var(--bg)}
 .sbfix{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#009a73;z-index:2000;pointer-events:none}
 /* ===== Itxura pro III: "Sakona" (Manrope, berde iluna) ===== */
-:root{--body:"Manrope",system-ui,sans-serif;--display:"Manrope",system-ui,sans-serif;--dg1:#0a3a2d;--dg2:#00795a;--mint:#7fe0c0}
+:root{--body:"Manrope",system-ui,sans-serif;--display:"Manrope",system-ui,sans-serif;--hdr:#0b4535;--dg1:#0a3a2d;--dg2:#00795a;--mint:#7fe0c0}
 body{background:#eef2f0;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
-.sbfix{background:var(--dg1)!important}
+.sbfix{background:var(--hdr)!important}
 .wrap{position:relative}
-.wrap::before{content:"";position:absolute;left:-16px;right:-16px;top:0;height:var(--hh2,232px);background:radial-gradient(120% 90% at 100% 0%,#0f8a66 0%,transparent 60%),linear-gradient(165deg,var(--dg1) 0%,var(--dg2) 100%);border-radius:0 0 30px 30px;z-index:0}
+.wrap::before{content:"";position:absolute;left:-16px;right:-16px;top:0;height:var(--hh2,232px);background:var(--hdr);border-radius:0 0 30px 30px;z-index:0}
 .top{background:transparent!important;position:relative!important;z-index:2;padding-bottom:6px!important}
 .top h1{font:800 22px Manrope!important;text-transform:none!important;letter-spacing:-.02em!important;color:#fff!important}
 .top .dl{display:block;font:600 12.5px Manrope;color:rgba(255,255,255,.65);margin-top:2px;letter-spacing:.01em}
@@ -586,7 +586,7 @@ body{background:#eef2f0;-webkit-font-smoothing:antialiased;font-feature-settings
 .kpi small{color:rgba(255,255,255,.6)!important;font:600 11px Manrope!important}
 .kpi.on{box-shadow:inset 0 0 0 1.5px var(--mint)!important}
 .kpi .ring{position:absolute;right:10px;top:30px;width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--mint) calc(var(--p)*1%),rgba(255,255,255,.15) 0);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}
-#avis{position:relative;z-index:1;border:0!important;border-radius:22px!important;box-shadow:0 12px 32px rgba(10,58,45,.12),0 1px 2px rgba(10,58,45,.06)}
+#avis{position:relative;z-index:1;border:0!important;border-radius:22px!important;box-shadow:0 1px 3px rgba(10,58,45,.12)}
 #avis::before{font:800 10.5px Manrope!important;letter-spacing:.12em;color:#7b8a85!important}
 #avis .nt{padding:8px 12px 8px 8px!important}#avis .ntb b{font:700 14.5px Manrope!important}
 .sect{font:800 10.5px Manrope;letter-spacing:.12em;text-transform:uppercase;color:#7b8a85;margin:18px 4px 8px;display:flex;justify-content:space-between}.sect span{letter-spacing:0;text-transform:none;font-weight:600}
@@ -598,8 +598,8 @@ body{background:#eef2f0;-webkit-font-smoothing:antialiased;font-feature-settings
 .zc{font:600 12.5px Manrope!important;color:#7b8a85!important}.zc b{color:#10201b!important}
 .zb{font:800 12px Manrope!important;border-radius:9px!important;padding:5px 9px!important}
 .zbar{height:5px!important;background:#edf1ef!important;margin-left:38px}.zbar i{background:linear-gradient(90deg,color-mix(in srgb,var(--stc,#009a73) 70%,#fff),var(--stc,#009a73))!important}
-.ualert{border:0!important;border-radius:20px!important;background:linear-gradient(120deg,#e8554f,#c2352f)!important;color:#fff!important;box-shadow:0 10px 24px rgba(194,53,47,.25)}.ualert *{color:#fff!important}.ualert .ui{background:rgba(255,255,255,.18)!important;border-radius:12px!important}.ualert small{opacity:.85}
-.qaf{background:linear-gradient(160deg,#0f8a66,var(--dg1))!important;box-shadow:0 10px 24px rgba(10,58,45,.35)!important;border-radius:20px!important;color:#fff!important}
+.ualert{border:0!important;border-radius:20px!important;background:linear-gradient(120deg,#e8554f,#c2352f)!important;color:#fff!important;box-shadow:none}.ualert *{color:#fff!important}.ualert .ui{background:rgba(255,255,255,.18)!important;border-radius:12px!important}.ualert small{opacity:.85}
+.qaf{background:linear-gradient(160deg,#0f8a66,var(--dg1))!important;box-shadow:0 2px 6px rgba(10,58,45,.3)!important;border-radius:20px!important;color:#fff!important}
 .bnav{background:var(--dg1)!important;border:0!important;padding-top:6px!important}
 .bnav button{color:rgba(255,255,255,.55)!important;font:700 10px Manrope!important;position:relative}
 .bnav button.on{color:#fff!important}.bnav button.on::after{display:none!important}
@@ -609,7 +609,7 @@ body{background:#eef2f0;-webkit-font-smoothing:antialiased;font-feature-settings
 .ktabs{border:0!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(10,58,45,.06)}
 .kp div[data-kt]{border-radius:16px!important}
 
-html{background:#0a3a2d}
+html{background:#0b4535}
 .wrap::before{transition:height .2s}
 
 /* ===== Gau-modua (iluntzean automatikoki) ===== */
@@ -697,10 +697,10 @@ html.dark .zh{background:var(--surface)!important}
 html.dark .zh .zn{color:var(--ink)!important}
 html.dark .zc b{color:var(--ink)!important}
 html.dark .head2 h2,html.dark .cdt,html.dark h2{color:var(--ink)!important}
-html.dark .wrap::before{background:radial-gradient(120% 90% at 100% 0%,#0c6a4f 0%,transparent 60%),linear-gradient(165deg,#051a14 0%,#0a4a38 100%)}
-html.dark .sbfix{background:#051a14!important}
+html.dark{--hdr:#06271e}html.dark .wrap::before{background:var(--hdr)}
+html.dark .sbfix{background:var(--hdr)!important}
 html.dark .bnav{background:#06110e!important;box-shadow:0 -1px 0 #18221f}
-html.dark #avis{background:var(--surface)!important;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+html.dark #avis{background:var(--surface)!important;box-shadow:none}
 html.dark #avis .nt{background:color-mix(in srgb,var(--nc) 20%,#141b18)!important}html.dark #avis .nt.later{background:#1b2421!important}
 html.dark #avis .ntb b{color:color-mix(in srgb,var(--nc) 40%,#fff)!important}html.dark #avis .ntw{color:color-mix(in srgb,var(--nc) 55%,#ccc)!important}
 html.dark .zh{background:var(--surface)!important;box-shadow:0 1px 0 rgba(255,255,255,.03)!important}
@@ -745,7 +745,7 @@ de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.0
 ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r,noon=720-4*lng-eq;return{rise:noon-4*ha,set:noon+4*ha}}
 function isNight(d=new Date()){const s=sunMin(d),m=d.getUTCHours()*60+d.getUTCMinutes();return m<s.rise||m>=s.set}
 function applyTheme(force){let m="auto";try{m=localStorage.getItem("mnt_theme")||"auto"}catch(e){}const dk=force!=null?force:(m==="dark"||(m==="auto"&&isNight()));
- document.documentElement.classList.toggle("dark",dk);const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=dk?"#051a14":"#0a3a2d"}
+ document.documentElement.classList.toggle("dark",dk);const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=dk?"#06271e":"#0b4535"}
 applyTheme();setInterval(()=>applyTheme(),60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)applyTheme()});
 </script>
 <div class="sbfix" aria-hidden="true"></div>
