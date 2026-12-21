@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#009a73">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mantenua">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -473,6 +473,25 @@ h1,h2,h3{font-weight:600}
 .top h1{font-size:26px}
 
 /* ===== Itxura profesionala II ===== */
+/* abisuak / jakinarazpenak */
+#avis{gap:8px!important}
+.nt{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--nc);border-radius:12px;padding:11px 12px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.nt:active{transform:scale(.99)}
+.nti{position:relative;z-index:1;width:38px;height:38px;border-radius:10px;background:var(--nb);color:var(--nc);display:grid;place-items:center;flex:none}.nti .pi{width:20px;height:20px}
+.ntb{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ntb b{font-size:15px;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ntb small{font-size:12.5px;color:var(--mute)}
+.ntw{position:relative;z-index:1;flex:none;font:600 11px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--nc);background:var(--nb);border-radius:6px;padding:5px 7px}
+.ntc{position:relative;z-index:1;color:#b5b5b5;width:18px;height:18px}
+.nt.later{--nc:#8a8a8a!important;--nb:#f0f0f0!important;border-left-color:#d6d6d6}
+.nt.later .nti{color:var(--ink2,#555)}
+.nt-meet{--nc:var(--dbh);--nb:#e8eef2}
+.nt-bday{--nc:#c2185b;--nb:#fbe6f0;background:linear-gradient(100deg,#fff 55%,#fdf0f6)}
+.nt-kon{--nc:#b88c0f;--nb:#fbf3dc}
+.nt-heat{--nc:#e46a1f;--nb:#fdeee4}
+.nt-bat,.nt-leak{--nc:var(--urg);--nb:var(--urg-soft)}
+.nt .cf{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55}
+
 /* iOS: orri laburretan pantaila ez dadin "errebotatu" eta beheko barra mugitu */
 html,body{overscroll-behavior-y:none}
 body{min-height:100vh;min-height:100dvh}
@@ -587,7 +606,7 @@ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 1
 pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
 receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
 check2:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
-gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',door:'<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3M13 20h9M10 12v.01"/><path d="M13 4.56v16.01a.5.5 0 0 1-.6.49L5 20V5.56a2 2 0 0 1 1.5-1.94l4-1A2 2 0 0 1 13 4.56Z"/>'};
+gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',battery:'<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2"/>',cake:'<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/>',door:'<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3M13 20h9M10 12v.01"/><path d="M13 4.56v16.01a.5.5 0 0 1-.6.49L5 20V5.56a2 2 0 0 1 1.5-1.94l4-1A2 2 0 0 1 13 4.56Z"/>'};
 const ico=(n,c="pi")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICP[n]||""}</svg>`;
 const EMI={"🗺":"map","📱":"qr","🔔":"bell","⚡":"zap","💧":"drop","🔥":"flame","☀":"sun","📁":"folder","🔍":"search","⟳":"refresh","🛢":"oil","🕒":"clock","📍":"pin"};
 const EMR=new RegExp("("+Object.keys(EMI).join("|")+")\\uFE0F?","gu");
@@ -632,10 +651,19 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
  {const H=heatHoliday();if(H)KR.unshift(H)}
  (SALTO.doors||[]).filter(d=>+d.bat>=2).forEach(d=>KR.unshift({w:"Gaur",t:`🪫 SALTO pila baxua: ${d.name}`,lk:1}));
  meters.forEach(m=>{const lk=mLeakLast(m);if(lk&&lk.leak&&dDiff(lk.b.d,today)<=21)KR.unshift({w:"Gaur",t:`${LK[m.kind].ic} ${LK[m.kind].ok}: ${m.name} · ${m.kind==="gas"?nf(Math.max(0,lk.L),1)+" m³":nf(lk.lh,1)+" L/h"} ikastola itxita zegoela`,lk:1})});
- A.hidden=!L.length&&!B.length&&!KR.length;A.innerHTML=KR.map(o=>`<button class="av kon${o.lk?" leak":""}${o.ht?" heat":""}${o.w==="Gaur"?"":" bihar"}" data-kon="1"><span class="avd">${o.w}</span><span class="avt">${esc(o.t)}</span><span class="avh">${o.ht?"📱":"Kontsumoak ›"}</span></button>`).join("")+B.map(o=>`<button class="av bday${o.w==="Gaur"?"":" bihar"}" data-bd="${esc(o.c.id)}"><span class="cf" aria-hidden="true">${conf(o.w==="Gaur"?22:8)}</span><span class="avd">${o.w}</span><span class="avt">🎂 ${o.w==="Gaur"?"Zorionak, "+esc(o.c.name)+"!":"Urtebetetzea: "+esc(o.c.name)}</span><span class="avh">🎉</span></button>`).join("")+L.map(e=>`<button class="av${e.date===today?"":" bihar"}" data-avd="${esc(e.date)}"><span class="avd">${e.date===today?"Gaur":"Bihar"}</span><span class="avt">${esc(e.title||"—")}</span>${e.time||e.place?`<span class="avh">${[esc(e.time||""),esc(e.place||"")].filter(Boolean).join(" · ")}</span>`:""}</button>`).join("");
+ A.hidden=!L.length&&!B.length&&!KR.length;
+ const strip=x=>String(x).replace(/^[^\p{L}\p{N}]+/u,"").trim();
+ const card=(k,ic,w,ti,sub,attr,extra="")=>`<button class="nt nt-${k}${w==="Gaur"?"":" later"}" ${attr}>${extra}<span class="nti">${ico(ic)}</span><span class="ntb"><b>${ti}</b>${sub?`<small>${sub}</small>`:""}</span><span class="ntw">${esc(w)}</span>${ico("chev","pi ntc")}</button>`;
+ A.innerHTML=KR.map(o=>{const t=strip(o.t),i=t.indexOf(" · ");
+   if(o.ht)return card("heat","flame",o.w,esc(t),"Berogailua · jaiegunetarako programazioa",'data-kon="1"');
+   if(o.lk&&/^SALTO/.test(t))return card("bat","battery",o.w,esc(t.replace(/^SALTO\s*/,"").replace(/^pila baxua/i,"Pila baxua")),"SALTO atea · aldatu pila",'data-kon="1"');
+   if(o.lk)return card("leak",/gas/i.test(o.t)||/🔥/.test(o.t)?"flame":"drop",o.w,esc(i>0?t.slice(0,i):t),esc(i>0?t.slice(i+3):""),'data-kon="1"');
+   return card("kon","gauge",o.w,esc(t),"Kontsumoak",'data-kon="1"')}).join("")
+  +B.map(o=>card("bday","cake",o.w,o.w==="Gaur"?"Zorionak, "+esc(o.c.name)+"!":esc(o.c.name)+"-(r)en urtebetetzea","Urtebetetzea"+(o.w==="Gaur"?" · gaur ospatzeko":" · bihar"),`data-bd="${esc(o.c.id)}"`,o.w==="Gaur"?`<span class="cf" aria-hidden="true">${conf(14)}</span>`:"")).join("")
+  +L.map(e=>card("meet","cal",e.date===today?"Gaur":"Bihar",esc(e.title||"Bilera"),[esc(e.time||""),esc(e.place||"")].filter(Boolean).join(" · ")||"Bilera",`data-avd="${esc(e.date)}"`)).join("");
  A.querySelectorAll("[data-kon]").forEach(b=>b.onclick=()=>{RGO.clear();DGO.clear();view="kon";render();animV();scrollTo(0,0)});
  A.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>confettiBurst(b));
- if(B.some(o=>o.w==="Gaur")&&!window.__cfDone){window.__cfDone=1;setTimeout(()=>{const b=A.querySelector(".bday:not(.bihar)");if(b)confettiBurst(b)},500)}
+ if(B.some(o=>o.w==="Gaur")&&!window.__cfDone){window.__cfDone=1;setTimeout(()=>{const b=A.querySelector(".nt-bday:not(.later)");if(b)confettiBurst(b)},500)}
  A.querySelectorAll("[data-avd]").forEach(b=>b.onclick=()=>{view="cal";CD=b.dataset.avd;CM=CD.slice(0,7);render();animV();scrollTo(0,0)})}
 function render(){render0.apply(this,arguments);deEmoji($("view"));deEmoji($("avis"))}
 function render0(){if(document.body.classList.contains("dragging"))return;tasks=ALL.filter(inYear);yearSel();avisos();
