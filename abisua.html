@@ -3,45 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#009a73">
 <title>Abisua · Mantentzea</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Raleway:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--sf:#131d33;--ln:#22314f;--in:#15203a;--inl:#2a3a5c;--tx:#e6ecf5;--mu:#8ea0bd;--acc:#ffb627;--ok:#3ddc97}
+:root{color-scheme:light;--bg:#f5f5f5;--sf:#ffffff;--ln:#e2e2e2;--in:#ffffff;--inl:#d6d6d6;--tx:#222222;--mu:#6b6b6b;--acc:#009a73;--ok:#009a73;--urg:#e14d48}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
-.top{padding:calc(14px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1c2840;position:sticky;top:0;background:var(--bg);z-index:2}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;min-height:100vh;-webkit-text-size-adjust:100%}
+.top{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--acc);color:#fff;z-index:2}
 .top img{width:40px;height:40px;border-radius:9px;background:#fff;flex:none}
-.tt{font-weight:800;color:var(--acc);font-size:20px;line-height:1.1}.st{font-size:12px;color:var(--mu);margin-top:2px}
+.tt{font:600 21px/1.1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff}.st{font-size:12px;color:rgba(255,255,255,.85);margin-top:2px}
 .grow{flex:1}
-.out{background:none;border:1px solid var(--inl);color:var(--mu);border-radius:9px;padding:6px 10px;font-size:12px}
+.out{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;padding:6px 10px;font-size:12px}
 main{max-width:520px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
 .center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-h1{font-size:20px;margin:14px 0 8px}p{color:#9fb0cb;line-height:1.45;margin:0 0 6px}
-label{display:block;font-size:12px;color:#9fb0cb;margin:14px 0 6px;font-weight:600}
-select,textarea,input{width:100%;background:var(--in);border:1px solid var(--inl);border-radius:10px;padding:12px;font:inherit;font-size:16px;color:var(--tx)}
+h1{font:600 22px/1.2 "Oswald",sans-serif;text-transform:uppercase;margin:14px 0 8px}p{color:var(--mu);line-height:1.45;margin:0 0 6px}
+label{display:block;font-size:12px;color:var(--mu);margin:14px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+select,textarea,input{width:100%;background:var(--in);border:1px solid var(--inl);border-radius:8px;padding:12px;font:inherit;font-size:16px;color:var(--tx)}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
 textarea{min-height:96px;resize:vertical}
-.seg{display:flex;gap:6px}.seg button{flex:1;padding:11px 4px;border-radius:9px;background:var(--in);border:1px solid var(--inl);color:var(--tx);font:inherit;font-size:14px}
-.seg button.on{background:var(--acc);color:#1a1200;font-weight:700;border-color:var(--acc)}
-.seg button.on[data-p="alta"]{background:#ff6b6b;border-color:#ff6b6b;color:#2a0505}
-.ph{min-height:72px;border:1.5px dashed #34476d;border-radius:10px;display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:14px;color:#9fb0cb;cursor:pointer}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:11px 4px;border-radius:8px;background:var(--in);border:1px solid var(--inl);color:var(--tx);font:inherit;font-size:14px;font-weight:600}
+.seg button.on{background:var(--acc);color:#fff;font-weight:700;border-color:var(--acc)}
+.seg button.on[data-p="alta"]{background:var(--urg);border-color:var(--urg);color:#fff}
+.ph{min-height:72px;border:1.5px dashed #c9c9c9;background:#fff;border-radius:8px;display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:14px;color:var(--mu);cursor:pointer}
 .ph img{width:56px;height:56px;object-fit:cover;border-radius:8px}
 .ph .x{margin-left:auto;background:none;border:0;color:var(--mu);font-size:20px}
-.btn{display:block;width:100%;margin-top:18px;background:var(--acc);color:#1a1200;font-weight:800;text-align:center;padding:14px;border-radius:12px;font-size:16px;border:0;font-family:inherit}
+.btn{display:block;width:100%;margin-top:18px;background:var(--acc);color:#fff;font:600 17px "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:center;padding:14px;border-radius:8px;border:0}
 .btn:disabled{opacity:.6}
 .btn2{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
-.g{background:#fff;color:#222;font-weight:700;padding:14px 22px;border-radius:12px;font-size:15px;display:flex;gap:10px;justify-content:center;align-items:center;border:0;font-family:inherit;width:100%;max-width:320px}
+.g{background:#fff;color:#222;font-weight:700;padding:14px 22px;border-radius:12px;font-size:15px;display:flex;gap:10px;justify-content:center;align-items:center;border:1px solid var(--ln);box-shadow:0 1px 3px rgba(0,0,0,.08);font-family:inherit;width:100%;max-width:320px}
 .g b{color:#4285f4;font-size:19px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
-.s-berria{background:#3a2a0a;color:#ffcf6b}.s-onartuta{background:#12304f;color:#8fc4ff}.s-eginda{background:#0f3a2a;color:#5fe0a5}.s-baztertuta{background:#2a2f3a;color:#aab4c4}
+.b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.s-berria{background:#fbf3dc;color:#6b5212}.s-onartuta{background:#e8eef2;color:#445a67}.s-eginda{background:#e3f4ef;color:#006b50}.s-baztertuta{background:#efefef;color:#6b6b6b}
 .sm{font-size:12px;color:var(--mu)}.h{font-weight:700;font-size:15px}
 .txt{font-size:14px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
-.sec{font-size:13px;font-weight:700;color:#9fb0cb;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.04em}
-.err{color:#ff9a9a;font-size:13px;margin-top:10px;min-height:1em}
-.ok{background:#0f3a2a;border:1px solid #1d6b4c;color:#bdf5dc;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px}
+.sec{font:600 15px "Oswald",sans-serif;color:var(--tx);margin:22px 0 10px;text-transform:uppercase;letter-spacing:.04em}
+.err{color:#c23b36;font-size:13px;margin-top:10px;min-height:1em}
+.ok{background:#e3f4ef;border:1px solid #9fd8c6;color:#006b50;border-radius:8px;padding:12px;margin-bottom:12px;font-size:14px}
 </style>
 </head>
 <body>
