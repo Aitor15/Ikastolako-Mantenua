@@ -548,6 +548,12 @@ body{padding-top:0!important}
 .pl{display:flex;flex-direction:column;gap:8px}.plr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;font:inherit;color:var(--ink);cursor:pointer}.plr:active{background:var(--soft)}
 .pli{width:36px;height:36px;border-radius:10px;background:var(--warn-soft);display:grid;place-items:center;font-size:18px;flex:none}.plb{flex:1;min-width:0;display:flex;flex-direction:column}.plb b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plb small{color:var(--mute);font-size:13px}
 .pla{font-size:12px;font-weight:700;color:var(--warn-ink);background:var(--warn-soft);border-radius:20px;padding:3px 9px;white-space:nowrap}.pla.old{color:#c23b36;background:var(--urg-soft)}
+/* kontsumoak: kolorea motaren arabera */
+[data-kt="el"],[data-ktab="el"]{--kc:#d2a316;--kb:#fbf3dc}[data-kt="ur"],[data-ktab="ur"]{--kc:#2a9fd6;--kb:#e4f3fb}[data-kt="gas"],[data-ktab="gas"]{--kc:#ff6d2c;--kb:#fff0e8}[data-kt="gasol"],[data-ktab="gasol"]{--kc:#9f74b2;--kb:#f3edf6}[data-ktab="H"]{--kc:#e14d48;--kb:#fcebea}
+.kp div[data-kt]{background:var(--kb);border-color:color-mix(in srgb,var(--kc) 35%,transparent);border-left:4px solid var(--kc)}
+.kp div[data-kt] small{color:color-mix(in srgb,var(--kc) 70%,#222)}.kp div[data-kt] small .ie,.kp div[data-kt] small svg{color:var(--kc);stroke:var(--kc)}
+.ktabs{padding:6px;gap:4px}.ktabs button{border-radius:10px;padding:7px 0 4px;transition:background .15s}.ktabs button .ni{color:var(--kc,var(--mute))}
+.ktabs button.on{background:var(--kb,var(--soft));color:color-mix(in srgb,var(--kc,var(--acc)) 75%,#222)}.ktabs button.on::after{background:var(--kc,var(--acc))}
 </style>
 
 <div class="wrap">
@@ -649,9 +655,9 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
  const md=d=>d.slice(5),B=[[today,"Gaur"],[tm,"Bihar"]].flatMap(([d,w])=>staff.filter(c=>c.bday===md(d)).sort(byNm).map(c=>({c,d,w})));
  const CC=["#e14d48","#d2a316","#009a73","#2a9fd6","#9f74b2","#ff6d2c"],conf=n=>Array.from({length:n},(_,i)=>`<i style="left:${(i*37+11)%100}%;background:${CC[i%6]};animation-delay:${((i*0.37)%2.4).toFixed(2)}s;animation-duration:${(2.2+(i%5)*0.35).toFixed(2)}s;${i%3?"":"border-radius:50%;"}"></i>`).join("");
  const KR=(()=>{if(!konOn()||!meters.length)return[];const P=konPending(),wd=new Date(today+"T00:00").getDay(),old=P.filter(x=>x.age>=8);
-  if(wd===konDay()&&P.length)return[{w:"Gaur",t:`📋 Kontagailuak irakurtzeko eguna (${P.length})`}];
+  if(wd===konDay()&&P.length)return[{w:"Gaur",t:`📋 Kontagailuak irakurtzeko (${P.length})`}];
   if(old.length)return[{w:"Gaur",t:`📋 ${old.length} kontagailu ${Math.max(...old.map(x=>x.age))>=999?"irakurri gabe":Math.max(...old.map(x=>x.age))+" egun irakurri gabe"}`}];
-  if((wd+1)%7===konDay())return[{w:"Bihar",t:"📋 Kontagailuak irakurtzeko eguna"}];return[]})();
+  if((wd+1)%7===konDay())return[{w:"Bihar",t:"📋 Kontagailuak irakurtzeko"}];return[]})();
  {const H=heatHoliday();if(H)KR.unshift(H)}
  (SALTO.doors||[]).filter(d=>+d.bat>=2).forEach(d=>KR.unshift({w:"Gaur",t:`🪫 SALTO pila baxua: ${d.name}`,lk:1}));
  meters.forEach(m=>{const lk=mLeakLast(m);if(lk&&lk.leak&&dDiff(lk.b.d,today)<=21)KR.unshift({w:"Gaur",t:`${LK[m.kind].ic} ${LK[m.kind].ok}: ${m.name} · ${m.kind==="gas"?nf(Math.max(0,lk.L),1)+" m³":nf(lk.lh,1)+" L/h"} ikastola itxita zegoela`,lk:1})});
