@@ -674,11 +674,13 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
   if((wd+1)%7===konDay())return[{w:"Bihar",t:"📋 Kontagailuak irakurtzeko"}];return[]})();
  {const H=heatHoliday();if(H)KR.unshift(H)}
  (SALTO.doors||[]).filter(d=>+d.bat>=2).forEach(d=>KR.unshift({w:"Gaur",t:`🪫 SALTO pila baxua: ${d.name}`,lk:1}));
+ {const SN=/sarrera\s*nagusia/i,den=(SALTO.events||[]).filter(e=>SN.test(saFix(e.door))&&/denied/i.test(e.desc||"")&&String(e.t||"").slice(0,10)===today);if(den.length)KR.unshift({w:"Gaur",t:`🚪 Sarrera nagusia: ${den.length} sarrera ukatu`,sn:1})}
  meters.forEach(m=>{const lk=mLeakLast(m);if(lk&&lk.leak&&dDiff(lk.b.d,today)<=21)KR.unshift({w:"Gaur",t:`${LK[m.kind].ic} ${LK[m.kind].ok}: ${m.name} · ${m.kind==="gas"?nf(Math.max(0,lk.L),1)+" m³":nf(lk.lh,1)+" L/h"} ikastola itxita zegoela`,lk:1})});
  A.hidden=!L.length&&!B.length&&!KR.length;
  const strip=x=>String(x).replace(/^[^\p{L}\p{N}]+/u,"").trim();
  const card=(k,ic,w,ti,sub,attr,extra="")=>`<button class="nt nt-${k}${w==="Gaur"?"":" later"}" ${attr}>${extra}<span class="nti">${ico(ic)}</span><span class="ntb"><b>${ti}</b></span><span class="ntw">${esc(w)}</span>${ico("chev","pi ntc")}</button>`;
  A.innerHTML=KR.map(o=>{const t=strip(o.t),i=t.indexOf(" · ");
+   if(o.sn)return card("leak","alert",o.w,esc(t),"SALTO · Sarrera nagusia",'data-sn="1"');
    if(o.ht)return card("heat","radiator",o.w,esc(t),"Berogailua · jaiegunetarako programazioa",'data-kon="1"');
    if(o.lk&&/^SALTO/.test(t))return card("bat","battery",o.w,esc(t.replace(/^SALTO\s*/,"").replace(/^pila baxua/i,"Pila baxua")),"SALTO atea · aldatu pila",'data-kon="1"');
    if(o.lk)return card("leak",/gas/i.test(o.t)||/🔥/.test(o.t)?"flame":"drop",o.w,esc(i>0?t.slice(0,i):t),esc(i>0?t.slice(i+3):""),'data-kon="1"');
@@ -687,6 +689,7 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
   +L.map(e=>card("meet","cal",e.date===today?"Gaur":"Bihar",(e.time?esc(e.time)+" · ":"")+esc(e.title||"Bilera"),[esc(e.time||""),esc(e.place||"")].filter(Boolean).join(" · ")||"Bilera",`data-avd="${esc(e.date)}"`)).join("");
  A.querySelectorAll("[data-kpd]").forEach(b=>b.onclick=()=>pendSheet());
  A.querySelectorAll("[data-kon]").forEach(b=>b.onclick=()=>{RGO.clear();DGO.clear();view="kon";render();animV();scrollTo(0,0)});
+ A.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>{const d=(SALTO.doors||[]).map(x=>saFix(x.name)).find(n=>/sarrera\s*nagusia/i.test(n));if(d)SAF=d;ZOPEN.add("SA");view="rev";render();animV();scrollTo(0,0)});
  A.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>confettiBurst(b));
  if(B.some(o=>o.w==="Gaur")&&!window.__cfDone){window.__cfDone=1;setTimeout(()=>{const b=A.querySelector(".nt-bday:not(.later)");if(b)confettiBurst(b)},500)}
  A.querySelectorAll("[data-avd]").forEach(b=>b.onclick=()=>{view="cal";CD=b.dataset.avd;CM=CD.slice(0,7);render();animV();scrollTo(0,0)})}
@@ -875,8 +878,8 @@ function drawRooms(V){
  V.insertAdjacentHTML("beforeend",`<div class="acts" style="justify-content:center;margin:16px 0 4px"><button class="btn" id="plGo">🗺 Planoa ikusi</button>${FB?`<button class="btn" id="qrB">📱 Abisuen QR taldeak</button>`:""}</div>`);$("plGo").onclick=()=>{view="plan";render();animV();scrollTo(0,0)};
  if(FB){$("qrB").onclick=()=>{window.QRBK=QRCFG;qrEdit()}}}
 /* ---------- Jakinarazpenak (push, FCM) ---------- */
-const PUSH_DEF={abisuak:true,larriak:false,salto:true,heat:false};
-const PUSH_L=[["abisuak","📥 Abisu berriak (QR)"],["larriak","🔴 Abisu larriak bakarrik"],["salto","🪫 SALTO: pila baxua"],["heat","♨ Berogailua: errorea"]];
+const PUSH_DEF={abisuak:true,larriak:false,salto:true,sarrera:true,heat:false};
+const PUSH_L=[["abisuak","📥 Abisu berriak (QR)"],["larriak","🔴 Abisu larriak bakarrik"],["salto","🪫 SALTO: pila baxua"],["sarrera","🚪 Sarrera nagusia: sarrerak eta ukatuak"],["heat","♨ Berogailua: errorea"]];
 const pushTok=()=>{try{return localStorage.getItem("mn_push")||""}catch(e){return""}};
 const pushSup=()=>"Notification" in window&&"serviceWorker" in navigator&&"PushManager" in window;
 // iPhone: baimena eskatzea sakatzearen une berean egin behar da (await-ik gabe aurretik), bestela iOS-ek ukatu egiten du.
