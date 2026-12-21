@@ -544,6 +544,10 @@ body{padding-top:0!important}
 .empty2 .eic{width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;margin-bottom:4px}.empty2 .eic .pi{width:30px;height:30px}
 .empty2>b{font:600 19px var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}.empty2>p{margin:0;max-width:300px}
 .empty2 .btn{margin-top:6px}
+/* irakurtzeko kontagailuen zerrenda */
+.pl{display:flex;flex-direction:column;gap:8px}.plr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;font:inherit;color:var(--ink);cursor:pointer}.plr:active{background:var(--soft)}
+.pli{width:36px;height:36px;border-radius:10px;background:var(--warn-soft);display:grid;place-items:center;font-size:18px;flex:none}.plb{flex:1;min-width:0;display:flex;flex-direction:column}.plb b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plb small{color:var(--mute);font-size:13px}
+.pla{font-size:12px;font-weight:700;color:var(--warn-ink);background:var(--warn-soft);border-radius:20px;padding:3px 9px;white-space:nowrap}.pla.old{color:#c23b36;background:var(--urg-soft)}
 </style>
 
 <div class="wrap">
@@ -658,9 +662,10 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
    if(o.ht)return card("heat","flame",o.w,esc(t),"Berogailua · jaiegunetarako programazioa",'data-kon="1"');
    if(o.lk&&/^SALTO/.test(t))return card("bat","battery",o.w,esc(t.replace(/^SALTO\s*/,"").replace(/^pila baxua/i,"Pila baxua")),"SALTO atea · aldatu pila",'data-kon="1"');
    if(o.lk)return card("leak",/gas/i.test(o.t)||/🔥/.test(o.t)?"flame":"drop",o.w,esc(i>0?t.slice(0,i):t),esc(i>0?t.slice(i+3):""),'data-kon="1"');
-   return card("kon","gauge",o.w,esc(t),"Kontsumoak",'data-kon="1"')}).join("")
+   return card("kon","gauge",o.w,esc(t),"Sakatu irakurtzeko daudenak ikusteko",'data-kpd="1"')}).join("")
   +B.map(o=>card("bday","cake",o.w,o.w==="Gaur"?"Zorionak, "+esc(o.c.name)+"!":esc(o.c.name)+"-(r)en urtebetetzea","Urtebetetzea"+(o.w==="Gaur"?" · gaur ospatzeko":" · bihar"),`data-bd="${esc(o.c.id)}"`,o.w==="Gaur"?`<span class="cf" aria-hidden="true">${conf(14)}</span>`:"")).join("")
   +L.map(e=>card("meet","cal",e.date===today?"Gaur":"Bihar",esc(e.title||"Bilera"),[esc(e.time||""),esc(e.place||"")].filter(Boolean).join(" · ")||"Bilera",`data-avd="${esc(e.date)}"`)).join("");
+ A.querySelectorAll("[data-kpd]").forEach(b=>b.onclick=()=>pendSheet());
  A.querySelectorAll("[data-kon]").forEach(b=>b.onclick=()=>{RGO.clear();DGO.clear();view="kon";render();animV();scrollTo(0,0)});
  A.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>confettiBurst(b));
  if(B.some(o=>o.w==="Gaur")&&!window.__cfDone){window.__cfDone=1;setTimeout(()=>{const b=A.querySelector(".nt-bday:not(.later)");if(b)confettiBurst(b)},500)}
@@ -1341,7 +1346,13 @@ function editMeter(m){const n=!m;m=m?cl(m):{id:uid("m"),name:"",kind:"el",place:
  $("mK").onchange=()=>{$("mGn").hidden=$("mK").value!=="gasol";$("mRw").hidden=$("mK").value!=="el";$("mLkW").hidden=!LK[$("mK").value];$("mLkL").textContent=$("mK").value==="gas"?"🔥 Galdara-muga: ikastola itxita dagoenean onartzen den gehienezko gasa (m³/orduko)":"💧 Fuga-muga: ikastola itxita dagoenean onartzen den gehienezko kontsumoa (L/orduko)";$("mLk").placeholder=($("mK").value==="gas"?"0,1":"10")+" (lehenetsia)";paOpts()};
  $("mG").onclick=()=>{const v=$("mN").value.trim();if(!v){$("mN").focus();return}m.name=v;m.kind=$("mK").value;m.place=$("mP").value.trim();m.price=$("mC").value===""?"":+$("mC").value;m.leakLh=$("mLk").value===""?"":+$("mLk").value;m.src=$("mS").value;m.erol=m.kind==="el"?$("mR").value:"";m.parent=$("mPa").value||"";saveMeter(m);if(n)meterSheet(m);else meterSheet(m)};
  const x=$("mX");if(x)x.onclick=()=>{if(x.dataset.a!=="1"){x.dataset.a="1";x.textContent="Benetan ezabatu?";return}meters=meters.filter(y=>y.id!==m.id);del("meters",m.id);close()}}
-function meterSheet(m){if(!m)return;m=meters.find(x=>x.id===m.id)||m;const k=kOf(m),R=mReads(m),I=mIntervals(m),li=I[I.length-1],st=mStatus(m),last=R[R.length-1];
+let fromPend=false;
+function pendSheet(){const P=konPending().sort((a,b)=>b.age-a.age||kRank(a.m.kind)-kRank(b.m.kind)||a.m.name.localeCompare(b.m.name,"es"));fromPend=false;
+ sheet(`<h3>Irakurtzeko kontagailuak</h3>${P.length?`<p class="note" style="margin:-4px 0 12px">${P.length} kontagailu irakurri gabe. Sakatu bat irakurketa apuntatzeko.</p><div class="pl">${P.map(x=>{const k=kOf(x.m);return `<button class="plr" data-pm="${esc(x.m.id)}"><span class="pli">${k.ic}</span><span class="plb"><b>${esc(x.m.name)}</b>${x.m.place?`<small>${esc(x.m.place)}</small>`:""}</span><span class="pla${x.age>=8?" old":""}">${x.age>=999?"Inoiz ez":x.age===1?"Atzo":x.age+" egun"}</span>${ico("chev","pi ntc")}</button>`}).join("")}</div>`:`<div class="empty empty2"><span class="eic">${ico("gauge")}</span><b>Dena irakurrita</b><p>Kontagailu guztiek gaurko irakurketa dute.</p></div>`}
+ <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="pdK" style="flex:1">Kontsumoak ikusi</button><button class="btn pri" id="pdX" style="flex:1">Itxi</button></div>`);
+ $("sheet").querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{const m=meters.find(x=>x.id===b.dataset.pm);if(!m)return;readSheet(m);fromPend=true});
+ $("pdX").onclick=()=>{$("ov").hidden=true};$("pdK").onclick=()=>{$("ov").hidden=true;RGO.clear();DGO.clear();view="kon";render();animV();scrollTo(0,0)}}
+function meterSheet(m){if(!m)return;fromPend=false;m=meters.find(x=>x.id===m.id)||m;const k=kOf(m),R=mReads(m),I=mIntervals(m),li=I[I.length-1],st=mStatus(m),last=R[R.length-1];
  const pr=m.price!==""&&m.price!=null&&+m.price>0?+m.price:null;
  const month=mMonthly(m)[today.slice(0,7)]||0;
  const par=m.parent&&meters.find(x=>x.id===m.parent);let shr="";if(par){const a=mDaily(m),b=mDaily(par),ds=Object.keys(a).filter(d=>d in b).sort().slice(-60),sa=ds.reduce((s,d)=>s+a[d],0),sb=ds.reduce((s,d)=>s+b[d],0);
@@ -1374,7 +1385,7 @@ function readSheet(m){const k=kOf(m),R=mReads(m),last=R[R.length-1];let photo=nu
   if(!ok&&prev&&m.kind!=="gasol"&&v<+prev.v){$("rdW").textContent=`⚠︎ Aurrekoa (${nf(+prev.v,2)}) baino txikiagoa da. Ziur? Sakatu berriro Gorde.`;$("rdW").hidden=false;ok=true;return}
   const r={d,v},tt=$("rdT")&&$("rdT").value;if(tt)r.t=tt;if($("rdX")&&$("rdX").checked)r.closed=true;
   if(photo&&AS){$("rdG").textContent="Igotzen…";try{const u=await AS.upload(photo,{type:photo.type||"image/jpeg"});r.photo=u.id}catch(e){toast("Ezin izan da argazkia igo")}}
-  const x=cl(m);x.reads=[...mReads(x).filter(y=>y.d!==d),r];saveMeter(x);toast("Irakurketa gordeta");meterSheet(x)}}
+  const x=cl(m);x.reads=[...mReads(x).filter(y=>y.d!==d),r];saveMeter(x);toast("Irakurketa gordeta");if(fromPend){fromPend=false;pendSheet()}else meterSheet(x)}}
 
 /* ---------- kontsumo erreala (sarea + plakak − isuria) ---------- */
 const EROL={sarea:"🔌 Saretik erosia (orokorra 1.18.0)",plakak:"☀️ Plaken ekoizpena (plaken kontagailua 1.28.0)",isuria:"↗ Sarera isuria (orokorra 1.28.0)",beste:"Beste bat"};
