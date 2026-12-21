@@ -663,14 +663,14 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
  meters.forEach(m=>{const lk=mLeakLast(m);if(lk&&lk.leak&&dDiff(lk.b.d,today)<=21)KR.unshift({w:"Gaur",t:`${LK[m.kind].ic} ${LK[m.kind].ok}: ${m.name} · ${m.kind==="gas"?nf(Math.max(0,lk.L),1)+" m³":nf(lk.lh,1)+" L/h"} ikastola itxita zegoela`,lk:1})});
  A.hidden=!L.length&&!B.length&&!KR.length;
  const strip=x=>String(x).replace(/^[^\p{L}\p{N}]+/u,"").trim();
- const card=(k,ic,w,ti,sub,attr,extra="")=>`<button class="nt nt-${k}${w==="Gaur"?"":" later"}" ${attr}>${extra}<span class="nti">${ico(ic)}</span><span class="ntb"><b>${ti}</b>${sub?`<small>${sub}</small>`:""}</span><span class="ntw">${esc(w)}</span>${ico("chev","pi ntc")}</button>`;
+ const card=(k,ic,w,ti,sub,attr,extra="")=>`<button class="nt nt-${k}${w==="Gaur"?"":" later"}" ${attr}>${extra}<span class="nti">${ico(ic)}</span><span class="ntb"><b>${ti}</b></span><span class="ntw">${esc(w)}</span>${ico("chev","pi ntc")}</button>`;
  A.innerHTML=KR.map(o=>{const t=strip(o.t),i=t.indexOf(" · ");
    if(o.ht)return card("heat","flame",o.w,esc(t),"Berogailua · jaiegunetarako programazioa",'data-kon="1"');
    if(o.lk&&/^SALTO/.test(t))return card("bat","battery",o.w,esc(t.replace(/^SALTO\s*/,"").replace(/^pila baxua/i,"Pila baxua")),"SALTO atea · aldatu pila",'data-kon="1"');
    if(o.lk)return card("leak",/gas/i.test(o.t)||/🔥/.test(o.t)?"flame":"drop",o.w,esc(i>0?t.slice(0,i):t),esc(i>0?t.slice(i+3):""),'data-kon="1"');
    return card("kon","gauge",o.w,esc(t),"Sakatu irakurtzeko daudenak ikusteko",'data-kpd="1"')}).join("")
   +B.map(o=>card("bday","cake",o.w,o.w==="Gaur"?"Zorionak, "+esc(o.c.name)+"!":esc(o.c.name)+"-(r)en urtebetetzea","Urtebetetzea"+(o.w==="Gaur"?" · gaur ospatzeko":" · bihar"),`data-bd="${esc(o.c.id)}"`,o.w==="Gaur"?`<span class="cf" aria-hidden="true">${conf(14)}</span>`:"")).join("")
-  +L.map(e=>card("meet","cal",e.date===today?"Gaur":"Bihar",esc(e.title||"Bilera"),[esc(e.time||""),esc(e.place||"")].filter(Boolean).join(" · ")||"Bilera",`data-avd="${esc(e.date)}"`)).join("");
+  +L.map(e=>card("meet","cal",e.date===today?"Gaur":"Bihar",(e.time?esc(e.time)+" · ":"")+esc(e.title||"Bilera"),[esc(e.time||""),esc(e.place||"")].filter(Boolean).join(" · ")||"Bilera",`data-avd="${esc(e.date)}"`)).join("");
  A.querySelectorAll("[data-kpd]").forEach(b=>b.onclick=()=>pendSheet());
  A.querySelectorAll("[data-kon]").forEach(b=>b.onclick=()=>{RGO.clear();DGO.clear();view="kon";render();animV();scrollTo(0,0)});
  A.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>confettiBurst(b));
