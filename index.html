@@ -399,6 +399,26 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .qaf{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:14;width:56px;height:56px;border-radius:18px;border:0;background:var(--acc);color:#1a1300;font:700 30px/1 var(--body);box-shadow:0 10px 26px rgba(255,182,39,.35);cursor:pointer}.qaf[hidden]{display:none}
 .qcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qc{font:500 14px var(--body);border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer}.qc.on{background:rgba(255,182,39,.15);border-color:var(--acc);color:var(--acc);font-weight:600}
 .qps{display:flex;gap:6px}.qps button{flex:1;font:600 14px var(--body);padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}.qps button.on{border-color:var(--acc);color:var(--acc)}.qps button[data-qp=alta].on{border-color:var(--urg);color:var(--urg)}
+
+/* planoa */
+.plpdf>summary{padding:12px 14px}.plpdf .list{display:flex;flex-direction:column;gap:6px}.plpdf .fi a{text-decoration:none}.plpdf .fi a small{display:block;color:var(--mute);font-weight:400;font-size:12px}.plup{align-self:flex-start;margin-top:6px;cursor:pointer}
+.plgo{margin:0 0 12px;color:var(--ink);font-weight:600}.plgo span{font-size:18px}
+.plan .head2 h2{flex:1}
+.plb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.plb .btn.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.plm{display:block;width:100%;margin-top:12px;background:#0e1828;border:1px solid var(--line);border-radius:14px;touch-action:manipulation}
+.plm g{cursor:pointer}.plm polygon{fill:#22324a;stroke:#8297b5;stroke-width:2;stroke-linejoin:round}
+.plm .h{cursor:default}.plm .h polygon{fill:#131e2f;stroke:#3a4b66}.plm .u polygon{fill:#1a2638;stroke-dasharray:7 5}
+.plm .rg polygon{fill:#14302a;stroke:#3ddc97}.plm .ry polygon{fill:#4a3a12;stroke:#ffb627}.plm .rr polygon{fill:#4a1d26;stroke:#ff6b6b}
+.plm .on polygon{stroke:#fff;stroke-width:5}.plm g:focus{outline:none}.plm g:focus-visible polygon{stroke:#6fd0ff;stroke-width:5}
+.plm text{fill:#eef2f8;font-family:var(--body);font-weight:600;text-anchor:middle;pointer-events:none}
+.plk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;color:var(--mute);font-size:12px}
+.plk i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid #8297b5;background:#22324a}
+.plk i.rr{background:#4a1d26;border-color:#ff6b6b}.plk i.ry{background:#4a3a12;border-color:#ffb627}.plk i.rg{background:#14302a;border-color:#3ddc97}.plk i.u{background:#1a2638;border-style:dashed}
+.plh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.plh h3{margin:0;font:700 20px/1.1 var(--display);text-transform:uppercase;color:var(--acc)}.plh small{color:var(--mute);font-size:12px}
+.plst{font-weight:700;font-size:14px}.plst span{font-weight:400;color:var(--mute);font-size:12px}.plst.rr{color:#ff8a8a}.plst.ry{color:var(--acc)}.plst.rg{color:var(--ok)}
+.pll{display:flex;flex-direction:column;gap:4px;font-size:13px}.pll>div{border-left:3px solid var(--acc);padding:2px 8px}.pll>div.u{border-color:var(--urg)}.pll>.note{border:0;padding:0}
+.ple summary{cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0}.ple label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);margin-top:8px}
+.ple input,.ple select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}.ple .acts{display:flex;gap:8px;margin-top:10px}.ple .grow{flex:1}
 </style>
 
 <div class="wrap">
@@ -489,13 +509,14 @@ function render(){if(document.body.classList.contains("dragging"))return;tasks=A
  $("mode").textContent=DB?"Hodeian gordeta · berdin ikusten da zure gailu guztietan":"Nabigatzaile honetan bakarrik gordeta";
  const op=tasks.filter(open),urg=op.filter(t=>t.prio==="alta"||late(t)),dn=tasks.filter(t=>t.status==="hecho");
  $("kpis").innerHTML=`<div class="kpi"><b>${op.length}</b><span>Egiteko</span></div><div class="kpi urg"><b>${urg.length}</b><span>Premiazkoak</span></div><div class="kpi"><b>${dn.length}</b><span>Eginda</span></div>`;
- $("vRooms").querySelector(".nl").textContent=op.length?`Lanak (${op.length})`:"Lanak";$("vRooms").classList.toggle("on",view==="rooms");$("vAll").classList.toggle("on",view==="rev");$("vCal").classList.toggle("on",view==="cal");$("vDoc").classList.toggle("on",view==="doc");$("vStaff").classList.toggle("on",view==="staff");$("vKon").classList.toggle("on",view==="kon");$("jump").parentElement.hidden=true;
+ $("vRooms").querySelector(".nl").textContent=op.length?`Lanak (${op.length})`:"Lanak";$("vRooms").classList.toggle("on",view==="rooms"||view==="plan");$("vAll").classList.toggle("on",view==="rev");$("vCal").classList.toggle("on",view==="cal");$("vDoc").classList.toggle("on",view==="doc");$("vStaff").classList.toggle("on",view==="staff");$("vKon").classList.toggle("on",view==="kon");$("jump").parentElement.hidden=true;
  const J=$("jump"),cur=view==="rooms"&&room&&sp(room)?room:"";
  J.innerHTML=`<option value="">${spaces.length?"Aukeratu gela bat…":"Oraindik ez dago gelarik"}</option>`+zones().filter(z=>spaces.some(s=>(s.zone||"Solairurik gabe")===z)).map(z=>`<optgroup label="${esc(z)} · ${tasks.filter(t=>open(t)&&spaces.some(s=>s.id===t.space&&(s.zone||"Solairurik gabe")===z)).length} egiteko">${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{const n=tasks.filter(t=>t.space===s.id&&open(t)).length;return `<option value="${esc(s.id)}"${s.id===cur?" selected":""}>${esc(s.name)}${n?" · "+n+" egiteko":""}</option>`}).join("")}</optgroup>`).join("");
  const V=$("view");
  {const f=$("qaF");if(f)f.hidden=!(view==="rooms"&&!(room&&sp(room)))}
  if(view==="rooms"&&room&&sp(room))return drawRoom(V,sp(room));
  if(view==="rooms")return drawRooms(V);
+ if(view==="plan")return PLAN.draw(V);
  if(view==="cal")return drawCal(V);
  if(view==="rev"){drawRev(V);V.insertAdjacentHTML("beforeend",saltoBlock());bindSalto(V);return}
  if(view==="doc")return drawDocs(V);
@@ -504,9 +525,151 @@ function render(){if(document.body.classList.contains("dragging"))return;tasks=A
  drawAll(V)}
 function progCard(){const dn=tasks.filter(t=>!open(t)).length,op=tasks.filter(open).length;
  return `<div class="prog2"><span>Guztira egindakoak: <b class="pd">${dn}</b></span></div>`}
+/* ---------- planoa: ikastolaren solairuak, gelak aplikazioko espazioekin lotuta ---------- */
+let PLM=LS("mnt_planoa",{}),PLPDF=LS("mnt_planoa_pdf",[]),PLBACK=false;
+const PLAN=(()=>{
+ const U=[1153,1253,1345,1438,1530,1623,1719];
+ const P=(u,v)=>[Math.round(u-24.5*v),Math.round(320+.0811*(u-1153)+327.5*v)];
+ const Q=(a,b,v,w)=>[P(a,v),P(b,v),P(b,w),P(a,w)];
+ const R=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
+ const N=i=>Q(U[i],U[i+1],0,.434),S=i=>Q(U[i],U[i+1],.571,1);
+ const L=s=>s.trim().split(' ').map(p=>p.split(',').map(Number));
+ const slant=L('877,270 930,291 862,462 802,462'),apse='930,291 938,278 950,270 964,268 980,273 993,287 1000,308';
+ const lift=['IGOGAILUA',R(1043,426,1072,460),'h'],stairN=['Eskailerak',L('772,368 836,368 800,462 736,462'),'h'];
+ const corr=L('670,476 1000,476 1000,462 1145,462 1140,505 670,505');
+ const F=[
+ {n:'-1. solairua',r:[
+ ['JANGELA',L('394,366 668,366 668,648 612,648 612,692 394,692')],['Eskailerak',R(614,650,668,692),'h'],
+ ['SUKALDEA',L('670,370 823,370 823,384 842,384 842,438 827,438 827,474 670,474')],['Sukaldeko korridorea',R(844,334,948,438),'h',0],
+ ['ALDAGELAK',L('877,272 928,292 914,332 860,332 860,315')],['BASURA GELA',R(825,345,842,382)],
+ ['GANBERA 1',R(857,351,879,387)],['GANBERA 2',R(881,351,899,387)],['GANBERA 3',R(901,351,922,387)],['GANBERA 4',R(924,351,948,387)],
+ ['SUKALDE HOTZA',R(857,389,948,419)],['BULEGOA 1',R(829,440,865,474)],['BULEGOA 2',R(867,440,901,474)],['BULEGOA 3',R(903,440,948,474)],
+ ['Izenik gabe 1',L('930,294 938,281 950,274 964,271 980,276 993,290 999,308 999,320 920,320'),'u'],['Izenik gabe 2',R(950,322,999,366),'u'],
+ ['Izenik gabe 3',R(950,368,999,441),'u'],['Izenik gabe 4',R(950,443,999,466),'u'],['KORRIDOREA',corr,'h'],lift,
+ ['KOMUNAK',L('670,507 859,507 859,646 743,646 743,552 670,552'),'',[765,530]],
+ ['MANTENU GELA',R(861,507,920,646)],['BILTEGIA',L('922,507 1038,507 1038,552 994,552 994,646 922,646'),'',[980,530]],
+ ['IRAKASLE GELA',R(1040,507,1138,552)],['ZAINTZA GELA',R(996,554,1135,600)],['HALL',R(996,602,1131,646),'h'],
+ ['PLASTIKA GELA',R(861,648,1042,738)],['KATIUSKA GELA',R(1044,648,1090,738)],
+ ['HH gela 1',L('1153,320 1289,331 1283,424 1146,413')],['HH gela 2',L('1291,331 1438,343 1433,437 1285,425')],
+ ['HH gela 3',L('1440,343 1576,354 1569,451 1435,440')],['HH gela 4',L('1578,354 1720,366 1709,506 1612,498 1615,455 1571,451')],
+ ['HH gela 5',L('1517,537 1609,544 1598,684 1504,677')],['HH gela 6',L('1611,544 1706,552 1694,692 1600,685')],
+ ['JOLAS GUNEA',L('1145,415 1433,440 1613,457 1610,500 1708,508 1705,550 1515,535 1502,677 1129,648'),'',[1325,545]]]},
+ {n:'0. solairua',r:[
+ ['PORTXEA',L('392,366 481,366 481,516 670,516 670,693 392,693'),'',[530,605]],
+ ['BULEGOA 1',R(485,370,532,436)],['BULEGOA 2',R(534,370,578,436)],['BULEGOA 3',R(580,370,623,436)],['BULEGOA 4',R(625,370,679,436)],
+ ['ADMINISTRARITZA',L('681,370 768,370 732,462 702,462 702,436 681,436')],['Bulegoetako korridorea',R(485,438,700,457),'h'],
+ ['BILERA GELA',R(485,459,540,513)],['BULEGOA 5',R(542,459,595,513)],['ARTXIBOA',R(597,459,623,513)],['KOMUNAK 1',R(625,459,670,513)],
+ ['Sarrera',R(672,515,735,553),'h'],stairN,['KOMUNAK 2',slant],
+ ['Izenik gabe A',L(apse+' 1000,320 930,320'),'u'],['Izenik gabe B',R(930,322,1000,369),'u'],['Izenik gabe C',R(930,371,1000,414),'u'],['Izenik gabe D',R(930,416,1000,460),'u'],
+ ['KORRIDOREA',L('738,464 1145,464 1709,508 1706,551 1140,505 738,505'),'h',[950,485]],lift,
+ ['BILTEGIA',R(773,507,804,552)],['KOMUNAK 3',R(807,507,859,600)],['KOMUNAK 4',R(807,648,859,738)],['Eskailerak ',R(743,554,804,645),'h'],
+ ['GIMNASIOA',R(861,507,1087,738)],['Izenik gabe E',L('1089,507 1138,507 1129,646 1089,646'),'u'],
+ ['IRAKASLE GELA',N(0)],['H.H. 1',N(1)],['H.H. 2',N(2)],['H.H. 3',N(3)],['PSIKOMOTRIZITATEA',Q(U[4],U[6],0,.434)],
+ ...[14,15,16,17,18,19].map((k,i)=>['H.H. '+k,S(i)])]},
+ {n:'1. solairua',r:[
+ ['L.H. 1',R(392,366,483,507)],['L.H. 2',R(485,366,576,507)],['MUSIKA GELA',L('578,366 768,366 712,507 578,507')],
+ ['L.H. 3',R(392,552,483,695)],['L.H. 4',R(485,552,576,695)],['L.H. 5 (mendebaldea)',R(578,552,672,695)],
+ ['KORRIDOREA',L('392,509 714,509 734,464 1145,464 1709,508 1706,551 1140,505 806,505 806,550 392,550'),'h',[600,530]],
+ stairN,['KOMUNAK 1',slant],['IRAKURGELA',L(apse+' 1000,460 930,460')],lift,
+ ['Eskailerak ',R(743,553,804,645),'h'],['KOMUNAK 2',R(807,507,859,600)],['KOMUNAK 3',R(807,648,859,738)],
+ ['Gimnasioaren goialdea',R(861,507,1087,738),'h'],['TERRAZA',L('1089,507 1138,507 1129,646 1089,646')],
+ ['BILTEGIA',Q(U[0],1218,0,.14)],['IRAKASLE GELA 1',Q(U[0],1238,.145,.285)],['IRAKASLE GELA 2',Q(U[0],1238,.29,.434)],
+ ['INFORMATIKA GELA',N(1)],['L.H. 6',N(2)],['L.H. 7',N(3)],['L.H. 8',N(4)],['L.H. 9',N(5)],
+ ['L.H. 5 (ekialdea)',S(0)],['INGELESA GELA',S(1)],...[10,11,12,13].map((k,i)=>['L.H. '+k,S(i+2)])]},
+ {n:'2. solairua',r:[
+ ['Gela 1',R(392,366,483,507),'u'],['Gela 2',R(485,366,576,507),'u'],['Gela 3',R(578,366,670,507),'u'],['Gela 4',L('672,366 768,366 733,458 672,458'),'u'],
+ ['TEKNO',R(392,552,559,695)],['ARTE GELA',R(561,552,672,695)],
+ ['KORRIDOREA',L('392,509 672,509 672,460 734,460 734,464 1145,464 1709,508 1706,551 1140,505 806,505 806,550 392,550'),'h',[600,530]],
+ stairN,['KOMUNAK',slant],lift,['Gimnasioaren teilatua',R(807,507,1087,738),'h'],
+ ['Gela 5',Q(U[0],U[1],0,.14),'u'],['Gela 6',Q(U[0],U[1],.145,.28),'u'],['Gela 7',Q(U[1],U[2],0,.28),'u'],['Takilak',Q(U[0],U[2],.285,.434),'h'],
+ ['Gela 8',N(2),'u'],['Gela 9',N(3),'u'],['Gela 10',N(4),'u'],['Gela 11',N(5),'u'],...[1153,1211,1350,1514,1631].map((a,i,z)=>['Gunea '+(i+1),Q(i?a+1:a,(z[i+1]||1720)-1,.571,1),'u'])]}];
+ // "Ikastolako planoa" artefaktuan jarritako izenak (abiapuntua; aplikazioan aldatzen direnak gailentzen dira)
+ const DEF={'0-izenik-gabe-1':'GALDARA','0-izenik-gabe-2':'HALL','0-izenik-gabe-3':'K.ELEKTRIKOA','0-izenik-gabe-4':'BILTEGIA',
+  '1-biltegia':'BOTIKINA','1-izenik-gabe-a':'ORIENTATZAILEA','1-izenik-gabe-b':'HEZITZAILEA','1-izenik-gabe-c':'LOGOPEDA','1-izenik-gabe-d':'AUXILIADORAK',
+  '1-komunak-3':'NESKEN ALDAGELAK','1-komunak-4':'MUTILEN ALDAGELAK'};
+ const V=[['Osoa',[380,255,1352,495]],['Mendebaldea',[380,255,720,495]],['Ekialdea',[1010,300,722,405]],['Sukaldea',[660,262,350,222]]];
+ let f=LS("mnt_plf",0),v=innerWidth<800?1:0,sel=-1;if(!F[f])f=0;
+ const rid=(a,n)=>a+'-'+n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
+ const norm=t=>String(t||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9]+/g,'');
+ const key=(a,i)=>rid(a,F[a].r[i][0]);
+ const ent=k=>PLM[k]||{};
+ const nm=(a,i)=>{const k=key(a,i),e=ent(k);return e.name||DEF[k]||F[a].r[i][0].trim()};
+ const auto=n=>{const t=norm(n),c=spaces.filter(s=>norm(s.name)===t);return c.length===1?c[0]:null};
+ const spc=(a,i)=>{const e=ent(key(a,i));if(e.space==="-")return null;if(e.space)return sp(e.space)||null;return F[a].r[i][2]==='h'?null:auto(nm(a,i))};
+ const st=s=>{if(!s)return'';const ts=tasks.filter(t=>t.space===s.id&&open(t));return ts.length?(ts.some(t=>t.prio==="alta"||late(t))?'rr':'ry'):'rg'};
+ const cls=(a,i)=>{const c=F[a].r[i][2]||'';if(c==='h')return'h';const s=spc(a,i);if(s)return st(s);return c==='u'&&nm(a,i)===F[a].r[i][0].trim()?'u':''};
+ function label(i,k){
+  const [,p,,c]=F[f].r[i],ys=p.map(a=>a[1]),h=Math.max(...ys)-Math.min(...ys)-6;if(c===0)return '';
+  let A2=0,cy=0;p.forEach((a,j)=>{const b=p[(j+1)%p.length],q=a[0]*b[1]-b[0]*a[1];A2+=q;cy+=(a[1]+b[1])*q});
+  const y=c?c[1]:cy/(3*A2),X=p.flatMap((a,j)=>{const b=p[(j+1)%p.length];return (a[1]>y)!=(b[1]>y)?[a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1])]:[]}).sort((a,b)=>a-b);
+  let x=0,w=0;for(let j=0;j<X.length;j+=2)if(X[j+1]-X[j]>w){w=X[j+1]-X[j];x=(X[j]+X[j+1])/2}w-=8;
+  const go=(w,h,rot)=>{for(let px=13;px>=7;px--){const s=px/k,ln=[];let ok=true;
+   for(const t of nm(f,i).split(' ')){if(t.length*s*.58>w)ok=false;const q=ln.length?ln[ln.length-1]+' '+t:'';if(q&&q.length*s*.58<=w)ln[ln.length-1]=q;else ln.push(t)}
+   if(ok&&ln.length*s*1.1<=h)return `<text font-size="${s.toFixed(1)}"${rot?` transform="rotate(-90 ${x} ${y})"`:''}>${ln.map((t,j)=>`<tspan x="${x}" y="${(y+(j-(ln.length-1)/2)*s*1.1+s*.35).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text>`}
+   return ''};
+  return go(w,h)||(h>w&&p.length==4?go(h,w,1):'')}
+ function save(i,ch){const k=key(f,i),e={...ent(k),...ch};if(!e.name)delete e.name;if(!e.space)delete e.space;
+  e.floor=F[f].n;e.plan=F[f].r[i][0].trim();PLM={...PLM,[k]:e};
+  if(!DB){LSset("mnt_planoa",PLM);paint();toast("Gordeta (nabigatzaile honetan)");return}
+  DB.collection("config").doc("planoa").set({rooms:cl(PLM)},{mergeFields:["rooms"]}).then(()=>toast("Planoa gordeta")).catch(e=>toast("Ezin izan da gorde ("+(e&&e.code||"errorea")+")"));paint()}
+ function paint(){const M=$("plM");if(!M)return;
+  const b=V[v][1],k=(M.clientWidth||360)/b[2];M.setAttribute('viewBox',b.join(' '));
+  M.innerHTML=F[f].r.map((r,i)=>`<g data-pi="${i}" tabindex="0" role="button" aria-label="${esc(nm(f,i))}" class="${cls(f,i)}${i===sel?' on':''}"><polygon points="${r[1].map(a=>a.join()).join(' ')}"/>${label(i,k)}</g>`).join('');
+  const on=M.querySelector('.on');if(on)M.append(on);
+  $("plF").innerHTML=F.map((x,i)=>`<button class="btn sm${i===f?' on':''}" data-pf="${i}" aria-pressed="${i===f}">${x.n}</button>`).join('');
+  $("plV").innerHTML=V.map((x,i)=>i===3&&f?'':`<button class="btn sm${i===v?' on':''}" data-pv="${i}" aria-pressed="${i===v}">${x[0]}</button>`).join('');
+  card()}
+ function card(){const C=$("plC");if(!C)return;
+  if(sel<0||!F[f].r[sel]){C.innerHTML=`<p class="note" style="margin:0">Ukitu gela bat planoan: bere lanak ikusiko dituzu, eta izena edo lotura aldatu ahal izango duzu.</p>`;return}
+  const r=F[f].r[sel],k=key(f,sel),e=ent(k),s=spc(f,sel),ts=s?tasks.filter(t=>t.space===s.id&&open(t)):[],u=ts.filter(t=>t.prio==="alta"||late(t)).length;
+  const opts=`<option value="">${s&&!e.space?'Automatikoa: '+esc(s.name):'Automatikoa (izen bera duen gela)'}</option><option value="-"${e.space==="-"?' selected':''}>— Ez lotu —</option>`+zones().filter(z=>spaces.some(x=>(x.zone||"Solairurik gabe")===z)).map(z=>`<optgroup label="${esc(z)}">${spaces.filter(x=>(x.zone||"Solairurik gabe")===z).sort(byOrd).map(x=>`<option value="${esc(x.id)}"${e.space===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+  C.innerHTML=`<div class="plh"><div><h3>${esc(nm(f,sel))}</h3><small>${esc(F[f].n)} · planoan: ${esc(r[0].trim())}</small></div>${s?`<button class="btn pri sm" id="plO">Ireki →</button>`:''}</div>
+  ${s?`<div class="plst ${st(s)}">${ts.length?`${ts.length} egiteko${u?` · ${u} premiazko`:''}`:'✓ Egunean'} <span>· ${esc(s.zone||'')} · ${esc(s.name)}</span></div>`:`<div class="note" style="margin:0">Ez dago aplikazioko gela batekin lotuta.</div>`}
+  ${s&&ts.length?`<div class="pll">${sortT(ts).slice(0,4).map(t=>`<div class="${t.prio==="alta"||late(t)?'u':''}">${esc(t.title)}</div>`).join('')}${ts.length>4?`<div class="note">+${ts.length-4} gehiago</div>`:''}</div>`:''}
+  <details class="ple"><summary>Izena edo lotura aldatu</summary>
+  <label>Gelaren izena planoan<input id="plN" maxlength="40" autocomplete="off" value="${esc(nm(f,sel))}"></label>
+  <label>Aplikazioko zein gela da?<select id="plS">${opts}</select></label>
+  <div class="acts"><button class="btn sm" id="plR">Planoko izena jarri</button><span class="grow"></span><button class="btn pri sm" id="plG">Gorde</button></div></details>`;
+  if(s)$("plO").onclick=()=>{PLBACK=true;view="rooms";room=s.id;render();animV();scrollTo(0,0)};
+  $("plG").onclick=()=>{const t=$("plN").value.trim(),base=(DEF[k]||r[0].trim());save(sel,{name:t&&t!==base?t:'',space:$("plS").value})};
+  $("plR").onclick=()=>save(sel,{name:'',space:''})}
+ function draw(V2){
+  const ae=document.activeElement,keep=ae&&ae.id==="plN"?ae.value:null,dop=document.querySelector(".ple[open]");
+  V2.innerHTML=`<div class="zone plan"><div class="head2"><button class="btn sm" id="plBk">← Zerrenda</button><h2>Planoa</h2><span></span></div>
+  <div class="plb" id="plF" role="group" aria-label="Solairua"></div><div class="plb" id="plV" role="group" aria-label="Ikuspegia"></div>
+  <svg id="plM" class="plm" role="group" aria-label="Solairuaren planoa"></svg>
+  <div class="plk"><span><i class="rr"></i>Premiazkoa</span><span><i class="ry"></i>Egiteko</span><span><i class="rg"></i>Egunean</span><span><i></i>Lotu gabe</span><span><i class="u"></i>Izena falta da</span></div>
+  <div class="card2" id="plC"></div>
+  <details class="rg plpdf" open><summary><span class="rgn">Planoak (PDF)</span><span class="rgc">${PLPDF.length} fitxategi</span></summary><div class="list">${PLPDF.length?PLPDF.map((x,j)=>`<div class="fi"><span class="fic">PDF</span><a href="#" data-po="${j}">${esc(x.name.replace(/\.pdf$/i,""))}<small>${x.size?(x.size<1048576?Math.max(1,Math.round(x.size/1024))+" KB":(x.size/1048576).toFixed(1).replace(".",",")+" MB"):""}${x.at?" · "+fmtD(x.at):""}</small></a><button class="btn sm" data-pd="${j}" aria-label="Deskargatu">⬇︎</button><button class="btn sm" data-px="${j}" aria-label="Ezabatu">✕</button></div>`).join(""):`<p class="note" style="margin:4px 2px">Oraindik ez dago PDFrik. Igo planoak hemen, eta aplikazioa erabiltzen duten guztiek ikusi eta deskargatu ahal izango dituzte.</p>`}
+  <label class="btn sm pri plup">+ PDFak igo<input type="file" id="plU" accept="application/pdf,.pdf" multiple hidden></label><span class="note" id="plUs"></span></div></details><p class="note" style="font-size:12px">Marrazki sinplifikatua, eskalarik gabe. Ez da ebakuazio-planoa.</p><div style="height:64px"></div></div>`;
+  $("plBk").onclick=()=>{view="rooms";render();animV();scrollTo(0,0)};
+  paint();pdfBind(V2);
+  if(dop){const d=V2.querySelector(".ple");if(d)d.open=true}
+  if(keep!=null&&$("plN")){$("plN").value=keep;$("plN").focus()}
+  V2.querySelector(".plan").addEventListener("click",e=>{const t=e.target.closest("[data-pi],[data-pf],[data-pv]");if(!t)return;
+   if(t.dataset.pf!=null){f=+t.dataset.pf;sel=-1;LSset("mnt_plf",f);if(f&&v===3)v=1}
+   else if(t.dataset.pv!=null)v=+t.dataset.pv;else sel=+t.dataset.pi;paint()});
+  $("plM").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.pi!=null){e.preventDefault();sel=+e.target.dataset.pi;paint()}})}
+ function pdfSave(L){PLPDF=L;if(DB)DB.collection("config").doc("planoa").set({pdfs:cl(L)},{mergeFields:["pdfs"]}).catch(e=>toast("Ezin izan da gorde ("+(e&&e.code||"errorea")+")"));else LSset("mnt_planoa_pdf",L);render()}
+ function pdfBind(V2){
+  V2.querySelectorAll("[data-po]").forEach(a=>a.onclick=e=>{e.preventDefault();const x=PLPDF[+a.dataset.po];if(x)openFile(x)});
+  V2.querySelectorAll("[data-pd]").forEach(b=>b.onclick=async()=>{const x=PLPDF[+b.dataset.pd];if(!x)return;b.textContent="…";try{await DL.save({filename:x.name,data:await getBlob(x.id)})}catch(e){if(!(e&&e.code==="declined"))toast("Ezin izan da deskargatu")}b.textContent="⬇︎"});
+  V2.querySelectorAll("[data-px]").forEach(b=>b.onclick=()=>{if(b.dataset.a!=="1"){b.dataset.a="1";b.textContent="Ziur?";return}const x=PLPDF[+b.dataset.px];if(!x)return;if(AS)AS.delete(x.id).catch(()=>{});pdfSave(PLPDF.filter(y=>y.id!==x.id))});
+  const u=$("plU");if(u)u.onchange=async()=>{const fs=[...u.files];u.value="";if(!fs.length)return;if(!DB||!AS){toast("Saioa hasi behar da PDFak igotzeko");return}const L=[...PLPDF];
+   for(const f of fs){if(f.size>15*1024*1024){toast(f.name+": handiegia (gehienez 15 MB)");continue}$("plUs").textContent="Igotzen: "+f.name+"…";
+    try{const r=await AS.upload(f,{type:"application/pdf"});L.push({id:r.id,name:f.name,type:"application/pdf",size:r.sizeBytes||f.size,at:today})}catch(e){toast(f.name+": ezin izan da igo")}}
+   $("plUs").textContent="";L.sort((a,b)=>a.name.localeCompare(b.name,"eu",{numeric:true}));pdfSave(L)}}
+ // espazio baten gela planoan (lehen aurkitzen dena)
+ function find(id){for(let a=0;a<F.length;a++)for(let i=0;i<F[a].r.length;i++){const s=spc(a,i);if(s&&s.id===id)return [a,i]}return null}
+ function show(id){const x=find(id);if(!x)return;f=x[0];sel=x[1];LSset("mnt_plf",f);
+  const c=F[f].r[sel][1].reduce((m,p)=>m+p[0],0)/F[f].r[sel][1].length;if(v!==0)v=f===0&&c>650&&c<1000?3:c>1000?2:1;
+  PLBACK=false;room=null;view="plan";render();animV();scrollTo(0,0)}
+ let W=0;addEventListener("resize",()=>{const M=$("plM");if(M&&M.clientWidth!==W){W=M.clientWidth;paint()}});
+ return {draw,find,show}})();
+
 function drawRooms(V){
  if(!spaces.length){V.innerHTML=`<div class="empty"><p>Oraindik ez dago espaziorik.<br>Gehitu gelak, komunak, kiroldegia, patioa… lanak idazten hasteko.</p><button class="btn pri" id="eAdd">+ Espazioa gehitu</button></div>`;$("eAdd").onclick=()=>editSpace();return}
- V.innerHTML=abiBox()+progCard()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
+ V.innerHTML=abiBox()+`<button class="qab plgo" id="plGo"><span>🗺</span>Planoa ikusi</button>`+progCard()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
    return `<section class="zone"><button class="zh zs-${bp.length?(bu?"rr":"ry"):"rg"}" data-bl="1"><span class="zn">${esc(z)}</span><span class="zc"><b class="zdn">${bt.length-bp.length}</b> eginda</span><span class="zbt">${bp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button></section>`}
   const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
   return `<section class="zone"><button class="zh zs-${zp.length?(zu?"rr":"ry"):"rg"}${o?" open":""}" data-tg="${esc(z)}" aria-expanded="${o}"><span class="zn">${esc(z)}</span><span class="zc">${zs.length} gela · <b class="zdn">${zd}</b> eginda</span><span class="zbt">${zp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button><div class="grid${o&&z===ZJ?" anim":""}"${o?"":" hidden"}>${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{
@@ -514,6 +677,7 @@ function drawRooms(V){
   return `<div class="room rs-${ts.length?(u?"rr":"ry"):"rg"}${u?" has-urg":""}${ts.length?"":" clear"}${s.phone?"":""}" data-r="${esc(s.id)}" role="button" tabindex="0">${u?'<span class="dot" aria-label="Premiazkoak ditu"></span>':""}<h3>${esc(s.name)}</h3>${tutName(s)&&hasTutor(s.zone,s.name)?`<span class="tut">${esc(tutName(s))}</span>`:""}<span class="meta">${ts.length?ts.length+" egiteko":"✓ Egunean"}</span></div>`}).join("")}<button class="room addroom" data-z="${esc(z)}">+ Gehitu ${esc(z)} taldean</button></div></section>`}).join("");
  V.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const z=b.dataset.tg;OZ=OZ.includes(z)?[]:[z];ZJ=OZ[0]||null;LSset("mnt_open",OZ);render();ZJ=null});
  V.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>editSpace(null,b.dataset.z));
+ {const g=$("plGo");if(g)g.onclick=()=>{view="plan";render();animV();scrollTo(0,0)}}
  if(!$("qaF")){const f=document.createElement("button");f.id="qaF";f.className="qaf";f.setAttribute("aria-label","Lan berria");f.textContent="＋";f.onclick=()=>quickAdd();document.body.appendChild(f)}
  V.querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{blEnsure();room=BL_ID;render();animV();scrollTo(0,0)});
  V.querySelectorAll("[data-r]").forEach(b=>{b.onclick=e=>{if(e.target.closest(".rcall"))return;room=b.dataset.r;render();animV();scrollTo(0,0)};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}}});{const ea=$("eAdd");if(ea)ea.onclick=()=>editSpace()}bindAbi(V);
@@ -1190,7 +1354,8 @@ function drawRoom(V,s){const ts=sortT(tasks.filter(t=>t.space===s.id));
  ${tutorCard(s)}
  <form class="quick" id="qf"><input id="qt" placeholder="Lan berria ${esc(s.name)} gelan… (adib.: fluoreszentea aldatu)" autocomplete="off" aria-label="Lan berria"><select id="qp" aria-label="Lehentasuna"><option value="media">Arrunta</option><option value="alta">Premiazkoa</option><option value="baja">Ahal denean</option></select><button class="btn pri">Gehitu</button></form>
  <div class="list">${ts.length?ts.map(t=>taskRow(t,false)).join(""):`<div class="empty">Ez dago lanik espazio honetan. Idatzi goian lehena.</div>`}</div></div>`;
- $("back").onclick=()=>{room=null;render();animV()};$("eSp").onclick=()=>editSpace(s);
+ $("back").onclick=()=>{room=null;if(PLBACK){PLBACK=false;view="plan"}render();animV()};$("eSp").onclick=()=>editSpace(s);
+ {const h=V.querySelector(".head2"),pb=$("eSp");if(h&&pb&&PLAN.find(s.id)){pb.insertAdjacentHTML("beforebegin",`<button class="btn sm" id="plIn" aria-label="Planoan ikusi">🗺</button>`);$("plIn").onclick=()=>PLAN.show(s.id)}}
 
  const tsl=$("tsel");if(tsl)tsl.onchange=()=>{const c=staff.find(x=>x.id===tsl.value);saveSpace(setTut(s,c));toast(c?`${s.name}: ${c.name}`:`${s.name}: tutorerik gabe`)};
  $("qf").onsubmit=e=>{e.preventDefault();const v=$("qt").value.trim();if(!v)return;saveTask({id:uid("t"),ot:nextOT(),space:s.id,title:v,prio:$("qp").value,status:"pend",due:"",notes:"",created:newCreated(),doneAt:""});setTimeout(()=>{const q=$("qt");if(q)q.focus()},0)};
@@ -1795,7 +1960,7 @@ function manageSpaces(){
 
 function accTog(d,S,k){if(d.open){S.add(k);if(d.dataset.anim!=="0"){[...d.children].forEach(c=>{if(c.tagName!=="SUMMARY"){c.classList.remove("anim");void c.offsetWidth;c.classList.add("anim")}})}d.dataset.anim="1";[...d.parentElement.children].forEach(o=>{if(o!==d&&o.tagName==="DETAILS"&&o.open)o.open=false})}else{S.delete(k);d.querySelectorAll("details[open]").forEach(c=>c.open=false)}}
 function animV(){const v=$("view");if(!v)return;v.classList.remove("anim");void v.offsetWidth;v.classList.add("anim")}
-const tab=v=>{RGO.clear();DGO.clear();SGO.clear();OZ=[];LSset("mnt_open",OZ);view=v;render();animV();scrollTo(0,0)};
+const tab=v=>{PLBACK=false;RGO.clear();DGO.clear();SGO.clear();OZ=[];LSset("mnt_open",OZ);view=v;render();animV();scrollTo(0,0)};
 $("vRooms").onclick=()=>{room=null;tab("rooms")};
 $("vAll").onclick=()=>tab("rev");
 $("vCal").onclick=()=>tab("cal");
@@ -1842,7 +2007,7 @@ function start(){const err=e=>{if(e&&e.code==="permission-denied")denied(FBU);el
  on("spaces",s=>{spaces=s.docs.map(d=>({id:d.id,...cl(d.data())}));render();imp(s);abiPub()});
  on("abisuak",s=>{ABI=s.docs.map(d=>({id:d.id,...d.data()}));abiSync();render();if(OPEN_ABI){OPEN_ABI=false;if(view!=="rooms")tab("rooms");setTimeout(()=>{const b=document.querySelector(".abox");b&&b.scrollIntoView({behavior:"smooth",block:"start"})},400)}});
  $("bBell").hidden=false;
- on("config",s=>{{const dd=s.docs.find(x=>x.id==="datadis");ELCFG=(dd&&cl(dd.data()))||{};const fz=s.docs.find(x=>x.id==="fusion");FSCFG=(fz&&cl(fz.data()))||{};fsAuto();const sy=s.docs.find(x=>x.id==="synco");SYN=(sy&&cl(sy.data()))||{};syAuto();hzLog();const sa=s.docs.find(x=>x.id==="salto");SALTO=(sa&&cl(sa.data()))||{};saAuto();const kn=s.docs.find(x=>x.id==="kon");KONCFG=(kn&&cl(kn.data()))||{};const qq=s.docs.find(x=>x.id==="abisua_qr");QRCFG=qq?cl(qq.data()):null;CFGOK=true;abiPub()}const d=s.docs.find(x=>x.id==="order");const z=d&&cl(d.data()).zones;const rg=s.docs.find(x=>x.id==="rgroups");RGL=(rg&&cl(rg.data()).logos)||{};const rf=s.docs.find(x=>x.id==="rgfiles");RGF=(rf&&cl(rf.data()).files)||{};const cm=s.docs.find(x=>x.id==="companies");DCO=(cm&&cl(cm.data()).list)||[];DCG=(cm&&cl(cm.data()).gremio)||{};GREM=(cm&&cl(cm.data()).gremios)||GREM0.slice();const sgd=s.docs.find(x=>x.id==="staffgroups");STG=[...new Set(((sgd&&cl(sgd.data()).list)||STG0).map(sgRen))];STP=(sgd&&cl(sgd.data()).parents)||[];SGP=(sgd&&cl(sgd.data()).parentOf)||{};if(Array.isArray(z))ZU=z;render()});
+ on("config",s=>{{const dd=s.docs.find(x=>x.id==="datadis");ELCFG=(dd&&cl(dd.data()))||{};const fz=s.docs.find(x=>x.id==="fusion");FSCFG=(fz&&cl(fz.data()))||{};fsAuto();const sy=s.docs.find(x=>x.id==="synco");SYN=(sy&&cl(sy.data()))||{};syAuto();hzLog();const sa=s.docs.find(x=>x.id==="salto");SALTO=(sa&&cl(sa.data()))||{};saAuto();const kn=s.docs.find(x=>x.id==="kon");KONCFG=(kn&&cl(kn.data()))||{};const qq=s.docs.find(x=>x.id==="abisua_qr");QRCFG=qq?cl(qq.data()):null;CFGOK=true;abiPub()}{const pl=s.docs.find(x=>x.id==="planoa"),pd=pl?cl(pl.data()):{};PLM=pd.rooms||{};PLPDF=Array.isArray(pd.pdfs)?pd.pdfs:[]}const d=s.docs.find(x=>x.id==="order");const z=d&&cl(d.data()).zones;const rg=s.docs.find(x=>x.id==="rgroups");RGL=(rg&&cl(rg.data()).logos)||{};const rf=s.docs.find(x=>x.id==="rgfiles");RGF=(rf&&cl(rf.data()).files)||{};const cm=s.docs.find(x=>x.id==="companies");DCO=(cm&&cl(cm.data()).list)||[];DCG=(cm&&cl(cm.data()).gremio)||{};GREM=(cm&&cl(cm.data()).gremios)||GREM0.slice();const sgd=s.docs.find(x=>x.id==="staffgroups");STG=[...new Set(((sgd&&cl(sgd.data()).list)||STG0).map(sgRen))];STP=(sgd&&cl(sgd.data()).parents)||[];SGP=(sgd&&cl(sgd.data()).parentOf)||{};if(Array.isArray(z))ZU=z;render()});
  on("staff",s=>{staff=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
  on("meters",s=>{meters=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
  on("elec",s=>{ELEC=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
