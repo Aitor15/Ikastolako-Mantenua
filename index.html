@@ -768,6 +768,7 @@ html.dark .hhero{background:#0e3a2e}
 body{background:var(--hdr)!important;position:relative;z-index:0}html.dark body{background:var(--hdr)!important}
 body::before{content:"";position:fixed;inset:0;background:var(--bg);z-index:-1;pointer-events:none}
 html:not(.dark) body::before{background:#eef2f0}
+.rvbt{display:flex;gap:6px;margin-top:2px}.rvbt .btn{margin:0!important;white-space:nowrap}
 </style>
 
 <script>
@@ -1916,8 +1917,8 @@ function logRev(r){if(!r)return;
 function revRow(r){const st=revState(r),sp=r.space&&sp_(r.space);
  return `<div class="task rev rv-${st[0]}"><div class="tb" data-re="${esc(r.id)}"><div class="tt">${esc(r.name)}</div>
  <div class="ts"><span>${freqTxt(r)}</span>${sp?`<span>${esc(sp.name)}</span>`:r.place?`<span>${esc(r.place)}</span>`:""}</div>
- <div class="rvd"><span>Azken berrikuspena: <b>${effLast(r)?fmtY(effLast(r)):"inoiz ez"}</b></span><span>Hurrengoa: <b>${fmtY(nextRev(r))}</b></span>${revLog(r).length?`<span>Erregistroak: <b>${revLog(r).length}</b></span>`:""}</div>${(()=>{const l=revLog(r)[0];return l&&l.n?`<div class="rvl">“${esc(l.n)}”</div>`:""})()}</div>
- <div class="rvr"><span class="rb ${st[0]}">${st[1]}</span><small>${st[2]}</small>${isExtProto(r)?`<button class="btn sm pri" data-rp="${esc(r.id)}">📋 Protokoloa bete</button><button class="btn sm" data-rf="${esc(r.id)}">📁 Karpeta (${revLog(r).filter(e=>e.form).length+(r.files||[]).length})</button>`:`<button class="btn sm rdo" data-rd="${esc(r.id)}">✓ Eginda</button>${hasFolder(r)?`<button class="btn sm" data-rf="${esc(r.id)}">📁 Karpeta (${(r.files||[]).length})</button>`:""}`}</div></div>`}
+ <div class="rvd"><span>Azken berrikuspena: <b>${effLast(r)?fmtY(effLast(r)):"inoiz ez"}</b></span>${revLog(r).length?`<span>Erregistroak: <b>${revLog(r).length}</b></span>`:""}</div>${(()=>{const l=revLog(r)[0];return l&&l.n?`<div class="rvl">“${esc(l.n)}”</div>`:""})()}</div>
+ <div class="rvr"><span class="rb ${st[0]}">${st[1]}</span><small>${st[2]}</small><span class="rvbt">${isExtProto(r)?`<button class="btn sm pri" data-rp="${esc(r.id)}">📋 Protokoloa</button><button class="btn sm" data-rf="${esc(r.id)}" aria-label="Karpeta">📁 ${revLog(r).filter(e=>e.form).length+(r.files||[]).length}</button>`:`<button class="btn sm rdo" data-rd="${esc(r.id)}">✓ Eginda</button>${hasFolder(r)?`<button class="btn sm" data-rf="${esc(r.id)}" aria-label="Karpeta">📁 ${(r.files||[]).length}</button>`:""}`}</span></div></div>`}
 const sp_=id=>spaces.find(s=>s.id===id);
 function bindRev(V){
  V.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>pxFolder(revs.find(x=>x.id===b.dataset.rf)));
@@ -1933,7 +1934,7 @@ const gImg=id=>`<img data-blob="${esc(id)}" alt="">`;
 let FOLDS=[];const dmOf=(f,d)=>d?((f.dmeta||{})[d]||{}):{n:f.n,u:f.u,last:f.last};
 const dmRev=m=>m&&m.last?{id:"_",n:m.n||1,u:m.u||"urte",last:m.last,start:m.last}:null;
 const foldCands=f=>[dmRev(dmOf(f,"")),...(f.dirs||[]).map(d=>dmRev(dmOf(f,d)))].filter(Boolean);
-const dmLine=m=>{const p=dmRev(m);if(!p)return `<span class="dmn">Berrikuspen datarik ez</span>`;const s=revState(p);return `<span class="dm dm-${s[0]}">Hurrengoa: <b>${fmtY(nextRev(p))}</b> · ${freqTxt(p)}</span>`};const splitRevs=a=>{FOLDS=a.filter(r=>r.kind==="fold");return a.filter(r=>r.kind!=="fold")};
+const dmLine=m=>{const p=dmRev(m);if(!p)return `<span class="dmn">Berrikuspen datarik ez</span>`;const s=revState(p);return `<span class="dm dm-${s[0]}"><b>${fmtY(nextRev(p))}</b> · ${freqTxt(p)}</span>`};const splitRevs=a=>{FOLDS=a.filter(r=>r.kind==="fold");return a.filter(r=>r.kind!=="fold")};
 const revGroups=()=>[...new Set(["LEHENGOAK","PROTECH","TECMAN","GARBIGRAS","CH GROUP","OCA (Organismo de Control Autorizado)","SERKONTEN","SANPE INGENIERÍA","SEGURLAN",...revs.map(r=>r.group).filter(Boolean)])].sort();
 /* ---------- Protokolo-txantiloiak (PDF gainean betetzeko) ---------- */
 const PROTOS={};
