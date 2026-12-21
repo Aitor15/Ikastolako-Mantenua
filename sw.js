@@ -1,11 +1,11 @@
-// Sarean lehenik; konexiorik gabe, gordetako azken bertsioa. + Jakinarazpenak (push).
-const C = "mantenua-v5";
+// Sarean lehenik (beti azken bertsioa, nabigatzailearen cachea saihestuta); konexiorik gabe, gordetako azken bertsioa. + Jakinarazpenak (push).
+const C = "mantenua-v6";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(C).then(x => x.put(e.request, c)); return r; })
+  e.respondWith(fetch(u.href, { cache: "no-cache", credentials: "same-origin" }).then(r => { const c = r.clone(); caches.open(C).then(x => x.put(e.request, c)); return r; })
     .catch(() => caches.match(e.request).then(r => r || caches.match("./"))));
 });
 // Firebase Cloud Messaging: "data" mezuak; hemen erakusten dira.
