@@ -772,6 +772,7 @@ html:not(.dark) body::before{background:#eef2f0}
 
 /* Goiburua beti finko goian */
 .top{position:sticky!important;top:0;z-index:30!important;background:var(--hdr)!important;padding-bottom:10px!important}
+#kpis{position:sticky;top:calc(var(--toph,80px) - 1px);z-index:29;background:var(--hdr);margin:-15px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0;padding:6px max(16px,env(safe-area-inset-right,0px)) 14px}
 </style>
 
 <script>
@@ -916,7 +917,7 @@ function proPost(){try{
  const o=document.querySelector('#kpis .kpi.k-o');if(o&&!o.querySelector('.ring')){const p=parseInt(((o.querySelector('small')||{}).textContent||"").replace(/\D/g,''))||0;const r=document.createElement('i');r.className='ring';r.style.setProperty('--p',p);o.appendChild(r)}
  if(view==="rooms"&&!room){const z=document.querySelector('#view .zone');if(z&&!document.querySelector('#view .sect')){const n=document.querySelectorAll('#view .zone').length,s=document.createElement('div');s.className='sect';s.innerHTML='Zonak<span>'+n+' zona</span>';z.parentNode.insertBefore(s,z)}}
  requestAnimationFrame(proHead)}catch(e){}}
-function proHead(){const w=document.querySelector('.wrap');if(!w)return;const k=document.querySelector('#kpis:not([hidden])'),t=document.querySelector('.top'),a=document.querySelector('#avis:not([hidden])');const y=k?k.getBoundingClientRect().bottom+scrollY+34:(t?t.getBoundingClientRect().bottom+scrollY+(a?40:18):120);w.style.setProperty('--hh2',Math.round(y)+'px')}
+function proHead(){const w=document.querySelector('.wrap');if(!w)return;const k=document.querySelector('#kpis:not([hidden])'),t=document.querySelector('.top'),a=document.querySelector('#avis:not([hidden])');const ob=e=>e.offsetTop+e.offsetHeight;const y=k?ob(k)+34:(t?ob(t)+(a?40:18):120);w.style.setProperty('--hh2',Math.round(y)+'px');if(t)document.documentElement.style.setProperty('--toph',t.offsetHeight+'px')}
 addEventListener('resize',()=>requestAnimationFrame(proHead));
 function render(){render0.apply(this,arguments);deEmoji($("view"));deEmoji($("avis"));proPost()}
 function render0(){if(document.body.classList.contains("dragging"))return;tasks=ALL.filter(inYear);yearSel();avisos();
