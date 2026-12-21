@@ -473,6 +473,10 @@ h1,h2,h3{font-weight:600}
 .top h1{font-size:26px}
 
 /* ===== Itxura profesionala II ===== */
+/* iOS: orri laburretan pantaila ez dadin "errebotatu" eta beheko barra mugitu */
+html,body{overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh}
+.wrap{min-height:calc(100dvh - 60px)}
 #kpis .kpi{text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface)}#kpis .kpi:active{transform:scale(.97)}
 .pi{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .ie{display:inline}
