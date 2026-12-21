@@ -473,6 +473,7 @@ h1,h2,h3{font-weight:600}
 .top h1{font-size:26px}
 
 /* ===== Itxura profesionala II ===== */
+#kpis .kpi{text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface)}#kpis .kpi:active{transform:scale(.97)}
 .pi{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .ie{display:inline}
 /* 2. goiburu trinkoa eta finkoa */
@@ -637,8 +638,9 @@ function render0(){if(document.body.classList.contains("dragging"))return;tasks=
  $("mode").textContent=DB?"Hodeian gordeta · berdin ikusten da zure gailu guztietan":"Nabigatzaile honetan bakarrik gordeta";
  const op=tasks.filter(open),urg=op.filter(t=>t.prio==="alta"||late(t)),dn=tasks.filter(t=>t.status==="hecho");
  {const K=$("kpis"),home=view==="rooms"&&!room&&spaces.length>0,wk=(()=>{const d=new Date(today+"T00:00");d.setDate(d.getDate()+7);return iso(d)})();K.hidden=!home;
- K.innerHTML=`<div class="kpi k-p"><span>Egiteko</span><b>${op.length}</b><small>${op.filter(t=>t.due&&t.due<=wk).length} aste honetan</small></div><div class="kpi k-u"><span>Premiazkoak</span><b>${urg.length}</b><small>${op.filter(late).length} epez kanpo</small></div><div class="kpi k-o"><span>Eginda</span><b>${dn.length}</b><small>%${tasks.length?Math.round(dn.length/tasks.length*100):0} ikasturtean</small></div>`}
- $("vRooms").querySelector(".nl").textContent=op.length?`Lanak (${op.length})`:"Lanak";$("vRooms").classList.toggle("on",view==="rooms"||view==="plan");$("vAll").classList.toggle("on",view==="rev");$("vCal").classList.toggle("on",view==="cal");$("vDoc").classList.toggle("on",view==="doc");$("vStaff").classList.toggle("on",view==="staff");$("vKon").classList.toggle("on",view==="kon");$("jump").parentElement.hidden=true;
+ K.innerHTML=`<button class="kpi k-p" data-kf="open"><span>Egiteko</span><b>${op.length}</b><small>${op.filter(t=>t.due&&t.due<=wk).length} aste honetan</small></button><button class="kpi k-u" data-kf="urg"><span>Premiazkoak</span><b>${urg.length}</b><small>${op.filter(late).length} epez kanpo</small></button><button class="kpi k-o" data-kf="done"><span>Eginda</span><b>${dn.length}</b><small>%${tasks.length?Math.round(dn.length/tasks.length*100):0} ikasturtean</small></button>`}
+ $("vRooms").querySelector(".nl").textContent=op.length?`Lanak (${op.length})`:"Lanak";$("kpis").querySelectorAll("[data-kf]").forEach(b=>b.onclick=()=>{filt=b.dataset.kf;view="all";room=null;render();scrollTo(0,0)});
+ $("vRooms").classList.toggle("on",view==="rooms"||view==="plan"||view==="all");$("vAll").classList.toggle("on",view==="rev");$("vCal").classList.toggle("on",view==="cal");$("vDoc").classList.toggle("on",view==="doc");$("vStaff").classList.toggle("on",view==="staff");$("vKon").classList.toggle("on",view==="kon");$("jump").parentElement.hidden=true;
  const J=$("jump"),cur=view==="rooms"&&room&&sp(room)?room:"";
  J.innerHTML=`<option value="">${spaces.length?"Aukeratu gela bat…":"Oraindik ez dago gelarik"}</option>`+zones().filter(z=>spaces.some(s=>(s.zone||"Solairurik gabe")===z)).map(z=>`<optgroup label="${esc(z)} · ${tasks.filter(t=>open(t)&&spaces.some(s=>s.id===t.space&&(s.zone||"Solairurik gabe")===z)).length} egiteko">${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{const n=tasks.filter(t=>t.space===s.id&&open(t)).length;return `<option value="${esc(s.id)}"${s.id===cur?" selected":""}>${esc(s.name)}${n?" · "+n+" egiteko":""}</option>`}).join("")}</optgroup>`).join("");
  const V=$("view");
@@ -1495,9 +1497,9 @@ function drawRoom(V,s){const ts=sortT(tasks.filter(t=>t.space===s.id));
 function drawAll(V){
  const F={open:["Egiteko",t=>open(t)],urg:["Premiazkoak",t=>open(t)&&(t.prio==="alta"||late(t))],curso:["Egiten",t=>t.status==="curso"],done:["Eginda",t=>!open(t)]};
  const ts=sortT(tasks.filter(F[filt][1]));
- V.innerHTML=`<div class="zone"><div class="filters">${Object.entries(F).map(([k,v])=>`<button class="chip${k===filt?" on":""}" data-f="${k}">${v[0]} · ${tasks.filter(v[1]).length}</button>`).join("")}<button class="btn sm pri" id="nT" style="margin-left:auto">+ Agindu berria</button></div>
+ V.innerHTML=`<div class="head2"><button class="btn sm" id="aBk">← Lanak</button><h2>${F[filt][0]}</h2></div><div class="zone"><div class="filters">${Object.entries(F).map(([k,v])=>`<button class="chip${k===filt?" on":""}" data-f="${k}">${v[0]} · ${tasks.filter(v[1]).length}</button>`).join("")}<button class="btn sm pri" id="nT" style="margin-left:auto">+ Agindu berria</button></div>
  <div class="list">${ts.length?ts.map(t=>taskRow(t,true)).join(""):`<div class="empty">${filt==="open"?"Ez dago ezer egiteko. Dena egunean.":"Ezer ez zerrenda honetan."}</div>`}</div></div>`;
- V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;render()});
+ V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;render()});$("aBk").onclick=()=>{view="rooms";render();scrollTo(0,0)};
  $("nT").onclick=()=>{if(!spaces.length){toast("Lehenik gehitu espazio bat");editSpace();return}editTask()};
  bindRows(V)}
 
