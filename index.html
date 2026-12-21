@@ -815,6 +815,7 @@ const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(
 const PR={alta:"Premiazkoa",media:"Arrunta",baja:"Ahal denean"},PO={alta:0,media:1,baja:2};
 const ST={pend:"Egiteko",curso:"Egiten",hecho:"Eginda"};
 let meters=[],DL=null,staff=[],spaces=[],tasks=[],ALL=[],events=[],revs=[],docs=[],AS=null,dfilt="all",DB=null,view="rooms",room=null,filt="open";
+try{const st=JSON.parse(sessionStorage.getItem("mnt_st")||"null");if(st&&typeof st.v==="string"){view=st.v;room=st.r||null;if(st.f)filt=st.f}}catch(e){}
 const cl=x=>JSON.parse(JSON.stringify(x));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3500)}
@@ -921,7 +922,7 @@ function proPost(){try{
  requestAnimationFrame(proHead)}catch(e){}}
 function proHead(){const w=document.querySelector('.wrap');if(!w)return;const k=document.querySelector('#kpis:not([hidden])'),t=document.querySelector('.top'),a=document.querySelector('#avis:not([hidden])');const ob=e=>e.offsetTop+e.offsetHeight;const y=k?ob(k)+34:(t?ob(t)+(a?40:18):120);w.style.setProperty('--hh2',Math.round(y)+'px');if(t)document.documentElement.style.setProperty('--toph',t.offsetHeight+'px')}
 addEventListener('resize',()=>requestAnimationFrame(proHead));
-function render(){render0.apply(this,arguments);deEmoji($("view"));deEmoji($("avis"));proPost()}
+function render(){try{sessionStorage.setItem("mnt_st",JSON.stringify({v:view,r:room,f:filt}))}catch(e){}render0.apply(this,arguments);deEmoji($("view"));deEmoji($("avis"));proPost()}
 function render0(){if(document.body.classList.contains("dragging"))return;tasks=ALL.filter(inYear);yearSel();avisos();
  $("mode").textContent=DB?"Hodeian gordeta · berdin ikusten da zure gailu guztietan":"Nabigatzaile honetan bakarrik gordeta";
  const op=tasks.filter(open),urg=op.filter(t=>t.prio==="alta"||late(t)),dn=tasks.filter(t=>t.status==="hecho");
