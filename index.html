@@ -610,7 +610,7 @@ function saveSpace(s){const i=spaces.findIndex(x=>x.id===s.id);if(i>=0)spaces[i]
 function nextOT(){return ALL.reduce((m,t)=>Math.max(m,+t.ot||0),0)+1}
 
 /* ---------- helpers ---------- */
-const ICP={wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+const ICP={radiator:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M11 5v14M15 5v14M19 5v14"/><path d="M5 19v2M19 19v2"/>',wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
 bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
 map:'<path d="M14.1 6.3 9.9 4.2a2 2 0 0 0-1.8 0L3.6 6.5A1 1 0 0 0 3 7.4v12a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9v-12a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0z"/><path d="M15 6v15M9 3v15"/>',
 qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-3"/>',
@@ -628,7 +628,7 @@ receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1
 check2:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
 gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',battery:'<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2"/>',cake:'<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/>',door:'<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3M13 20h9M10 12v.01"/><path d="M13 4.56v16.01a.5.5 0 0 1-.6.49L5 20V5.56a2 2 0 0 1 1.5-1.94l4-1A2 2 0 0 1 13 4.56Z"/>'};
 const ico=(n,c="pi")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICP[n]||""}</svg>`;
-const EMI={"🗺":"map","📱":"qr","🔔":"bell","⚡":"zap","💧":"drop","🔥":"flame","☀":"sun","📁":"folder","🔍":"search","⟳":"refresh","🛢":"oil","🕒":"clock","📍":"pin"};
+const EMI={"🗺":"map","📱":"qr","🔔":"bell","⚡":"zap","💧":"drop","🔥":"flame","♨":"radiator","☀":"sun","📁":"folder","🔍":"search","⟳":"refresh","🛢":"oil","🕒":"clock","📍":"pin"};
 const EMR=new RegExp("("+Object.keys(EMI).join("|")+")\\uFE0F?","gu");
 /* emojiak lerro-ikonoekin ordezkatu (testuan bakarrik, ez inputetan) */
 function deEmoji(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement&&t.parentElement.closest("script,style,option,select,textarea,svg,.noico")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),L=[];
@@ -675,7 +675,7 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
  const strip=x=>String(x).replace(/^[^\p{L}\p{N}]+/u,"").trim();
  const card=(k,ic,w,ti,sub,attr,extra="")=>`<button class="nt nt-${k}${w==="Gaur"?"":" later"}" ${attr}>${extra}<span class="nti">${ico(ic)}</span><span class="ntb"><b>${ti}</b></span><span class="ntw">${esc(w)}</span>${ico("chev","pi ntc")}</button>`;
  A.innerHTML=KR.map(o=>{const t=strip(o.t),i=t.indexOf(" · ");
-   if(o.ht)return card("heat","flame",o.w,esc(t),"Berogailua · jaiegunetarako programazioa",'data-kon="1"');
+   if(o.ht)return card("heat","radiator",o.w,esc(t),"Berogailua · jaiegunetarako programazioa",'data-kon="1"');
    if(o.lk&&/^SALTO/.test(t))return card("bat","battery",o.w,esc(t.replace(/^SALTO\s*/,"").replace(/^pila baxua/i,"Pila baxua")),"SALTO atea · aldatu pila",'data-kon="1"');
    if(o.lk)return card("leak",/gas/i.test(o.t)||/🔥/.test(o.t)?"flame":"drop",o.w,esc(i>0?t.slice(0,i):t),esc(i>0?t.slice(i+3):""),'data-kon="1"');
    return card("kon","gauge",o.w,esc(t),"Sakatu irakurtzeko daudenak ikusteko",'data-kpd="1"')}).join("")
@@ -872,7 +872,7 @@ function drawRooms(V){
  if(FB){$("qrB").onclick=()=>{window.QRBK=QRCFG;qrEdit()}}}
 /* ---------- Jakinarazpenak (push, FCM) ---------- */
 const PUSH_DEF={abisuak:true,larriak:false,salto:true,heat:false};
-const PUSH_L=[["abisuak","📥 Abisu berriak (QR)"],["larriak","🔴 Abisu larriak bakarrik"],["salto","🪫 SALTO: pila baxua"],["heat","🔥 Berogailua: errorea"]];
+const PUSH_L=[["abisuak","📥 Abisu berriak (QR)"],["larriak","🔴 Abisu larriak bakarrik"],["salto","🪫 SALTO: pila baxua"],["heat","♨ Berogailua: errorea"]];
 const pushTok=()=>{try{return localStorage.getItem("mn_push")||""}catch(e){return""}};
 const pushSup=()=>"Notification" in window&&"serviceWorker" in navigator&&"PushManager" in window;
 // iPhone: baimena eskatzea sakatzearen une berean egin behar da (await-ik gabe aurretik), bestela iOS-ek ukatu egiten du.
@@ -1134,7 +1134,7 @@ function hzSplit(days){const out={},hz={};HZ.forEach(x=>hz[x.id]=x.h||{});let to
  return {Z:Object.entries(out).map(([n,o])=>({n,...o})).sort((a,b)=>b.kwh-a.kwh),tot,un}}
 function heatBlock(){const inner=heatInner();if(!inner)return "";const op=ZOPEN.has("H"),te=syN(7961),Dd=heatDaily().find(x=>x.d===today);
  const isOn=id=>/^(encendido|on|1)$/i.test(String((syV(id)||[""])[0]).trim()),pumps=[[7774,"Erradiadoreak"],[7843,"Klima 1"],[7844,"Klima 2"]].filter(([id])=>isOn(id)).map(x=>x[1]);
- return `<button class="zsh hbig${op?" op":""}${pumps.length?" pumping":""}" data-zside="H"><span>🔥 BEROGAILUA${pumps.length?`<span class="pon" title="Martxan: ${esc(pumps.join(", "))}"><i></i>Ponpa martxan · ${esc(pumps.join(", "))}</span>`:""}</span><span class="zsm">${te!=null?"kanpoan "+nf(te,1)+" °C":""}${Dd?" · gaur "+nf(Dd.kwh)+" kWh":""}${SYN.error?" · ⚠︎":""} <span class="zch">▾</span></span></button><div class="zsb hbody"${op?"":" hidden"}>${inner}</div>`}
+ return `<button class="zsh hbig${op?" op":""}${pumps.length?" pumping":""}" data-zside="H"><span>♨ BEROGAILUA${pumps.length?`<span class="pon" title="Martxan: ${esc(pumps.join(", "))}"><i></i>Ponpa martxan · ${esc(pumps.join(", "))}</span>`:""}</span><span class="zsm">${te!=null?"kanpoan "+nf(te,1)+" °C":""}${Dd?" · gaur "+nf(Dd.kwh)+" kWh":""}${SYN.error?" · ⚠︎":""} <span class="zch">▾</span></span></button><div class="zsb hbody"${op?"":" hidden"}>${inner}</div>`}
 function heatInner(){if(!SYN.last&&!SYN.error)return DB?`<div class="elst"><span class="dot"></span>${SYN.runNow&&Date.now()-SYN.runNow<6e5?"⟳ Lehen irakurketa eskatuta… (minutu bat)":"Synco IC ez dago konektatuta oraindik"}</div><div class="gbar"><button class="gadd" id="syR">⟳ Berokuntza: eguneratu orain</button></div>`:"";const Dd=heatDaily(),td=Dd.find(x=>x.d===today),Z=SYN.zones||{};
  const zRow=([n,ids])=>{const t=syN(ids[1]),on=syN(ids[2]),sel=syV(ids[0]),vl=syV(ids[4]);const cls=t==null?"":on!=null&&t<on-1?"cold":on!=null&&t>on+2?"hot":"ok";
   return `<button class="hzr" data-zone="${esc(n)}"><span class="hzn">${esc(n)} ›</span><span class="hzt ${cls}">${t!=null?nf(t,1)+" °C":"—"}</span><span class="hzs">${sel?esc(sel[0]):""}${vl&&vl[0]&&vl[0]!=="---"?` · ${/^encendido$/i.test(vl[0])?"piztuta":/^apagado$/i.test(vl[0])?"itzalita":esc(vl[0])+esc(vl[1]||"")}`:""}</span></button>`},ZEST=[11007,11010,11025,11028],ZNEW=["Administración","Norte-Este","Sur-Este","Oeste P2 Norte","Oeste P2 Sur","Oeste P1 Norte","Oeste P1 Sur","Este P2 Norte","Este P2 Sur"],ZE=Object.entries(Z).sort((a,b)=>(ZNEW.includes(b[0])?1:0)-(ZNEW.includes(a[0])?1:0)).filter(([n,ids],i,A)=>A.findIndex(x=>+x[1][0]===+ids[0])===i).map(([n,ids])=>[ZNM[ids[0]]||n,ids,n]),zSide=ids=>ZEST.includes(+ids[0])?"E":"O",zr=ZE.length?[["O","🌇 Mendebaldea"],["E","🌅 Ekialdea"]].map(([k,l])=>{const L=ZE.filter(([n,ids])=>zSide(ids)===k).sort((a,b)=>(+a[1][0])-(+b[1][0]));if(!L.length)return "";const ts=L.map(([n,ids])=>syN(ids[1])).filter(v=>v!=null),av=ts.length?ts.reduce((a,b)=>a+b,0)/ts.length:null,op=ZOPEN.has(k);return `<button class="zsh${op?" op":""}" data-zside="${k}"><span>${l}</span><span class="zsm">${L.length} zona${av!=null?" · "+nf(av,1)+" °C":""} <span class="zch">▾</span></span></button><div class="zsb"${op?"":" hidden"}>${L.map(([n,ids,orig])=>zRow([n,ids]).replace(`data-zone="${esc(n)}"`,`data-zone="${esc(orig)}"`)).join("")}</div>`}).join(""):"";
@@ -1150,7 +1150,7 @@ let SYCMD=[];
 const SELN={1:"Auto",2:"Off",3:"On"},SELL={1:"Auto",2:"Itzalita",3:"Piztuta"},selOf=t=>{t=String(t||"").trim().toLowerCase();return t==="auto"?1:t==="off"?2:t==="on"?3:null};
 function zoneSheet(n){const ids=(SYN.zones||{})[n];if(!ids)return;const t=syN(ids[1]),on=syN(ids[2]),off=syN(ids[3]),st=syV(ids[0]),cur=selOf(st&&st[0]);let wSel=cur,wOn=on!=null?Math.min(23,Math.max(15,Math.round(on*2)/2)):21;
  const log=SYCMD.filter(c=>c.zone===n).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
- const draw=()=>{sheet(`<h3>🔥 ${esc(zNm(n,ids))}</h3><div class="note">Orain: <b>${t!=null?nf(t,1)+" °C":"—"}</b> · modua ${esc(st?st[0]:"—")} · piztu ${on!=null?nf(on,1):"—"} °C / itzali ${off!=null?nf(off,1):"—"} °C</div>
+ const draw=()=>{sheet(`<h3>♨ ${esc(zNm(n,ids))}</h3><div class="note">Orain: <b>${t!=null?nf(t,1)+" °C":"—"}</b> · modua ${esc(st?st[0]:"—")} · piztu ${on!=null?nf(on,1):"—"} °C / itzali ${off!=null?nf(off,1):"—"} °C</div>
  <div class="card2"><b>Modua</b><div class="zseg">${[1,3,2].map(k=>`<button class="btn sm${wSel===k?" pri":""}" data-zs="${k}">${k===1?"Auto (ordutegia)":k===3?"Piztuta":"Itzalita"}</button>`).join("")}</div><div class="note" style="margin:6px 0 0">Auto: zonak bere ordutegia jarraitzen du. Piztuta/Itzalita: eskuz, berriro Auto jarri arte.</div></div>
  <div class="card2"><b>Kontsigna (piztu azpitik)</b><div class="stp"><button class="btn" id="zM">−</button><b id="zV">${nf(wOn,1)} °C</b><button class="btn" id="zP">+</button></div><div class="note" style="margin:6px 0 0">15–23 °C artean. Itzaltzeko muga automatikoki egokitzen da (orain arteko tartea mantenduz).</div></div>
  ${log.length?`<div class="card2"><b>Azken aldaketak</b>${log.map(c=>`<div class="dd"><span>${fmtD(new Date(c.at).toISOString().slice(0,10))} ${new Date(c.at).toTimeString().slice(0,5)} · ${c.sel?SELL[c.sel]:""}${c.sel&&c.on!=null?" · ":""}${c.on!=null?nf(c.on,1)+" °C":""} <small style="color:var(--mute)">${esc((c.by||"").split("@")[0])}</small></span><b style="color:${c.status==="ok"?"var(--ok)":c.status==="error"?"var(--urg)":"var(--mute)"}">${c.status==="ok"?"✓ Eginda":c.status==="error"?"✗ "+esc(c.error||"Errorea"):c.status==="unverified"?"? Egiaztatu gabe":"⏳ Bidean…"}</b></div>`).join("")}</div>`:""}
@@ -1246,7 +1246,7 @@ function hzCard(){const P=[[1,"Gaur"],[7,"7 egun"],[30,"30 egun"]],R=P.map(([d])
 function heatSheet(){const D=heatDaily().slice(-30);const mx=Math.max(1,...D.map(x=>x.kwh)),W=330,H=110,n=30,bw=W/n;
  let s=`<svg viewBox="0 0 ${W} ${H+20}" width="100%" role="img" aria-label="Eguneko berokuntza">`;D.forEach((x,i)=>{const h=x.kwh/mx*H*0.92,X=(n-D.length+i)*bw;s+=`<rect x="${X+1.5}" y="${H-h}" width="${bw-3}" height="${Math.max(h,1)}" rx="2" fill="#ff6d2c"><title>${fmtD(x.d)} · ${nf(x.kwh)} kWh${x.te!=null?" · kanpoan "+nf(x.te,1)+" °C":""}</title></rect>`;if(i%5===0||i===D.length-1)s+=`<text x="${X+bw/2}" y="${H+13}" fill="var(--mute)" font-size="8.5" text-anchor="middle">${+x.d.slice(8)}</text>`});s+=`</svg>`;
  const grp={};Object.entries(SYN.dp||{}).forEach(([id,[g,l]])=>{(grp[g]=grp[g]||[]).push([id,l])});
- sheet(`<h3>🔥 Berokuntza</h3><div class="note">Siemens Synco IC-tik irakurria (irakurtzeko soilik). Eguneko energia: bero-kontagailuaren (Kamstrup) aldea.</div>
+ sheet(`<h3>♨ Berokuntza</h3><div class="note">Siemens Synco IC-tik irakurria (irakurtzeko soilik). Eguneko energia: bero-kontagailuaren (Kamstrup) aldea.</div>
  <div class="card2"><b>Azken egunak (kWh)</b>${D.length?s:`<div class="note">Datuak egunero pilatuko dira.</div>`}</div>
  <div class="card2"><b>Egunak</b><div class="ctab"><div class="cth"><span>Eguna</span><span>kWh</span><span>Kanpoan</span><span></span><span></span></div>${D.slice().reverse().slice(0,14).map(x=>`<div><span>${fmtD(x.d)}</span><span><b>${nf(x.kwh)}</b></span><span>${x.te!=null?nf(x.te,1)+" °C":"—"}</span><span></span><span></span></div>`).join("")}</div></div>
  ${hzCard()}
@@ -1286,7 +1286,7 @@ function closedDays(){const S=new Map();events.filter(e=>(e.type==="jai"||e.type
 function heatHoliday(){const S=closedDays();if(!S.size)return null;const wk=k=>{const g=new Date(k+"T00:00").getDay();return g===0||g===6},add=(k,n)=>{const d=new Date(k+"T00:00");d.setDate(d.getDate()+n);return iso(d)};
  if(S.has(today))return null;let k=add(today,1),i=1;while(i<=4&&!S.has(k)){if(!wk(k))return null;k=add(k,1);i++}if(!S.has(k))return null;
  let e=k;while(S.has(add(e,1))||wk(add(e,1)))e=add(e,1);while(!S.has(e)&&e>k)e=add(e,-1);const ev=S.get(k),lbl=(ev&&(ev.title||ev.name))||(EV[ev.type]||{}).l||"Jaia";
- return{w:i===1?"Bihar":"Laster",ht:1,t:`🔥 ${i===1?"Bihar":fmtD(k)} ikastola itxita (${lbl}${e>k?" · "+fmtD(k)+"–"+fmtD(e):""}): jarri berokuntza opor-moduan HomeControl IC-n`}}
+ return{w:i===1?"Bihar":"Laster",ht:1,t:`♨ ${i===1?"Bihar":fmtD(k)} ikastola itxita (${lbl}${e>k?" · "+fmtD(k)+"–"+fmtD(e):""}): jarri berokuntza opor-moduan HomeControl IC-n`}}
 function rdTs(r){return new Date(r.d+"T"+(r.t||"12:00")).getTime()}
 // Fuga-probak: "itxita" markatutako irakurketa bakoitza aurrekoarekin konparatu → L/orduko
 function mLeakTests(m){const K=LK[m.kind];if(!K)return[];const R=mReads(m).slice().sort((a,b)=>rdTs(a)-rdTs(b)),thr=+m.leakLh>0?+m.leakLh:K.d,out=[];
@@ -1335,7 +1335,7 @@ function drawKon(V){const G={};meters.slice().sort((a,b)=>kRank(a.kind)-kRank(b.
  <label class="konr">🔔 Kontagailuak irakurtzeko gogorarazi <select id="kRd"><option value="-1"${konOn()?"":" selected"}>Ez</option>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}"${konOn()&&konDay()===d?" selected":""}>${KWD[d]}</option>`).join("")}</select></label>
  ${Object.keys(tot).length?`<div class="kp">${Object.entries(tot).sort((a,b)=>kRank(a[0])-kRank(b[0])).map(([k,v])=>`<div data-kt="${k}" role="button" tabindex="0" style="cursor:pointer"><small>${KIND[k].ic} ${KIND[k].l} · ${HIL[+mon.slice(5)-1]} ›</small><b>${nf(v)} ${KIND[k].u}</b></div>`).join("")}</div>`:""}
  ${(()=>{ZOPEN.add("H");ZOPEN.add("S");const T=[];const hb=heatBlock(),sb=solarBlock();
-  if(hb)T.push(["H","🔥 Berogailua",hb]);
+  if(hb)T.push(["H","♨ Berogailua",hb]);
   Object.keys(KIND).forEach(k=>{const g=KIND[k].ic+" "+KIND[k].l,L=G[g];const extra=k==="el"?combCards():"",after=k==="el"&&sb?`<div style="margin-top:16px">${sb}</div>`:"";if((L&&L.length)||extra||after)T.push([k,g,extra+(L?subOrd(L).map(meterCard).join(""):"")+after])});
   if(!T.length)return `<div class="empty empty2"><span class="eic">${ico("gauge")}</span><b>Kontagailurik ez oraindik</b><p>Gehitu argindarraren, uraren edo gasaren kontagailuak eta apuntatu irakurketak aldian behin (adib. astelehenero edo hilaren hasieran).</p><p class="note">App-ak kalkulatuko du zenbat kontsumitu den eta abisatuko dizu zerbait arraroa badago.</p></div>`;
   let cur=LS("mnt_kontab","");if(!T.some(t=>t[0]===cur))cur=T[0][0];
