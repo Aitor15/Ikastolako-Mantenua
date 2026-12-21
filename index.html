@@ -455,7 +455,7 @@ h1,h2,h3{font-weight:600}
 .zh{position:relative;overflow:hidden}
 .zh .zn{color:var(--stc,var(--acc))!important}
 .zh[class*="st-"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--stc)}
-.zh.st-hh{--stc:var(--hh)}.zh.st-lh{--stc:var(--lh)}.zh.st-dbh{--stc:var(--dbh)}
+.zh.st-o0{--stc:#009a73}.zh.st-o1{--stc:#d2a316}.zh.st-o2{--stc:#ff6d2c}.zh.st-o3{--stc:#2a9fd6}.zh.st-o4{--stc:#a1852f}.zh.st-o5{--stc:#006b50}.zh.st-hh{--stc:var(--hh)}.zh.st-lh{--stc:var(--lh)}.zh.st-dbh{--stc:var(--dbh)}
 #gate{background:var(--acc)!important;color:#fff}#gate .gmsg{color:rgba(255,255,255,.85)}#gate .btn.pri{background:#fff;color:var(--acc);border-color:#fff}
 .sheet{background:var(--bg)}
 #toast{background:#222;color:#fff}
@@ -841,13 +841,13 @@ const PLAN=(()=>{
  let W=0;addEventListener("resize",()=>{const M=$("plM");if(M&&M.clientWidth!==W){W=M.clientWidth;paint()}});
  return {draw,find,show}})();
 
-const stg=z=>{const k=String(z||"").trim().toUpperCase();return k==="HH"?" st-hh":k==="LH"?" st-lh":k==="DBH"?" st-dbh":""};
+const stg=z=>{const k=String(z||"").trim().toUpperCase();if(k==="HH")return" st-hh";if(k==="LH")return" st-lh";if(k==="DBH")return" st-dbh";if(!(k in ZCOL))ZCOL[k]=Object.keys(ZCOL).length%6;return" st-o st-o"+ZCOL[k]};const ZCOL={};
 function urgBox(){const u=tasks.filter(t=>open(t)&&(t.prio==="alta"||late(t))).sort((a,b)=>(late(b)-late(a))||((a.due||"9")>(b.due||"9")?1:-1))[0];if(!u)return"";const s=u.space===BL_ID?{zone:"",name:"Beste lanak"}:sp(u.space)||{};
  return `<button class="ualert" data-ua="${esc(u.space||"")}"><span class="ui">${ico("alert")}</span><span class="ut"><b>${esc(u.title)}</b><small>${esc([s.zone,s.name].filter(Boolean).join(" · "))} · ${late(u)?"Epez kanpo":"Premiazkoa"}${u.due?" · "+fmtD(u.due):""}</small></span>${ico("chev")}</button>`}
 function drawRooms(V){
  if(!spaces.length){V.innerHTML=emptyBox("door","Gelarik ez oraindik","Gehitu gelak, komunak, kiroldegia, patioa… lanak idazten hasteko.",`<button class="btn pri" id="eAdd">+ Espazioa gehitu</button>`);$("eAdd").onclick=()=>editSpace();return}
  V.innerHTML=abiBox()+urgBox()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
-   return `<section class="zone"><button class="zh zs-${bp.length?(bu?"rr":"ry"):"rg"}" data-bl="1"><span class="zn">${esc(z)}</span><span class="zc"><b class="zdn">${bt.length-bp.length}</b> eginda</span><span class="zbt">${bp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button></section>`}
+   return `<section class="zone"><button class="zh zs-${bp.length?(bu?"rr":"ry"):"rg"}${stg(z)}" data-bl="1"><span class="zn">${esc(z)}</span><span class="zc"><b class="zdn">${bt.length-bp.length}</b> eginda</span><span class="zbt">${bp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button></section>`}
   const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
   return `<section class="zone"><button class="zh zs-${zp.length?(zu?"rr":"ry"):"rg"}${stg(z)}${o?" open":""}" data-tg="${esc(z)}" aria-expanded="${o}"><span class="zn">${esc(z)}</span><span class="zc">${zs.length} gela · <b class="zdn">${zd}</b> eginda</span><span class="zbt">${zp.length} egiteko</span><span class="zv" aria-hidden="true">›</span><span class="zbar" aria-hidden="true"><i style="width:${zp.length+zd?Math.round(zd/(zp.length+zd)*100):100}%"></i></span></button><div class="grid${o&&z===ZJ?" anim":""}"${o?"":" hidden"}>${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{
   const ts=tasks.filter(t=>t.space===s.id&&open(t)),u=ts.some(t=>t.prio==="alta"||late(t));
