@@ -402,7 +402,6 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 
 /* planoa */
 .plpdf>summary{padding:12px 14px}.plpdf .list{display:flex;flex-direction:column;gap:6px}.plpdf .fi a{text-decoration:none}.plpdf .fi a small{display:block;color:var(--mute);font-weight:400;font-size:12px}.plup{align-self:flex-start;margin-top:6px;cursor:pointer}
-.plgo{margin:0 0 12px;color:var(--ink);font-weight:600}.plgo span{font-size:18px}
 .plan .head2 h2{flex:1}
 .plb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.plb .btn.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .plm{display:block;width:100%;margin-top:12px;background:#0e1828;border:1px solid var(--line);border-radius:14px;touch-action:manipulation}
@@ -669,7 +668,7 @@ const PLAN=(()=>{
 
 function drawRooms(V){
  if(!spaces.length){V.innerHTML=`<div class="empty"><p>Oraindik ez dago espaziorik.<br>Gehitu gelak, komunak, kiroldegia, patioa… lanak idazten hasteko.</p><button class="btn pri" id="eAdd">+ Espazioa gehitu</button></div>`;$("eAdd").onclick=()=>editSpace();return}
- V.innerHTML=abiBox()+`<button class="qab plgo" id="plGo"><span>🗺</span>Planoa ikusi</button>`+progCard()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
+ V.innerHTML=abiBox()+progCard()+zones().map(z=>{if(z===BL_Z){const bt=tasks.filter(t=>t.space===BL_ID),bp=bt.filter(open),bu=bp.some(t=>t.prio==="alta"||late(t));
    return `<section class="zone"><button class="zh zs-${bp.length?(bu?"rr":"ry"):"rg"}" data-bl="1"><span class="zn">${esc(z)}</span><span class="zc"><b class="zdn">${bt.length-bp.length}</b> eginda</span><span class="zbt">${bp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button></section>`}
   const zs=spaces.filter(s=>(s.zone||"Solairurik gabe")===z),zp=tasks.filter(t=>open(t)&&zs.some(s=>s.id===t.space)),zd=tasks.filter(t=>!open(t)&&zs.some(s=>s.id===t.space)).length,zu=zp.some(t=>t.prio==="alta"||late(t)),o=OZ.includes(z);
   return `<section class="zone"><button class="zh zs-${zp.length?(zu?"rr":"ry"):"rg"}${o?" open":""}" data-tg="${esc(z)}" aria-expanded="${o}"><span class="zn">${esc(z)}</span><span class="zc">${zs.length} gela · <b class="zdn">${zd}</b> eginda</span><span class="zbt">${zp.length} egiteko</span><span class="zv" aria-hidden="true">›</span></button><div class="grid${o&&z===ZJ?" anim":""}"${o?"":" hidden"}>${spaces.filter(s=>(s.zone||"Solairurik gabe")===z).sort(byOrd).map(s=>{
@@ -677,12 +676,12 @@ function drawRooms(V){
   return `<div class="room rs-${ts.length?(u?"rr":"ry"):"rg"}${u?" has-urg":""}${ts.length?"":" clear"}${s.phone?"":""}" data-r="${esc(s.id)}" role="button" tabindex="0">${u?'<span class="dot" aria-label="Premiazkoak ditu"></span>':""}<h3>${esc(s.name)}</h3>${tutName(s)&&hasTutor(s.zone,s.name)?`<span class="tut">${esc(tutName(s))}</span>`:""}<span class="meta">${ts.length?ts.length+" egiteko":"✓ Egunean"}</span></div>`}).join("")}<button class="room addroom" data-z="${esc(z)}">+ Gehitu ${esc(z)} taldean</button></div></section>`}).join("");
  V.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const z=b.dataset.tg;OZ=OZ.includes(z)?[]:[z];ZJ=OZ[0]||null;LSset("mnt_open",OZ);render();ZJ=null});
  V.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>editSpace(null,b.dataset.z));
- {const g=$("plGo");if(g)g.onclick=()=>{view="plan";render();animV();scrollTo(0,0)}}
  if(!$("qaF")){const f=document.createElement("button");f.id="qaF";f.className="qaf";f.setAttribute("aria-label","Lan berria");f.textContent="＋";f.onclick=()=>quickAdd();document.body.appendChild(f)}
  V.querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{blEnsure();room=BL_ID;render();animV();scrollTo(0,0)});
  V.querySelectorAll("[data-r]").forEach(b=>{b.onclick=e=>{if(e.target.closest(".rcall"))return;room=b.dataset.r;render();animV();scrollTo(0,0)};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}}});{const ea=$("eAdd");if(ea)ea.onclick=()=>editSpace()}bindAbi(V);
  V.insertAdjacentHTML("beforeend",`<div style="height:64px"></div>`);
- if(FB){V.insertAdjacentHTML("beforeend",`<div class="acts" style="justify-content:center;margin:16px 0 4px"><button class="btn" id="qrB">📱 Abisuen QR taldeak</button></div>`);$("qrB").onclick=()=>{window.QRBK=QRCFG;qrEdit()}}}
+ V.insertAdjacentHTML("beforeend",`<div class="acts" style="justify-content:center;margin:16px 0 4px"><button class="btn" id="plGo">🗺 Planoa ikusi</button>${FB?`<button class="btn" id="qrB">📱 Abisuen QR taldeak</button>`:""}</div>`);$("plGo").onclick=()=>{view="plan";render();animV();scrollTo(0,0)};
+ if(FB){$("qrB").onclick=()=>{window.QRBK=QRCFG;qrEdit()}}}
 /* ---------- Jakinarazpenak (push, FCM) ---------- */
 const PUSH_DEF={abisuak:true,larriak:false,salto:true,heat:false};
 const PUSH_L=[["abisuak","📥 Abisu berriak (QR)"],["larriak","🔴 Abisu larriak bakarrik"],["salto","🪫 SALTO: pila baxua"],["heat","🔥 Berogailua: errorea"]];
