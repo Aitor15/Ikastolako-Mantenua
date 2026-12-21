@@ -895,7 +895,7 @@ function avisos(){const A=$("avis");if(!A)return;const t=new Date(today+"T00:00"
  (SALTO.doors||[]).filter(d=>+d.bat>=2).forEach(d=>KR.unshift({w:"Gaur",t:`🪫 SALTO pila baxua: ${d.name}`,lk:1}));
  {const SN=/sarrera\s*nagusia/i,den=(SALTO.events||[]).filter(e=>SN.test(saFix(e.door))&&/denied/i.test(e.desc||"")&&String(e.t||"").slice(0,10)===today);if(den.length)KR.unshift({w:"Gaur",t:`🚪 Sarrera nagusia: ${den.length} sarrera ukatu`,sn:1})}
  meters.forEach(m=>{const lk=mLeakLast(m);if(lk&&lk.leak&&dDiff(lk.b.d,today)<=21)KR.unshift({w:"Gaur",t:`${LK[m.kind].ic} ${LK[m.kind].ok}: ${m.name} · ${m.kind==="gas"?nf(Math.max(0,lk.L),1)+" m³":nf(lk.lh,1)+" L/h"} ikastola itxita zegoela`,lk:1})});
- A.hidden=!L.length&&!B.length&&!KR.length;
+ A.hidden=(view!=="rooms"&&view!=="all")||(!L.length&&!B.length&&!KR.length);
  const strip=x=>String(x).replace(/^[^\p{L}\p{N}]+/u,"").trim();
  const card=(k,ic,w,ti,sub,attr,extra="")=>`<button class="nt nt-${k}${w==="Gaur"?"":" later"}" ${attr}>${extra}<span class="nti">${ico(ic)}</span><span class="ntb"><b>${ti}</b></span><span class="ntw">${esc(w)}</span>${ico("chev","pi ntc")}</button>`;
  A.innerHTML=KR.map(o=>{const t=strip(o.t),i=t.indexOf(" · ");
