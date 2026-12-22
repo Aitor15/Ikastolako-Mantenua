@@ -1519,11 +1519,12 @@ async function skList(q=""){try{SKI=await skCall({op:"info"})}catch(e){if(!SKI||
   $("skL").querySelectorAll("[data-sku]").forEach(b=>b.onclick=()=>skOpen(I.users.find(u=>u.id===+b.dataset.sku),$("skQ").value))};
  $("skQ").value=q;$("skQ").oninput=draw;draw();$("skX").onclick=close;if($("skC"))$("skC").onclick=skNew}
 function skOpen(u,q){skRun({op:"get",userId:u.id,name:u.name},u.name,()=>skList(q),r=>skUser(r,q))}
-function skUser(r,q){const has=o=>SKI.ops.includes(o),d0=r.expires?String(r.expiry).slice(0,10):"";let dt=d0,lv=new Set(r.levels);const base={userId:r.id,name:r.name.trim().replace(/\s+/g," ")};
+function skUser(r,q){const has=o=>SKI.ops.includes(o)&&!(r.banned&&(o==="expiry"||o==="levels")),d0=r.expires?String(r.expiry).slice(0,10):"";let dt=d0,lv=new Set(r.levels);const base={userId:r.id,name:r.name.trim().replace(/\s+/g," ")};
  const ln=i=>(SKI.levels.find(l=>l.id===i)||{name:"#"+i}).name,all=[...SKI.levels,...r.levels.filter(i=>!SKI.levels.some(l=>l.id===i)).map(i=>({id:i,name:"#"+i}))];
  const keyN=r.key?" Giltzan eragina izateko, pertsonak Sarrera nagusitik pasatu behar du.":"";
  const go=(cmd,txt)=>skAsk(`<b>${esc(r.name)}</b>: ${txt}.${keyN}`,()=>skRun({...cmd,...base},r.name,()=>skOpen(r,q),x=>{toast("✓ SALTOn aplikatuta");skUser(x,q)}),draw);
  const draw=()=>{sheet(`<h3>${esc(r.name)}</h3><div class="note">${r.banned?`<b style="color:var(--urg)">⛔ Blokeatuta</b>`:`<b style="color:var(--ok)">Aktibo</b>`} · ${r.key?"giltza du":"giltzarik gabe"} · ${r.expires?`iraungitzea ${fmtY(d0)}`:"iraungitze-datarik gabe"}</div>
+ ${r.banned?`<div class="card2"><div class="note">SALTOk ez du uzten blokeatutako erabiltzaile baten data edo mailak aldatzen. Lehenengo, desblokeatu.${r.levels.length?`<br>Mailak: ${r.levels.map(i=>esc(ln(i))).join(", ")}`:""}</div></div>`:""}
  ${has("expiry")?`<div class="card2"><b>Iraungitze-data</b><div class="f"><input type="date" id="skD" aria-label="Iraungitze-data" value="${esc(dt)}"></div><button class="btn" id="skDs">Aldatu data</button></div>`:""}
  ${has("levels")?`<div class="card2"><b>Sarbide-mailak</b>${all.map(l=>`<label style="display:flex;gap:10px;align-items:center;padding:7px 0"><input type="checkbox" data-skl="${l.id}" style="width:20px;height:20px"${lv.has(l.id)?" checked":""}>${esc(l.name)}</label>`).join("")}<button class="btn" id="skLs">Gorde mailak</button></div>`:""}
  <div class="acts">${has(r.banned?"unban":"ban")?`<button class="btn${r.banned?"":" danger"}" id="skBn">${r.banned?"Desblokeatu":"⛔ Blokeatu"}</button>`:""}<span class="grow"></span><button class="btn" id="skB">Atzera</button></div>`);
