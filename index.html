@@ -764,10 +764,8 @@ html.dark .task.done,html.dark .task .t{color:var(--ink)}
 .hrf{border:1px solid var(--line);background:var(--surface);color:var(--acc);font:700 12.5px var(--body);border-radius:99px;padding:7px 12px;cursor:pointer}
 html.dark .hhero{background:#0e3a2e}
 
-/* iOS 26 Safari: goiko barra body-ren atzeko kolorearekin tindatzen du (eta lausotu). Body berdea; eduki-atzealdea geruza finko batean */
-body{background:var(--hdr)!important;position:relative;z-index:0}html.dark body{background:var(--hdr)!important}
-body::before{content:"";position:fixed;inset:0;background:var(--bg);z-index:-1;pointer-events:none}
-html:not(.dark) body::before{background:#eef2f0}
+/* body-ren atzealdea argia (goiburu finkoak tindatzen du iOS-en goiko barra) */
+body{background:#eef2f0}html.dark body{background:var(--bg)!important}
 .rvbt{display:flex;gap:6px;margin-top:2px}.rvbt .btn{margin:0!important;white-space:nowrap}
 
 /* Goiburua beti finko goian */
