@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b4535">
+<meta name="theme-color" content="#009a73">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -568,7 +568,7 @@ body{padding-top:0!important}
 html{background:#009a73}body{background:var(--bg)}
 .sbfix{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#009a73;z-index:2000;pointer-events:none}
 /* ===== Itxura pro III: "Sakona" (Manrope, berde iluna) ===== */
-:root{--body:"Manrope",system-ui,sans-serif;--display:"Manrope",system-ui,sans-serif;--hdr:#0b4535;--dg1:#0a3a2d;--dg2:#00795a;--mint:#7fe0c0}
+:root{--body:"Manrope",system-ui,sans-serif;--display:"Manrope",system-ui,sans-serif;--hdr:#009a73;--dg1:#009a73;--dg2:#00795a;--mint:#7fe0c0}
 body{background:#eef2f0;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
 .sbfix{background:var(--hdr)!important}
 .wrap{position:relative}
@@ -610,7 +610,7 @@ body{background:#eef2f0;-webkit-font-smoothing:antialiased;font-feature-settings
 .kp div[data-kt]{border-radius:16px!important}
 
 .top h1{min-width:0;overflow:hidden}.top .dl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .bhr{gap:8px}.top .bhr select{width:auto!important;max-width:112px;padding:6px 8px!important}
-html{background:#0b4535}
+html{background:#009a73}
 .wrap::before{transition:height .2s}
 
 /* ===== Gau-modua (iluntzean automatikoki) ===== */
@@ -779,6 +779,11 @@ html:not(.dark) body::before{background:#eef2f0}
 .pshsw:after,html.dark .pshsw:after{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25)}html.dark .pshsw{background:#3a4641!important}html.dark .pshsw:checked{background:#00a37a!important}
 /* Leihoak goiburu finkoaren gainetik */
 .ov{z-index:35!important}#toast{z-index:36!important}
+/* Webguneko berdea (#009a73) egunez; iluna gauez */
+html.dark{--dg1:#0a3a2d}
+html:not(.dark) .bnav button{color:rgba(255,255,255,.8)!important}
+html:not(.dark) .bnav button.on .ni{background:rgba(255,255,255,.22);color:#fff}
+html:not(.dark) .qaf{background:linear-gradient(160deg,#0f8a66,#00795a)!important}
 </style>
 
 <script>
@@ -789,7 +794,7 @@ de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.0
 ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r,noon=720-4*lng-eq;return{rise:noon-4*ha,set:noon+4*ha}}
 function isNight(d=new Date()){const s=sunMin(d),m=d.getUTCHours()*60+d.getUTCMinutes();return m<s.rise||m>=s.set}
 function applyTheme(force){let m="auto";try{m=localStorage.getItem("mnt_theme")||"auto"}catch(e){}const dk=force!=null?force:(m==="dark"||(m==="auto"&&isNight()));
- document.documentElement.classList.toggle("dark",dk);const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=dk?"#06271e":"#0b4535"}
+ document.documentElement.classList.toggle("dark",dk);const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=dk?"#06271e":"#009a73"}
 applyTheme();setInterval(()=>applyTheme(),60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)applyTheme()});
 </script>
 <div class="sbfix" aria-hidden="true"></div>
