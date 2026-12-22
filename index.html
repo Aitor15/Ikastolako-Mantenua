@@ -777,6 +777,8 @@ html:not(.dark) body::before{background:#eef2f0}
 .zh .zn::before{display:none!important}.zbar{margin-left:0!important}.zh .zn{color:var(--stc,var(--acc))!important}html.dark .zh .zn{color:color-mix(in srgb,var(--stc,#009a73) 80%,#fff)!important}
 /* Etengailua: botoia beti zuria */
 .pshsw:after,html.dark .pshsw:after{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25)}html.dark .pshsw{background:#3a4641!important}html.dark .pshsw:checked{background:#00a37a!important}
+/* Leihoak goiburu finkoaren gainetik */
+.ov{z-index:35!important}#toast{z-index:36!important}
 </style>
 
 <script>
@@ -1610,7 +1612,7 @@ function editMeter(m){const n=!m;m=m?cl(m):{id:uid("m"),name:"",kind:"el",place:
 let fromPend=false;
 function pendSheet(){const P=konPending().sort((a,b)=>b.age-a.age||kRank(a.m.kind)-kRank(b.m.kind)||a.m.name.localeCompare(b.m.name,"es"));fromPend=false;
  sheet(`<h3>Irakurtzeko kontagailuak</h3>${P.length?`<p class="note" style="margin:-4px 0 12px">${P.length} kontagailu irakurri gabe. Sakatu bat irakurketa apuntatzeko.</p><div class="pl">${P.map(x=>{const k=kOf(x.m);return `<button class="plr" data-pm="${esc(x.m.id)}"><span class="pli pk-${esc(x.m.kind||"el")}">${k.ic}</span><span class="plb"><b>${esc(x.m.name)}</b>${x.m.place?`<small>${esc(x.m.place)}</small>`:""}</span><span class="pla${x.age>=8?" old":""}">${x.age>=999?"Inoiz ez":x.age===1?"Atzo":x.age+" egun"}</span>${ico("chev","pi ntc")}</button>`}).join("")}</div>`:`<div class="empty empty2"><span class="eic">${ico("gauge")}</span><b>Dena irakurrita</b><p>Kontagailu guztiek gaurko irakurketa dute.</p></div>`}
- <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="pdK" style="flex:1">Kontsumoak ikusi</button><button class="btn pri" id="pdX" style="flex:1">Itxi</button></div>`);
+ <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="pdK" style="flex:1">Kontsumoak ikusi</button><button class="btn pri" id="pdX" style="flex:1">Itxi</button></div>`);$("sheet").classList.add("full");$("sheet").scrollTop=0;
  $("sheet").querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{const m=meters.find(x=>x.id===b.dataset.pm);if(!m)return;readSheet(m);fromPend=true});
  $("pdX").onclick=()=>{$("ov").hidden=true};$("pdK").onclick=()=>{$("ov").hidden=true;RGO.clear();DGO.clear();view="kon";render();animV();scrollTo(0,0)}}
 function meterSheet(m){if(!m)return;fromPend=false;m=meters.find(x=>x.id===m.id)||m;const k=kOf(m),R=mReads(m),I=mIntervals(m),li=I[I.length-1],st=mStatus(m),last=R[R.length-1];
