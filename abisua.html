@@ -8,44 +8,59 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Raleway:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f5f5f5;--sf:#ffffff;--ln:#e2e2e2;--in:#ffffff;--inl:#d6d6d6;--tx:#222222;--mu:#6b6b6b;--acc:#009a73;--ok:#009a73;--urg:#e14d48}
+:root{color-scheme:light;--bg:#eef2f0;--sf:#ffffff;--ln:#e3e8e5;--in:#ffffff;--inl:#d9e0dc;--tx:#10201b;--mu:#66736d;--acc:#009a73;--ok:#009a73;--urg:#e14d48;--hdr:#009a73;--soft:#e3f4ef}
+html.dark{color-scheme:dark;--bg:#0b100e;--sf:#141b18;--ln:#243029;--in:#141b18;--inl:#2c3a33;--tx:#e6ece9;--mu:#8d9893;--hdr:#06271e;--soft:#12302a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;min-height:100vh;-webkit-text-size-adjust:100%}
-.top{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--acc);color:#fff;z-index:2}
-.top img{width:40px;height:40px;border-radius:9px;background:#fff;flex:none}
-.tt{font:600 21px/1.1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff}.st{font-size:12px;color:rgba(255,255,255,.85);margin-top:2px}
+html{background:var(--hdr)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;min-height:100vh;-webkit-text-size-adjust:100%}
+.top{padding:calc(14px + env(safe-area-inset-top)) 18px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--hdr);color:#fff;z-index:2;border-radius:0 0 26px 26px}
+.top img{width:42px;height:42px;border-radius:12px;background:#fff;flex:none}
+.tt{font:800 21px/1.15 "Manrope",sans-serif;letter-spacing:-.02em;color:#fff}.st{font:600 12.5px "Manrope",sans-serif;color:rgba(255,255,255,.72);margin-top:3px}
 .grow{flex:1}
-.out{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;padding:6px 10px;font-size:12px}
-main{max-width:520px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
-.center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-h1{font:600 22px/1.2 "Oswald",sans-serif;text-transform:uppercase;margin:14px 0 8px}p{color:var(--mu);line-height:1.45;margin:0 0 6px}
-label{display:block;font-size:12px;color:var(--mu);margin:14px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-select,textarea,input{width:100%;background:var(--in);border:1px solid var(--inl);border-radius:8px;padding:12px;font:inherit;font-size:16px;color:var(--tx)}
+.out{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:7px 13px;font:700 12.5px "Manrope",sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+.center{min-height:66vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font:800 23px/1.2 "Manrope",sans-serif;letter-spacing:-.02em;margin:14px 0 8px}p{color:var(--mu);line-height:1.5;margin:0 0 6px}
+.form{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:4px 16px 16px}
+label{display:block;font:700 11.5px "Manrope",sans-serif;color:var(--mu);margin:16px 0 7px;text-transform:uppercase;letter-spacing:.06em}
+select,textarea,input{width:100%;background:var(--in);border:1px solid var(--inl);border-radius:12px;padding:12px 13px;font:500 16px "Manrope",sans-serif;color:var(--tx)}
 select:focus,textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
-textarea{min-height:96px;resize:vertical}
-.seg{display:flex;gap:6px}.seg button{flex:1;padding:11px 4px;border-radius:8px;background:var(--in);border:1px solid var(--inl);color:var(--tx);font:inherit;font-size:14px;font-weight:600}
-.seg button.on{background:var(--acc);color:#fff;font-weight:700;border-color:var(--acc)}
-.seg button.on[data-p="alta"]{background:var(--urg);border-color:var(--urg);color:#fff}
-.ph{min-height:72px;border:1.5px dashed #c9c9c9;background:#fff;border-radius:8px;display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:14px;color:var(--mu);cursor:pointer}
-.ph img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+textarea{min-height:100px;resize:vertical}
+.seg{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:14px}.seg button{flex:1;padding:10px 4px;border-radius:10px;background:transparent;border:0;color:var(--mu);font:700 14px "Manrope",sans-serif}
+.seg button.on{background:var(--acc);color:#fff}
+.seg button.on[data-p="alta"]{background:var(--urg);color:#fff}
+.ph{min-height:72px;border:1.5px dashed var(--inl);background:var(--in);border-radius:14px;display:flex;align-items:center;gap:12px;padding:10px 12px;font:600 14px "Manrope",sans-serif;color:var(--mu);cursor:pointer;text-transform:none;letter-spacing:0}
+.ph img{width:56px;height:56px;object-fit:cover;border-radius:10px}
 .ph .x{margin-left:auto;background:none;border:0;color:var(--mu);font-size:20px}
-.btn{display:block;width:100%;margin-top:18px;background:var(--acc);color:#fff;font:600 17px "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:center;padding:14px;border-radius:8px;border:0}
+.btn{display:block;width:100%;margin-top:18px;background:var(--acc);color:#fff;font:800 16px "Manrope",sans-serif;text-align:center;padding:15px;border-radius:14px;border:0}
 .btn:disabled{opacity:.6}
 .btn2{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
-.g{background:#fff;color:#222;font-weight:700;padding:14px 22px;border-radius:12px;font-size:15px;display:flex;gap:10px;justify-content:center;align-items:center;border:1px solid var(--ln);box-shadow:0 1px 3px rgba(0,0,0,.08);font-family:inherit;width:100%;max-width:320px}
+.g{background:var(--sf);color:var(--tx);font:700 15px "Manrope",sans-serif;padding:14px 22px;border-radius:14px;display:flex;gap:10px;justify-content:center;align-items:center;border:1px solid var(--ln);width:100%;max-width:320px}
 .g b{color:#4285f4;font-size:19px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:13px 14px;margin-bottom:10px}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.b{font:700 11.5px "Manrope",sans-serif;padding:4px 10px;border-radius:99px;white-space:nowrap}
 .s-berria{background:#fbf3dc;color:#6b5212}.s-onartuta{background:#e8eef2;color:#445a67}.s-eginda{background:#e3f4ef;color:#006b50}.s-baztertuta{background:#efefef;color:#6b6b6b}
-.sm{font-size:12px;color:var(--mu)}.h{font-weight:700;font-size:15px}
+html.dark .s-berria{background:#2e2611;color:#e9c96a}html.dark .s-onartuta{background:#1c2830;color:#a9c0cf}html.dark .s-eginda{background:#12302a;color:#7fe0c0}html.dark .s-baztertuta{background:#22302b;color:#8d9893}
+.sm{font-size:12.5px;color:var(--mu)}.h{font-weight:800;font-size:15px}
 .txt{font-size:14px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
-.sec{font:600 15px "Oswald",sans-serif;color:var(--tx);margin:22px 0 10px;text-transform:uppercase;letter-spacing:.04em}
-.err{color:#c23b36;font-size:13px;margin-top:10px;min-height:1em}
-.ok{background:#e3f4ef;border:1px solid #9fd8c6;color:#006b50;border-radius:8px;padding:12px;margin-bottom:12px;font-size:14px}
+.sec{font:800 17px "Manrope",sans-serif;letter-spacing:-.01em;color:var(--tx);margin:26px 4px 10px}
+.err{color:var(--urg);font-size:13px;margin-top:10px;min-height:1em;font-weight:600}
+.ok{background:var(--soft);border:0;color:var(--acc);border-radius:14px;padding:13px 14px;margin-bottom:12px;font-size:14px;font-weight:600}
 </style>
+<script>
+/* Gau-modua: Zarautzen ilunabarretik egunsentira arte (macOS bezala). LS mnt_theme: auto|light|dark */
+function sunMin(d){const r=Math.PI/180,lat=43.284,lng=-2.17,y=d.getFullYear(),n=Math.floor((Date.UTC(y,d.getMonth(),d.getDate())-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(n-1),
+eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
+de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
+ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r,noon=720-4*lng-eq;return{rise:noon-4*ha,set:noon+4*ha}}
+function isNight(d=new Date()){const s=sunMin(d),m=d.getUTCHours()*60+d.getUTCMinutes();return m<s.rise||m>=s.set}
+function applyTheme(force){let m="auto";try{m=localStorage.getItem("mnt_theme")||"auto"}catch(e){}const dk=force!=null?force:(m==="dark"||(m==="auto"&&isNight()));
+ document.documentElement.classList.toggle("dark",dk);const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=dk?"#06271e":"#009a73"}
+applyTheme();setInterval(()=>applyTheme(),60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)applyTheme()});
+</script>
 </head>
 <body>
 <div class="top"><img src="icon-192.png" alt=""><div><div class="tt" id="tt">Abisua</div><div class="st" id="st">Mantentze-lanei abisatu</div></div><span class="grow"></span><button class="out" id="out" hidden>Irten</button></div>
@@ -85,13 +100,13 @@ function gelaOpts(){const mine=new Set(GROUPS[TALDE]||[]),srt=(a,b)=>a.name.loca
 const z_has=(z,id)=>!!id&&Object.values(z).some(a=>a.some(g=>g.id===id));
 function formView(){$("tt").textContent=TALDE?"Abisua · "+TL:"Abisu berria";
  show(`${SENT?`<div class="ok">✓ Abisua bidalita. Mantentzeak jaso du; behean ikusiko duzu nola doan.</div>`:""}
- <label for="fW">Nork idazten du?</label><input id="fW" maxlength="80" autocomplete="name" placeholder="Zure izena" value="${esc(F.who)}">
+ <div class="form"><label for="fW">Nork idazten du?</label><input id="fW" maxlength="80" autocomplete="name" placeholder="Zure izena" value="${esc(F.who)}">
  <label for="fS">Gela / lekua</label><select id="fS">${gelaOpts()}</select>
  <label for="fT">Zer gertatzen da?</label><textarea id="fT" maxlength="2000" placeholder="Adib.: leihoaren pertsiana ez da igotzen, erdian trabatuta dago.">${esc(F.text)}</textarea>
  <label>Argazkia <span style="font-weight:400">(aukerakoa)</span></label>
  <label class="ph" id="fPh" style="margin:0;font-weight:400">${F.photo?`<img src="${F.photo}" alt=""><span>Argazkia gehituta</span><button type="button" class="x" id="fPx" aria-label="Kendu">×</button>`:`<span style="font-size:24px">📷</span><span>Sakatu argazkia ateratzeko edo galeriatik aukeratzeko</span>`}<input type="file" id="fPf" accept="image/*" hidden></label>
  <label>Premia</label><div class="seg" id="fP">${Object.entries(PR).map(([k,v])=>`<button type="button" data-p="${k}" class="${F.prio===k?"on":""}">${v}</button>`).join("")}</div>
- <button class="btn" id="fGo">Bidali abisua</button><div class="err" id="fE"></div>
+ <button class="btn" id="fGo">Bidali abisua</button><div class="err" id="fE"></div></div>
  <div class="sec">Nire abisuak</div><div id="mine">${mineHtml()}</div>`);
  $("fS").onchange=e=>{if(e.target.value==="__all"){ALLG=true;F.space="";formView();$("fS").focus();return}F.space=e.target.value;LS.set("abisua_gela",F.space)};
  $("fT").oninput=e=>F.text=e.target.value;
