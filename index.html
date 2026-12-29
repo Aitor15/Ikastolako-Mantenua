@@ -1916,7 +1916,7 @@ function drawDocs(V){const all=docsInYear(),L=all.filter(d=>dfilt==="all"||d.kin
  V.querySelectorAll("[data-df]").forEach(b=>b.onclick=()=>{const k=b.dataset.df;if(DFL&&dfilt===k){DFL=false;dfilt="all"}else{DFL=true;dfilt=k}render()});
  V.querySelectorAll("details[data-dg]").forEach(d=>d.ontoggle=()=>accTog(d,DGO,d.dataset.dg));
  const saveCo=(L,GM)=>{DCO=L;if(GM)DCG=GM;if(DB)DB.collection("config").doc("companies").set({list:L,gremio:DCG,gremios:GREM}).catch(()=>toast("Ezin izan da gorde"));render()};
- const grSel=v=>`<label class="f">Gremioa<select id="coR">${GREM.map(g=>`<option${g===v?" selected":""}>${g}</option>`).join("")}</select></label>`;
+ const grSel=v=>`<label class="f">Gremioa<select id="coR">${[...GREM.filter(g=>g!=="BESTEAK"),"BESTEAK"].map(g=>`<option${g===v?" selected":""}>${g}</option>`).join("")}</select></label>`;
  const newCo=gr=>{sheet(`<h3>Enpresa berria</h3><label class="f">Izena<input id="coN" placeholder="Adib.: Lehengoak" autocapitalize="characters"></label>${grSel(gr||GREM[0])}<div class="acts"><span class="grow"></span><button class="btn" id="coC">Utzi</button><button class="btn pri" id="coG">Gorde</button></div>`);setTimeout(()=>$("coN").focus(),0);$("coC").onclick=close;
   $("coG").onclick=()=>{const n=$("coN").value.trim();if(!n){$("coN").focus();return}const k=n.toUpperCase();const r=$("coR").value;DGO.add(k);DGO.add("G:"+r);close();saveCo(DCO.some(x=>x.trim().toUpperCase()===k)?DCO:[...DCO,n],{...DCG,[k]:r})}};
  $("dE").onclick=()=>newCo();
