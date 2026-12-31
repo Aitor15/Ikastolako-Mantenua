@@ -1955,16 +1955,19 @@ function editDoc(d,pre){let n=!d;d=d?cl(d):Object.assign({id:uid("d"),kind:"fakt
  const bindF=()=>{$("dFl").innerHTML=files();$("dFl").querySelectorAll("[data-fo]").forEach(a=>a.onclick=e=>{e.preventDefault();openFile(d.files[+a.dataset.fo])});$("dFl").querySelectorAll("[data-fx]").forEach(b=>b.onclick=async()=>{if(b.dataset.a!=="1"){b.dataset.a="1";b.textContent="Ziur?";return}
    const f=d.files[+b.dataset.fx];read();d.files=d.files.filter((_,j)=>j!==+b.dataset.fx);save();bindF();if(AS&&f)try{await AS.delete(f.id)}catch(e){}})};bindF();
  window._docRefresh=null;
- const up=$("dU");if(up)up.onchange=async()=>{const fs=[...up.files];up.value="";if(!fs.length)return;read();
-  for(const f of fs){if(f.size>20*1024*1024){toast(f.name+": handiegia (gehienez 20 MB)");continue}
+ const up=$("dU");if(up)up.onchange=async()=>{const fs=[...up.files];up.value="";if(!fs.length||UPB)return;read();
+  const errs=[],lock=on=>{UPB=on;up.disabled=on;["dG","dC","dX"].forEach(k=>{const e=$(k);if(e)e.disabled=on});$("dG").textContent=on?"Igotzen…":"Gorde"};lock(true);
+  try{
+  for(const f of fs){if(f.size>15*1024*1024){errs.push(f.name+": handiegia (gehienez 15 MB)");continue}
    $("dUs").textContent="Igotzen: "+f.name+"…";
    let ty=f.type;if(!ty)ty=/\.pdf$/i.test(f.name)?"application/pdf":/\.(jpe?g)$/i.test(f.name)?"image/jpeg":/\.png$/i.test(f.name)?"image/png":"";
    try{const r=await AS.upload(f,ty?{type:ty}:undefined);d.files=[...(d.files||[]),{id:r.id,name:f.name,type:r.contentType||ty,size:r.sizeBytes||f.size}];
     if(!d.title)d.title=f.name.replace(/\.[^.]+$/,"");$("dT").value=d.title;save();bindF()}
-   catch(e){const c=e&&e.code;toast(f.name+": ezin izan da igo"+(c==="not_granted"?" (baimenik ez)":c==="too_large"?" (handiegia)":c==="unsupported_type"||c==="invalid_request"?" (formatu hau ez da onartzen; erabili PDF, JPG edo PNG)":""))}}
-  $("dUs").textContent=""};
+   catch(e){const c=e&&e.code;errs.push(f.name+": ezin izan da igo"+(c==="not_granted"?" (baimenik ez)":c==="too_large"?" (handiegia)":c==="timeout"?" (konexio txarra; saiatu berriro)":c==="unsupported_type"||c==="invalid_request"?" (formatu hau ez da onartzen; erabili PDF, JPG edo PNG)":c?" ("+c+")":""))}}
+  }finally{lock(false)}
+  $("dUs").textContent=errs.length?"⚠︎ "+errs.join(" · "):""};
  $("dC").onclick=close;
- $("dG").onclick=()=>{read();if(!d.title&&!d.provider&&!d.amount&&!(d.files||[]).length){$("dT").focus();return}save();close()};
+ $("dG").onclick=()=>{read();if(!d.title&&!d.provider&&!d.amount&&!(d.files||[]).length){$("dT").focus();return}save();close();if(SY!=="all"&&yr(d.date)!==SY)toast("Gordeta "+yr(d.date)+" ikasturtean (orain "+SY+" ikusten ari zara)")};
  const x=$("dX");if(x)x.onclick=async()=>{if(x.dataset.a!=="1"){x.dataset.a="1";x.textContent="Fitxategiak ere ezabatu?";return}
   const fl=d.files||[];docs=docs.filter(y=>y.id!==d.id);del("docs",d.id);close();if(AS)for(const f of fl){try{await AS.delete(f.id)}catch(e){}}}}
 /* ---------- errebisioak ---------- */
@@ -2418,7 +2421,9 @@ function drawCal(V){
  bindRows(V)}
 /* ---------- hojas de edición ---------- */
 function sheet(h){$("sheet").classList.remove("full");$("sheet").innerHTML=h;$("ov").hidden=false;deEmoji($("sheet"))}
-const close=()=>{$("ov").hidden=true};
+/* UPB: fitxategi bat igotzen ari den bitartean fitxa ez da ixten (bestela fitxategia lotu gabe geratzen da) */
+let UPB=false;
+const close=()=>{if(UPB){toast("Itxaron: fitxategia igotzen ari da");return}$("ov").hidden=true};
 $("ov").onclick=e=>{if(e.target===$("ov"))close()};
 $("pvX").onclick=closeFile;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)close()});
@@ -2483,9 +2488,11 @@ const CH=900000;
 function b64(buf){let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
 function unb64(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+/* konexiorik gabe Firestore-ren set() ez da inoiz amaitzen: 90 s-ra errorea */
+const setT=(ref,d)=>{let t;return Promise.race([ref.set(d),new Promise((_,no)=>{t=setTimeout(()=>{const e=new Error("timeout");e.code="timeout";no(e)},90000)})]).finally(()=>clearTimeout(t))};
 async function putBlob(id,meta,s){const n=Math.ceil(s.length/CH)||1,ref=FB.collection("files").doc(id);
- for(let i=0;i<n;i++)await ref.collection("c").doc(String(i)).set({d:s.slice(i*CH,(i+1)*CH)});
- await ref.set({...meta,n})}
+ for(let i=0;i<n;i++)await setT(ref.collection("c").doc(String(i)),{d:s.slice(i*CH,(i+1)*CH)});
+ await setT(ref,{...meta,n})}
 AS={async upload(file,o){if(file.size>15*1024*1024){const e=new Error("too_large");e.code="too_large";throw e}
   const id=newId(),type=(o&&o.type)||file.type||"application/octet-stream";await putBlob(id,{name:file.name||"",type,size:file.size},b64(await file.arrayBuffer()));
   BLOBS[id]=URL.createObjectURL(new Blob([file],{type}));return{id,contentType:type,sizeBytes:file.size}},
