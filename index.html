@@ -2528,6 +2528,40 @@ function start(){const err=e=>{if(e&&e.code==="permission-denied")denied(FBU);el
  on("revs",s=>{revs=splitRevs(s.docs.map(d=>({id:d.id,...cl(d.data())})));render()});
  on("events",s=>{events=s.docs.map(d=>({id:d.id,...cl(d.data())}));render()});
  on("tasks",s=>{ALL=s.docs.map(d=>({id:d.id,...cl(d.data())}));abiSync();render()})}
+/* Mantentze-planetik falta zena (behin bakarrik, zerbitzariko datuekin): berrikuspenak, igogailuaren lanak, kontraten karpetak eta OCAren data */
+const PLAN_G={oca:"OCA (Organismo de Control Autorizado)",auto:"AUTOBABESA",leg:"LEGIONELA",ika:"IKASTOLA (BARNE KONTROLA)",leh:"LEHENGOAK"};
+const PLAN_R=[// [id, taldea, izena, zenbatero, unitatea, hasiera, oharrak, badagoen jakiteko, gainerakoak]
+ ["autobabesa",PLAN_G.auto,"AUTOBABES PLANA · BERRIKUSPENA",3,"urte","2024-01-31","277/2010 Dekretua: gehienez 3 urtean behin, edo lehenago aldaketarik badago. Azken data falta da; begiratu Ixpilla barruan dagoen.",/AUTOBABES|AUTOPROTEC/],
+ ["simulakroa",PLAN_G.auto,"EBAKUAZIO SIMULAKROA",1,"urte","2026-01-31","277/2010 Dekretua: urtean behin gutxienez. Azken data falta da. Kanpotik ikusten bada, egunean bertan larrialdien koordinazio zentrora deitu.",/SIMULA[KC]/],
+ ["legionela_garbiketa",PLAN_G.leg,"UR BEROA · GARBIKETA ETA DESINFEKZIOA",1,"urte","2026-01-31","487/2022 ED: 12 hilabetean behin gutxienez. Azken data eta enpresa falta dira. Analitikaren maiztasuna enpresarekin baieztatu.",/LEGION.*(GARBI|DESINF)|(GARBI|DESINF).*LEGION/],
+ ["legionela_tenperatura",PLAN_G.leg,"TXORROTAK ETA DUTXAK · TENPERATURA",1,"hil","2026-12-31","487/2022 ED: ur beroa 50 ºC baino gehiago txorrotan. Lagin txandakatua; puntu guztiak urtean behin. Gutxi erabiltzen direnak astero ireki. Metagailurik badago, haren tenperatura egunero begiratu (60 ºC gutxienez).",/LEGION.*(KONTROL|TENPER)|(TXORROT|DUTX|UR BERO).*TENPER/],
+ ["oca_suteak",PLAN_G.oca,"SUTEEN AURKAKO INSTALAZIOAK",10,"urte","2017-03-31","513/2017 ED, 22. art.: 10 urtean behin. Eraikinak 7.410 m² ditu (2016ko ziurtagiri elektrikoa). Azken data falta da: Lehengoak-i galdetu.",/(OCA|IKUSKA).*(SUTE|INCEND)|(SUTE|INCEND).*(OCA|IKUSKA)/],
+ ["oca_galdarak",PLAN_G.oca,"GALDARAK · ERAGINKORTASUN IKUSKAPENA",4,"urte","2023-03-31","RITE: 4 urtean behin 70 kW baino gehiagoko instalazioetan. Potentzia eta azken data falta dira: Tecman-i galdetu.",/(GALDAR|CALDERA).*(OCA|IKUSKA|INSPEC|ERAGINK)/],
+ ["gasa",PLAN_G.oca,"GAS INSTALAZIOA · IKUSKAPENA",5,"urte","2022-03-31","5 urtean behin. Maiztasuna eta azken data gas banatzailearekin baieztatu.",/\bGAS\b.*(IKUSKA|INSPEC|INSTALA)/],
+ ["ext_presioa",PLAN_G.leh,"5 URTEKOA · PRESIO PROBA",5,"urte","2022-09-03","Aktan 2022ko datak ageri dira (zaharrena 2022-09-03). Lehengoak-ekin baieztatu fabrikazio data ala azken presio proba den.",/(EXTINT|ITZALGAIL).*(PRESIO|TIMBR|5 URTE)/,{sys:"EXTINTOREAK",last:"2022-09-03",proto:"none"}],
+ ["bie_presioa",PLAN_G.leh,"5 URTEKOA · PRESIO PROBA",5,"urte","2022-09-26","Aktan 2022-09-26 data ageri da. Lehengoak-ekin baieztatu.",/BIE.*(PRESIO|TIMBR|5 URTE)/,{sys:"BIES SISTEMA",last:"2022-09-26",proto:"none"}],
+ ["jolasak",PLAN_G.ika,"PATIOKO JOLASAK",3,"hil","2026-12-31","Gomendioa: hiru hilean behin guk begiratu, eta urtean behin enpresa espezializatu batek.",/JOLAS/],
+ ["larrialdiko_argiak",PLAN_G.ika,"LARRIALDIKO ARGIAK",1,"hil","2026-12-31","Gomendioa: pizten direla egiaztatu. Argien planoa falta da.",/LARRIALDI.*ARGI|EMERGENCIA/],
+ ["korrosioa",PLAN_G.ika,"KORROSIOA · KANPOKO ERRONDA",3,"hil","2026-12-31","Gomendioa: barandak, ainguraketak, burdineria eta hesiak. Atera argazkiak beti puntu berdinetan.",/KORROSI|CORROSI|HERDOIL/]];
+const PLAN_T=[["igogailua_komunikazioa","Igogailua: kabinako komunikazioa konpondu","APAVE 2026-10-06, akats larria 4.40: bi noranzkoko komunikazioak ez du funtzionatzen edo ez dago. TK Elevator-ek konpondu eta ziurtagiria eman behar du epea baino lehen; bestela igogailua geldituko dute.",/KOMUNIKAZIO|COMUNICACI|TELEFONO/],
+ ["igogailua_palanka","Igogailua: larrialdiko igoera-palanka jarri","APAVE 2026-10-06, akats larria 9.00: zentral hidraulikoan ez dago larrialdiko igoera-palankarik. TK Elevator-ek konpondu eta ziurtagiria eman behar du epea baino lehen; bestela igogailua geldituko dute.",/PALANKA|PALANCA/]];
+const PLAN_K=["TK ELEVATOR","LEHENGOAK","PROTECH","TECMAN","GARBIGRAS","CH GROUP","AREA 7","ANTICIMEX"];
+function planBuild(R,L){// R: berrikuspenak, L: lanak → [bilduma, id, datuak, batu?] zerrenda
+ const W=[],up=x=>String(x||"").toUpperCase(),txt=r=>up((r.sys||"")+" "+(r.name||"")+" "+(r.group||""));
+ PLAN_R.forEach(([id,group,name,n,u,start,notes,re,extra])=>{if(R.some(r=>re.test(txt(r))))return;
+  W.push(["revs","plan_"+id,{name,group,n,u,start,last:"",space:"",place:"",notes,log:[],proto:"none",...(extra||{})}])});
+ PLAN_K.forEach(g=>{if(R.some(r=>r.kind==="fold"&&r.group===g&&/PREBENTZIO|PRL|LAP|CAE/.test(up(r.name))))return;
+  W.push(["revs","plan_prl_"+g.toLowerCase().replace(/\s+/g,"_"),{kind:"fold",group:g,name:"PREBENTZIO AGIRIAK",ord:99,dirs:[],files:[]}])});
+ let ot=L.reduce((m,t)=>Math.max(m,+t.ot||0),0);
+ PLAN_T.forEach(([id,title,notes,re])=>{if(L.some(t=>{const x=up(t.title+" "+(t.notes||""));return /IGOGAIL|ASCENSOR/.test(x)&&re.test(x)}))return;
+  W.push(["tasks","plan_"+id,{ot:++ot,space:BL_ID,title,prio:"alta",status:"pend",due:"2027-04-06",notes,created:today,doneAt:""}])});
+ R.filter(r=>r.kind==="fold"&&/^OCA/.test(up(r.group))&&/SALBATORE/.test(up(r.name))&&r.last==="2021-10-18").forEach(r=>W.push(["revs",r.id,{last:"2021-12-30"},true]));
+ if(W.some(w=>w[0]==="tasks"))W.push(["spaces",BL_ID,{name:"Beste lanak",zone:BL_Z},true]);
+ return W}
+async function planMig(){const S={source:"server"},ref=FB.collection("config").doc("plana");if((await ref.get(S)).exists)return;
+ const all=async c=>(await FB.collection(c).get(S)).docs.map(d=>({id:d.id,...cl(d.data())}));
+ const W=planBuild(await all("revs"),await all("tasks"));
+ await FB.runTransaction(async t=>{if((await t.get(ref)).exists)return;W.forEach(([c,id,d,m])=>{const x=FB.collection(c).doc(id);m?t.set(x,d,{merge:true}):t.set(x,d)});t.set(ref,{v:1,at:Date.now(),n:W.length})})}
 /* datuak inportatu (Claude-tik ekarritako kopia) eta kopia deskargatu */
 function imp(s){const want=location.hash==="#inportatu"||(!s.metadata.fromCache&&s.empty);$("impBar").hidden=!want}
 async function doImport(file){const st=$("impS");try{const o=JSON.parse(await file.text());if(o.app!=="mantenua"||!o.collections)throw new Error("format");
@@ -2552,7 +2586,7 @@ render();
  firebase.auth().getRedirectResult().catch(()=>{});
  firebase.auth().onAuthStateChanged(u=>{FBU=u;SUBS.forEach(f=>f());SUBS=[];
   if(!u){DB=null;$("fUser").hidden=true;login();return}
-  gate("");$("fUser").hidden=false;$("fMe").textContent=u.email||"";start()})})();
+  gate("");$("fUser").hidden=false;$("fMe").textContent=u.email||"";start();planMig().catch(()=>{})})})();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 // Behera irristatu eguneratzeko (pull-to-refresh)
